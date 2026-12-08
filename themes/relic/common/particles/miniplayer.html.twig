@@ -1,0 +1,37 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+    {% if particle.title %}
+        <h2 class="g-title">{{ particle.title|raw }}</h2>
+    {% endif %}
+    <div class="g-miniplayer {{ particle.cols|e }}" data-miniplayer-id="{{ id }}">
+        {% for item in particle.items %}
+            <div class="g-miniplayer-item-wrapper">
+                {# The quote of data-miniplayer-audio-track used to close only for a local or external source: any other value broke the markup. #}
+                {% set track = item.source == 'external' ? item.externalurl : (item.source == 'local' and item.localurl ? url(item.localurl) : '') %}
+                <div class="g-miniplayer-item closed" data-miniplayer-audio-track="{{ track|e('html_attr') }}"{% if item.source == 'local' or item.source == 'external' %} data-miniplayer-audio-cover="{{ url(item.cover)|e }}" data-miniplayer-audio-artist="{{ item.artist|e('html_attr') }}" data-miniplayer-audio-title="{{ item.tracktitle|e('html_attr') }}"{% endif %}>
+                    <img src="{{ url('genesis-media://player/vinyl.png') }}" alt="Album Record" class="g-miniplayer-record"/>
+                    <div class="g-miniplayer-cover">
+                        <img src="" alt="" class="g-miniplayer-artwork"/>
+                        <div class="g-miniplayer-trackinfos">
+                            <p class="g-miniplayer-now">{{ particle.nowplaying }}</p>
+                            {% if item.coverartist == 'enabled' %}<p class="g-miniplayer-band"></p>{% endif %}
+                            {% if item.covertrack == 'enabled' %}<p class="g-miniplayer-track"></p>{% endif %}
+                            <a href="#" class="fa fa-play g-miniplayer-play"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="g-miniplayer-trackinfos2">
+                    {% if item.artist %}{{ item.artist }}{% endif %}{% if item.artist and item.tracktitle %} - {% endif %}{% if item.tracktitle %}{{ item.tracktitle }}{% endif %}
+                    <div class="g-miniplayer-releasedate">
+                        {{ item.releasedate }}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    <script src="{{ url('genesis-theme://js/miniplayer.init.js') }}"></script>
+{% endblock %}

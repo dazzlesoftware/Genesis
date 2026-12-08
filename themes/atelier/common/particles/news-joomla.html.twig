@@ -1,0 +1,34 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, false) %}
+
+{% for article in articles %}
+
+	{% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+		{% if article.images.image_intro and display.image.enabled == 'intro' %}
+			{% set article_image = article.images.image_intro %}
+		{% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+			{% set article_image = article.images.image_fulltext %}
+		{% endif %}
+	{% endif %}
+
+	<div class="g-news-element swiper-slide">
+		<div class="g-news-wrapper">
+			{% if display.image.enabled and article_image %}
+				<a href="{{ url(article.route)|e }}" target="{{ display.link.target|default('_self') }}">
+					<img src="{{ url(article_image)|e }}"/>
+				</a>
+			{% endif %}
+			{% if display.title.enabled and article.title %}
+				<h5 class="g-news-content">
+					<a href="{{ url(article.route)|e }}" target="{{ display.link.target|default('_self') }}">
+						{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+					</a>
+				</h5>
+			{% endif %}
+		</div>
+	</div>
+
+{% endfor %}
+

@@ -1,0 +1,62 @@
+{#
+  A particle form grouped by responsibility (docs/architecture/particle-design-system.md, "Particle dialogs"):
+  Content, Layout, Behavior, Appearance and Advanced Style Overrides (collapsed). The fields carry
+  `section` and `style_category` from Admin\Particles::getBlueprintForm(); the fields themselves,
+  their names and the posted data are those of forms/fields.html.twig, which renders each group.
+  A form with fields of one section only is rendered as it is.
+#}
+{% set sections = {
+    content:    {label: 'GENESIS_PLATFORM_PARTICLE_SECTION_CONTENT'|trans, open: true},
+    layout:     {label: 'GENESIS_PLATFORM_PARTICLE_SECTION_LAYOUT'|trans, open: true},
+    behavior:   {label: 'GENESIS_PLATFORM_PARTICLE_SECTION_BEHAVIOR'|trans, open: true},
+    appearance: {label: 'GENESIS_PLATFORM_PARTICLE_SECTION_APPEARANCE'|trans, open: true},
+    style:      {label: 'GENESIS_PLATFORM_PARTICLE_SECTION_STYLE'|trans, open: false}
+} %}
+{% set grouped = {} %}
+{% for name, field in blueprints.fields %}
+    {% set section = field.section is defined and field.section in sections|keys ? field.section : 'content' %}
+    {% set grouped = grouped|merge({(section): (grouped[section] ?? {})|merge({(name): field})}) %}
+{% endfor %}
+
+{% if grouped|length < 2 %}
+    {% include 'forms/fields.html.twig' %}
+{% else %}
+    {% set scope = scope ?? prefix %}
+    {% for key, section in sections %}
+        {% if grouped[key] is defined %}
+            {# Fields stored on this particle (its override box is ticked) in the collapsed section. #}
+            {% set overridden = 0 %}
+            {% if key == 'style' %}
+                {% for name, field in grouped[key] %}
+                    {% if nested(data, scope ~ name) is not null %}{% set overridden = overridden + 1 %}{% endif %}
+                {% endfor %}
+            {% endif %}
+            <details class="g-particle-section g-particle-section-{{ key }}" data-g-particle-section="{{ key }}"{{ section.open or overridden ? ' open' }}>
+                <summary class="g-particle-section-title">
+                    <span>{{ section.label }}</span>
+                    {% if key == 'style' %}
+                        <span class="g-particle-section-hint">{{ 'GENESIS_PLATFORM_PARTICLE_SECTION_STYLE_HINT'|trans }}</span>
+                        {% if overridden %}<span class="badge g-particle-section-count" title="{{ 'GENESIS_PLATFORM_PARTICLE_SECTION_OVERRIDDEN'|trans }}">{{ overridden }}</span>{% endif %}
+                    {% endif %}
+                </summary>
+                <div class="g-particle-section-fields">
+                    {% if key == 'style' %}
+                        {# Sub-groups by style category, in a fixed order. #}
+                        {% set categories = ['colors', 'backgrounds', 'typography', 'icons', 'images', 'borders', 'spacing', 'effects', 'states', 'general'] %}
+                        {% for category in categories %}
+                            {% set subset = grouped[key]|filter((field) => (field.style_category ?? 'general') == category) %}
+                            {% if subset|length %}
+                                <div class="g-particle-style-category" data-g-style-category="{{ category }}">
+                                    <h6 class="g-particle-style-category-title">{{ ('GENESIS_PLATFORM_STYLE_CATEGORY_' ~ category|upper)|trans }}</h6>
+                                    {% include 'forms/fields.html.twig' with {'blueprints': {'fields': subset}} %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        {% include 'forms/fields.html.twig' with {'blueprints': {'fields': grouped[key]}} %}
+                    {% endif %}
+                </div>
+            </details>
+        {% endif %}
+    {% endfor %}
+{% endif %}

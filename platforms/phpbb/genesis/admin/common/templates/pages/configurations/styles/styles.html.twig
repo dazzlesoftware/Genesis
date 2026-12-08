@@ -1,0 +1,160 @@
+{% extends ajax-suffix ? "@genesis-admin/partials/ajax.html.twig" : "@genesis-admin/partials/base.html.twig" %}
+
+{#
+  The Styles page (docs/architecture/particle-design-system.md, "Styles page"): a sidebar of the style
+  sections (the theme's style presets, the global styles by group, the Particle Styles) and one panel
+  per section. Every panel stays in the one form, so a save posts every section as before; the
+  sidebar only shows one panel at a time (styles/index.js; without it, the first panel).
+#}
+{% block genesis %}
+{% set defaultStyles = defaults.flatten('styles', '][', 'styles') %}
+{% set presets = genesis.theme.presets %}
+{# Global styles first, then the sections, the Particle Styles and the configuration (breakpoints, menu). #}
+{% set order = ['core', 'section', 'particle'] %}
+{% set ordered = {} %}
+{% for group in order %}{% if blocks[group] is defined %}{% set ordered = ordered|merge({(group): blocks[group]}) %}{% endif %}{% endfor %}
+{% for group, list in blocks %}{% if group not in order and group != 'configuration' %}{% set ordered = ordered|merge({(group): list}) %}{% endif %}{% endfor %}
+{% if blocks.configuration is defined %}{% set ordered = ordered|merge({configuration: blocks.configuration}) %}{% endif %}
+{% set groupLabels = {
+    core: 'GENESIS_PLATFORM_STYLES_GROUP_CORE'|trans,
+    section: 'GENESIS_PLATFORM_STYLES_GROUP_SECTION'|trans,
+    configuration: 'GENESIS_PLATFORM_STYLES_GROUP_CONFIGURATION'|trans,
+    particle: 'GENESIS_PLATFORM_STYLES_GROUP_PARTICLE'|trans
+} %}
+
+<div id="styles" class="g-styles-page">
+    <form method="post" action="{{ genesis.route('configurations', configuration, 'styles') }}">
+        <div class="g-styles-header">
+            <h2 class="page-title">{{ 'GENESIS_PLATFORM_STYLES'|trans }}</h2>
+            <span class="g-styles-actions">
+                <a href="{{ genesis.route('configurations', configuration, 'styles/compile') }}"
+                   title="{{ 'GENESIS_PLATFORM_RECOMPILE_CSS'|trans }}"
+                   aria-label="{{ 'GENESIS_PLATFORM_RECOMPILE_CSS'|trans }}"
+                   class="button button-secondary"
+                   data-ajax-action=""
+                >
+                    <i class="fa fa-fw fa-tasks" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_RECOMPILE_CSS'|trans }}</span>
+                </a>
+                <button type="submit" class="button button-primary button-save" data-save="Styles">
+                    <i class="fa fa-fw fa-check" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_SAVE_STYLES'|trans }}</span>
+                </button>
+            </span>
+        </div>
+
+        <div class="g-styles-shell" data-g-styles-shell>
+            <nav class="g-styles-nav" aria-label="{{ 'GENESIS_PLATFORM_STYLES'|trans }}">
+                <div class="search settings-block g-styles-nav-search">
+                    <input type="search" data-g-styles-filter placeholder="{{ 'GENESIS_PLATFORM_FILTER'|trans }}..." aria-label="{{ 'GENESIS_PLATFORM_FILTER'|trans }} {{ 'GENESIS_PLATFORM_STYLES'|trans }}">
+                    <i class="fa fa-fw fa-search" aria-hidden="true"></i>
+                </div>
+
+                {% set first = true %}
+                {% if presets.count() %}
+                    <h3 class="g-styles-nav-group">{{ 'GENESIS_PLATFORM_STYLES_GROUP_THEME'|trans }}</h3>
+                    <ul class="g-styles-nav-list">
+                        <li><a href="#g-styles-swatches" class="g-styles-nav-link is-active" data-g-styles-nav="swatches" aria-current="true">{{ 'GENESIS_PLATFORM_STYLES_THEME_PRESETS'|trans }}</a></li>
+                    </ul>
+                    {% set first = false %}
+                {% endif %}
+
+                {% for group, list in ordered %}
+                    {% if group != 'hidden' %}
+                        <h3 class="g-styles-nav-group">{{ groupLabels[group] ?? (group|capitalize ~ ' ' ~ 'GENESIS_PLATFORM_STYLES'|trans) }}</h3>
+                        <ul class="g-styles-nav-list">
+                            {% for id, item in list %}
+                                <li><a href="#g-styles-{{ id }}" class="g-styles-nav-link{{ first ? ' is-active' }}" data-g-styles-nav="{{ id }}"{{ first ? ' aria-current="true"' }}>{{ item.name|default(id)|replace({' Styles': '', ' Colors': ''}) }}</a></li>
+                                {% set first = false %}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endfor %}
+
+                <div class="g-styles-nav-footer">
+                    <a href="{{ genesis.route('configurations', configuration, 'styles/presets') }}" class="button button-secondary" data-g-particle-presets="">
+                        <i class="fa fa-fw fa-swatchbook" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_PARTICLE_PRESETS_MANAGE'|trans }}</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="g-styles-panels">
+                {% set first = true %}
+                {% if presets.count() %}
+                    <section id="g-styles-swatches" class="g-styles-panel" data-g-styles-panel="swatches">
+                        <h3 class="g-styles-panel-title">{{ 'GENESIS_PLATFORM_STYLES_THEME_PRESETS'|trans }}</h3>
+                        <p class="g-styles-panel-description">{{ 'GENESIS_PLATFORM_STYLES_THEME_PRESETS_DESC'|trans }}</p>
+                        <div class="swatches-container"{% if defaultStyles %} data-g-styles-defaults="{{ defaultStyles|json_encode|escape('html_attr') }}"{% endif %}>
+                            <div class="swatches-block">
+                                {% set presetKey = genesis.config.get('styles.preset') %}
+                                <ul class="row style-preset-grid">
+                                    {% for key, preset in presets %}
+                                        {% set presetKey = not presetKey ? key : presetKey %}
+                                        {% set counter = 0 %}
+                                        <li class="col col-6 col-sm-4 col-md-3{{ presetKey == key ? ' g-preset-match' }}">
+                                            <a href="#" class="swatch" data-g-styles="{{ presets.def(key ~ '.styles.preset', key).flatten(key ~ '.styles', '][', 'styles')|json_encode|escape('html_attr') }}">
+                                                <img src="{{ url(preset.image)|default(url('genesis-admin://images/placeholder.png')) }}" class="swatch-image" alt="{{ 'GENESIS_PLATFORM_STYLES_APPLY'|trans }} {{ preset.description|trans|raw }}"/>
+                                                {% if preset.colors|length %}
+                                                    {% set stop = (100 / preset.colors|length)|number_format(3, '.') %}
+                                                    <span class="swatch-colors"
+                                                          style="background: linear-gradient(to right
+                                                          {% for color in preset.colors -%}
+                                                              ,{{- color|css_value }} {{ counter|round(3) -}}%, {{- color|css_value }} {{ counter + stop -}}%
+                                                          {% set counter = counter + stop %}
+                                                          {%- endfor %})">
+                                                    </span>
+                                                {% endif %}
+                                                <button class="swatch-preview" aria-label="{{ 'GENESIS_PLATFORM_STYLES_PREVIEW'|trans }} {{ preset.description|trans|raw }}"><i class="fa fa-fw fa-eye" aria-hidden="true"></i></button>
+                                                <span class="swatch-matched"><i class="fa fa-fw fa-star" aria-hidden="true"></i></span>
+                                            </a>
+                                            <span class="swatch-description"><span class="swatch-title-matched"><i class="fa fa-fw fa-star" aria-hidden="true"></i></span> {{ preset.description|trans|raw }}</span>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <input type="hidden" name="styles[preset]" value="{{ presetKey }}" />
+                    </section>
+                    {% set first = false %}
+                {% endif %}
+
+                {% for group, list in ordered %}
+                    {% if group != 'hidden' %}
+                        {% for id, item in list %}
+                            {% set block = genesis.styles.getBlueprintForm(id) %}
+                            {% set prefix = 'styles.' ~ id ~ '.' %}
+                            <section id="g-styles-{{ id }}" class="g-styles-panel g-styles-panel-{{ group }}" data-g-styles-panel="{{ id }}"{{ not first ? ' hidden' }}>
+                                <h3 class="g-styles-panel-title">{{ block.name }}</h3>
+                                {% if block.description %}<p class="g-styles-panel-description">{{ block.description }}</p>{% endif %}
+                                {% if group == 'particle' and id starts with 'particle-' %}
+                                    {% include '@genesis-admin/pages/configurations/styles/particle-panel.html.twig' %}
+                                {% else %}
+                                    <div class="card settings-block">
+                                        <div class="inner-params">
+                                            {% include 'forms/fields.html.twig' with {'overrideable': overrideable, 'blueprints': block.form, 'data': data} %}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </section>
+                            {% set first = false %}
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="g-footer-actions">
+            <span class="float-end">
+                <a href="{{ genesis.route('configurations', configuration, 'styles/compile') }}"
+                   role="button"
+                   title="{{ 'GENESIS_PLATFORM_RECOMPILE_CSS'|trans }}"
+                   aria-label="{{ 'GENESIS_PLATFORM_RECOMPILE_CSS'|trans }}"
+                   class="button button-secondary"
+                   data-ajax-action=""
+                >
+                    <i class="fa fa-fw fa-tasks" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_RECOMPILE_CSS'|trans }}</span>
+                </a>
+                <button type="submit" class="button button-primary button-save" data-save="{{ 'GENESIS_PLATFORM_STYLES'|trans }}"><i class="fa fa-fw fa-check" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_SAVE_STYLES'|trans }}</span></button>
+            </span>
+        </div>
+    </form>
+</div>
+{% endblock %}

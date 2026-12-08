@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE project>
+<project name="genesis-grav" basedir="." description="Phing Build Script" default="prod">
+
+    <!-- Genesis compatibility packages -->
+    <target name="build-grav-installer">
+        <echo message="Building Installer.." />
+
+        <!-- Copy files needed by the installer -->
+        <copy file="${project_dir}/README.md" tofile="${build_dir}/distribution/README.md" overwrite="true">
+            <filterchain refid="filter"/>
+        </copy>
+    </target>
+
+    <target name="build-grav-plugin" depends="build-grav-installer">
+        <echo message="Building Plugin..." />
+
+        <copy todir="${tmp_dir}/packages/plugin/genesis" overwrite="true">
+            <fileset dir="${path.platforms}/grav/genesis">
+                <exclude name=".sass-cache/"/>
+                <exclude name="assets/" />
+                <exclude name="**/common/"/>
+                <exclude name="engines/" />
+                <exclude name="src/" />
+                <exclude name="vendor/" />
+                <exclude name="gulpfile.js"/>
+                <exclude name="package.json"/>
+                <exclude name="scss.sh"/>
+                <exclude name="**/*.js.map"/>
+                <exclude name="**/*.css.map"/>
+                <exclude name="compat/" />
+            </fileset>
+        </copy>
+
+        <copy todir="${tmp_dir}/packages/plugin/genesis/admin" overwrite="true">
+            <fileset dir="${path.platforms}/common">
+                <exclude name=".sass-cache/"/>
+                <exclude name="application/"/>
+                <exclude name="node_modules/"/>
+                <exclude name="gulpfile.js"/>
+                <exclude name="package.json"/>
+                <exclude name="scss.sh"/>
+                <exclude name="**/*.js.map"/>
+                <exclude name="**/*.css.map"/>
+            </fileset>
+            <fileset dir="${path.platforms}/grav/genesis/admin">
+                <exclude name=".sass-cache/"/>
+                <exclude name="common/"/>
+                <exclude name="gulpfile.js"/>
+                <exclude name="package.json"/>
+                <exclude name="scss.sh"/>
+                <exclude name="**/*.js.map"/>
+                <exclude name="**/*.css.map"/>
+            </fileset>
+        </copy>
+
+        <!-- Subtasks for library, media, themes -->
+        <phingcall target="build-grav-library" />
+        <phingcall target="build-grav-media" />
+
+        <!-- Add version information to all xml files -->
+        <copy todir="${tmp_dir}/packages/plugin/genesis" overwrite="true">
+            <filterchain refid="filter"/>
+            <fileset dir="${path.platforms}/grav/genesis">
+                <include name="blueprints.yaml"/>
+                <include name="genesis.php" />
+            </fileset>
+        </copy>
+
+        <!-- Generate Manifest files -->
+        <phingcall target="checksum">
+            <property name="source" value="${tmp_dir}/packages/plugin/genesis" />
+        </phingcall>
+
+        <!-- Zip the Plugin -->
+        <phingcall target="archive">
+            <property name="destination.file" value="${package_dir}/grav-${cfg.prefix}${cfg.name}${str.fileversion}" />
+            <property name="base.directory" value="${tmp_dir}/packages/plugin" />
+        </phingcall>
+    </target>
+
+    <target name="build-grav-library">
+        <echo message="Building Library.." />
+
+        <copy todir="${tmp_dir}/packages/plugin/genesis/src" overwrite="true">
+            <filterchain refid="filter" />
+            <fileset dir="${path.src}">
+                <include name="*.php"/>
+            </fileset>
+        </copy>
+
+        <copy todir="${tmp_dir}/packages/plugin/genesis/vendor" overwrite="true">
+            <fileset dir="${path.platforms}/grav/genesis/vendor">
+                <!-- PHPUnit result cache of a library's own tests. -->
+                <exclude name="**/.phpunit.result.cache"/>
+                <exclude name="bin/"/>
+                <exclude name="**/test/"/>
+                <exclude name="**/tests/"/>
+                <exclude name="**/Tests/"/>
+                <exclude name="**/doc/"/>
+                <exclude name="**/docs/"/>
+                <exclude name="**/phpdoc.xml"/>
+                <exclude name="**/phpdocs-md"/>
+                <exclude name="**/examples/"/>
+                <exclude name="**/ext/"/>
+                <exclude name="**/bin/"/>
+                <exclude name="**/site/"/>
+                <exclude name="**/.github/"/>
+                <exclude name="**/.mailmap"/>
+                <exclude name="**/.*.yml"/>
+                <exclude name="**/.editor*"/>
+                <exclude name="**/phpcs.xml*"/>
+                <exclude name="**/.php_cs*"/>
+                <exclude name="**/phpunit.xml*"/>
+                <exclude name="**/phpunit-nocover.xml"/>
+                <exclude name="**/*.md"/>
+                <exclude name="**/*.rst"/>
+                <exclude name="**/*.sh"/>
+                <exclude name="**/readme.txt"/>
+                <exclude name="**/CHANGELOG*"/>
+                <exclude name="**/LICENSE*"/>
+                <exclude name="**/Makefile"/>
+                <exclude name="**/todo"/>
+                <exclude name="**/composer.lock"/>
+                <exclude name="filp/whoops/src/deprecated"/>
+            </fileset>
+        </copy>
+
+        <copy todir="${tmp_dir}/packages/plugin/genesis/src/classes" overwrite="true">
+            <fileset dir="${path.src}/classes">
+                <exclude name="Leafo/"/>
+            </fileset>
+        </copy>
+
+        <copy todir="${tmp_dir}/packages/plugin/genesis/src" overwrite="true">
+            <fileset dir="${path.src}/platforms/grav"/>
+        </copy>
+    </target>
+
+    <target name="build-grav-media">
+        <echo message="Building Media (assets/common).." />
+
+        <copy todir="${tmp_dir}/packages/plugin/genesis/assets" overwrite="true">
+            <fileset dir="${path.assets}/common">
+                <exclude name="application/**"/>
+                <exclude name="**/*.js.map"/>
+                <exclude name="**/*.css.map"/>
+                <exclude name="**/*.sh"/>
+                <exclude name="node_modules/"/>
+                <exclude name="gulpfile.js"/>
+                <exclude name="package.json"/>
+            </fileset>
+            <fileset dir="${path.assets}/grav">
+                <exclude name="**/*.js.map"/>
+                <exclude name="**/*.css.map"/>
+                <exclude name="**/*.sh"/>
+                <exclude name="node_modules/"/>
+                <exclude name="gulpfile.js"/>
+                <exclude name="package.json"/>
+            </fileset>
+        </copy>
+
+        <copy todir="${tmp_dir}/packages/plugin/genesis/engines" overwrite="true">
+            <fileset dir="${path.engines}/common">
+                <exclude name="**/*.sh"/>
+                <exclude name="**/.sass-cache/"/>
+                <exclude name="**/node_modules/"/>
+                <exclude name="**/gulpfile.js"/>
+                <exclude name="**/package.json"/>
+                <exclude name="**/scss.sh"/>
+                <exclude name="**/*.js.map"/>
+                <exclude name="**/*.css.map"/>
+            </fileset>
+            <fileset dir="${path.engines}/grav">
+                <exclude name="**/*.sh"/>
+            </fileset>
+        </copy>
+
+    </target>
+
+    <!-- Build Themes -->
+    <target name="build-grav-themes" depends="build-grav-installer">
+        <echo message="Building Themes.." />
+
+        <!-- Process all themes -->
+        <foreach param="directory" target="build-grav-theme">
+            <fileset dir="${path.themes}">
+                <type type="dir" />
+                <depth max="0" min="0" />
+            </fileset>
+        </foreach>
+    </target>
+
+    <target name="build-grav-theme">
+        <echo message="Building Theme ${directory}.." />
+
+        <if>
+            <available file='${path.themes}/${directory}/grav/genesis/theme.yaml' type='file' />
+            <then>
+                <mkdir dir="${tmp_dir}/themes/${directory}" />
+
+                <copy todir="${tmp_dir}/themes/${directory}/${directory}" overwrite="true">
+                    <fileset dir="${path.themes}/${directory}/common">
+                        <exclude name="custom/**"/>
+                    </fileset>
+                </copy>
+
+                <copy todir="${tmp_dir}/themes/${directory}/${directory}" overwrite="true">
+                    <fileset dir="${path.themes}/${directory}/grav">
+                        <exclude name="common/**"/>
+                        <exclude name="custom/**"/>
+                    </fileset>
+                </copy>
+
+                <!-- Add version information to all xml files -->
+                <copy todir="${tmp_dir}/themes/${directory}/${directory}" overwrite="true">
+                    <filterchain refid="filter"/>
+                    <fileset dir="${path.themes}/${directory}/grav">
+                        <include name="blueprints.yaml"/>
+                        <include name="genesis/theme.yaml"/>
+                        <include name="theme.php" />
+                    </fileset>
+                </copy>
+
+                <!-- Generate Manifest files -->
+                <phingcall target="checksum">
+                    <property name="source" value="${tmp_dir}/themes/${directory}/${directory}" />
+                </phingcall>
+
+                <!-- Zip the theme -->
+                <phingcall target="archive">
+                    <property name="destination.file" value="${package_dir}/grav-tpl_${directory}${str.fileversion}" />
+                    <property name="base.directory" value="${tmp_dir}/themes/${directory}" />
+                </phingcall>
+            </then>
+        </if>
+    </target>
+</project>

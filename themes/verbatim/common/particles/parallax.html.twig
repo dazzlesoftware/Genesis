@@ -1,0 +1,23 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block javascript_footer %}
+{% do genesis.document.addScript(url('genesis-assets://js/parallax.js')) %}
+
+    <script>
+        // In a function (a second instance redeclared the global); a section that is not on the page is skipped
+        // (it threw "Cannot read properties of null").
+        (function () {
+        function setAttributes(el, attrs) {
+          if (!el) {
+            return;
+          }
+          for(var key in attrs) {
+            el.setAttribute(key, attrs[key]);
+          }
+        }
+        {% for item in particle.items %}
+        setAttributes(document.getElementById("g-{{ item.section|lower|default('page-surround')|replace({'g-': '', '#': ''})|e('js') }}"), {"data-enllax-type": "{{ item.type|default('background')|e('js') }}", "data-enllax-ratio": "{{ item.ratio|default('0.5')|e('js') }}", "data-enllax-direction": "{{ item.direction|default('vertical')|e('js') }}"});
+        {% endfor %}
+        })();
+    </script>
+{% endblock %}

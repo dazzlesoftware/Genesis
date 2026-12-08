@@ -1,0 +1,363 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual tabs, or tabs of the selected content source with the filters of each tab. Settings saved before content
+   sources existed (source: joomla) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle) %}
+
+{% set attr_extra = particle.extra|attribute_array %}
+
+{% block particle %}
+    {% if ajax is defined %}
+        {{ block('ajax') }}
+    {% else %}
+        {{ block('nonajax') }}
+    {% endif %}
+{% endblock %}
+
+{% block ajax %}
+    {% set tab_index = ajax.tab %}
+    {% set tab = particle.tabs[tab_index] %}
+    {{ block('platform_content') }}
+{% endblock %}
+
+{% block nonajax %}
+    <div class="g-articletabs {{ particle.class|e }}">
+
+        {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
+
+        <div id="{{ id }}" data-articletabs-id="{{ id }}">
+            <ul>
+                {% for tab_index, tab in particle.tabs %}
+                    <li><a href="#tab-{{ id }}-{{ tab_index }}">{{ tab.title }}</a></li>
+                {% endfor %}
+            </ul>
+
+            {% for tab_index, tab in particle.tabs %}
+                <div id="tab-{{ id }}-{{ tab_index }}">
+                    {% if genesis.content.isDynamic(particle_content) %}
+                        {{ block('platform_content') }}
+                    {% else %}
+                        {{ block('particle_content') }}
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block platform_content %}
+    {% set article_settings = tab.article %}
+    {% set filter = article_settings.filter %}
+    {% set sort = article_settings.sort %}
+    {% set limit = article_settings.limit %}
+    {% set display = article_settings.display %}
+    {% set display_first = article_settings.display_first %}
+
+    {# The tab's own filters (tab.article.filter, .limit, .sort) applied to the particle's content source, items in
+       the Joomla article shape: genesis.content.articles(). #}
+    {% set tab_content = genesis.content.legacy({source: 'joomla', article: tab.article}, {}, {limit: 2, offset: 0, orderby: 'publish_up', ordering: 'ASC'})|merge({source: particle_content.source}) %}
+    {% set start = limit.start + max(0, ajax.start|int) %}
+    {% set articles = genesis.content.articles(tab_content, true, max(0, ajax.start|int)) %}
+    {% set total = genesis.content.total(tab_content) %}
+
+    <div class="g-articletabs-columns">
+
+        {% for article in articles %}
+            {% if loop.first %}
+                <div class="g-articletabs-column-first">
+                    <div class="g-articletabs-item">
+                        {% if display_first.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+                            {% if article.images.image_intro and display_first.image.enabled == 'intro' or display_first.image.enabled == 'show' %}
+                                <div class="g-articletabs-item-image">
+                                    <a href="{{ article.route }}">
+                                        <img src="{{ url(article.images.image_intro) }}" {{ article.images.image_intro|imagesize|raw }} />
+                                    </a>
+                                </div>
+                            {% elseif article.images.image_fulltext and display_first.image.enabled == 'full' %}
+                                <div class="g-articletabs-item-image">
+                                    <a href="{{ article.route }}">
+                                        <img src="{{ url(article.images.image_fulltext) }}" {{ article.images.image_fulltext|imagesize|raw }} />
+                                    </a>
+                                </div>
+                            {% endif %}
+                        {% endif %}
+
+                        {% if display_first.date.enabled or display_first.author.enabled %}
+                            <div class="g-articletabs-item-details">
+                                {% if display_first.date.enabled %}
+                                    <span class="g-articletabs-item-date">
+                                        {% if display_first.date.enabled == 'published' %}
+                                            {{ article.publish_up|date(display_first.date.format) }}
+                                        {% elseif display_first.date.enabled == 'modified' %}
+                                            {{ article.modified|date(display_first.date.format) }}
+                                        {% else %}
+                                            {{ article.created|date(display_first.date.format) }}
+                                        {% endif %}
+
+                                        {%- if display_first.author.enabled %},  {% endif %}
+                                    </span>
+                                {% endif %}
+
+                                {% if display_first.author.enabled %}
+                                    <span class="g-articletabs-item-author">
+                                        {{ article.author.name }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+
+                        {% if display_first.title.enabled %}
+                            <div class="g-articletabs-item-title">
+                                <h3 class="g-item-title">
+                                    <a href="{{ article.route }}">
+                                        {{ display_first.title.limit ? article.title|truncate_text(display_first.title.limit) : article.title }}
+                                    </a>
+                                </h3>
+                            </div>
+                        {% endif %}
+
+                        {% if display_first.text.type %}
+                            {% set article_text = display_first.text.type == 'intro' ? article.introtext : article.text %}
+                            <div class="g-articletabs-item-text">
+                                {% if display_first.text.formatting == 'text' %}
+                                    {{ article_text|truncate_text(display_first.text.limit)|raw }}
+                                {% else %}
+                                    {{ article_text|truncate_html(display_first.text.limit)|raw }}
+                                {% endif %}
+                            </div>
+                        {% endif %}
+
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+
+        <div class="g-articletabs-column-second">
+
+            {% for article in articles %}
+                {% if not loop.first %}
+                    <div class="g-articletabs-item">
+
+                        <div class="g-articletabs-item-imagecontainer">
+                            {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+                                {% if article.images.image_intro and display.image.enabled == 'intro' or display.image.enabled == 'show' %}
+                                    <div class="g-articletabs-item-image">
+                                        <a href="{{ article.route }}">
+                                            <img src="{{ url(article.images.image_intro) }}" {{ article.images.image_intro|imagesize|raw }} />
+                                        </a>
+                                    </div>
+                                {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+                                    <div class="g-articletabs-item-image">
+                                        <a href="{{ article.route }}">
+                                            <img src="{{ url(article.images.image_fulltext) }}" {{ article.images.image_fulltext|imagesize|raw }} />
+                                        </a>
+                                    </div>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+
+                        <div class="g-articletabs-item-content">
+                            {% if display.title.enabled %}
+                                <div class="g-articletabs-item-title">
+                                    <h3 class="g-item-title">
+                                        <a href="{{ article.route }}">
+                                            {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+                                        </a>
+                                    </h3>
+                                </div>
+                            {% endif %}
+
+                            {% if display.date.enabled or display.author.enabled %}
+                                <div class="g-articletabs-item-details">
+                                    {% if display.date.enabled %}
+                                        <span class="g-articletabs-item-date">
+                                            {% if display.date.enabled == 'published' %}
+                                                {{ article.publish_up|date(display.date.format) }}
+                                            {% elseif display.date.enabled == 'modified' %}
+                                                {{ article.modified|date(display.date.format) }}
+                                            {% else %}
+                                                {{ article.created|date(display.date.format) }}
+                                            {% endif %}
+
+                                            {%- if display.author.enabled %},  {% endif %}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if display.author.enabled %}
+                                        <span class="g-articletabs-item-author">
+                                            {{ article.author.name }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+
+                            {% if display.text.type %}
+                                {% set article_text = display.text.type == 'intro' ? article.introtext : article.text %}
+                                <div class="g-articletabs-item-text">
+                                    {% if display.text.formatting == 'text' %}
+                                        {{ article_text|truncate_text(display.text.limit)|raw }}
+                                    {% else %}
+                                        {{ article_text|truncate_html(display.text.limit)|raw }}
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+        </div>
+    </div>
+
+    {% if total > limit.total and limit.pagination_buttons %}
+        <div class="g-articletabs-pagination">
+            <button class="button float-start pagination-button articletabs-pagination-button pagination-button-prev" data-id="{{ id }}" data-tab="{{ tab_index }}" data-start="{{ max(0, start - limit.total) }}"{{ start - limit.total < 0 ? ' disabled' }}>Prev</button>
+            <button class="button float-end pagination-button articletabs-pagination-button pagination-button-next" data-id="{{ id }}" data-tab="{{ tab_index }}" data-start="{{ start + limit.total }}"{{ start + limit.total >= total ? ' disabled' }}>Next</button>
+            <div class="clearfix"></div>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block particle_content %}
+    <div class="g-articletabs-columns">
+
+        {% for item in tab.items %}
+            {% if loop.first %}
+                <div class="g-articletabs-column-first">
+                    <div class="g-articletabs-item">
+                        {% if item.image %}
+                            <div class="g-articletabs-item-image">
+                                <a href="{{ item.link|default('#') }}">
+                                    <img src="{{ url(item.image) }}" {{ item.image|imagesize|raw }} />
+                                </a>
+                            </div>
+                        {% endif %}
+
+                        {% if item.date or item.author %}
+                            <div class="g-articletabs-item-details">
+                                {% if item.date %}
+                                    <span class="g-articletabs-item-date">
+                                        {{ item.date }}
+
+                                        {%- if item.author %},  {% endif %}
+                                    </span>
+                                {% endif %}
+
+                                {% if item.author %}
+                                    <span class="g-articletabs-item-author">
+                                        {{ item.author }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+
+                        {% if item.title %}
+                            <div class="g-articletabs-item-title">
+                                <h3 class="g-item-title">
+                                    <a href="{{ item.link|default('#') }}">
+                                        {{ item.title|raw }}
+                                    </a>
+                                </h3>
+                            </div>
+                        {% endif %}
+
+                        {% if item.content %}
+                            <div class="g-articletabs-item-text">
+                                {{ item.content|raw }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+
+        <div class="g-articletabs-column-second">
+
+            {% for item in tab.items %}
+                {% if not loop.first %}
+                    <div class="g-articletabs-item">
+
+                        <div class="g-articletabs-item-imagecontainer">
+                            {% if item.image %}
+                                <div class="g-articletabs-item-image">
+                                    <a href="{{ item.link|default('#') }}">
+                                        <img src="{{ url(item.image) }}" {{ item.image|imagesize|raw }} />
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="g-articletabs-item-content">
+                            {% if item.title %}
+                                <div class="g-articletabs-item-title">
+                                    <h3 class="g-item-title">
+                                        <a href="{{ item.link|default('#') }}">
+                                            {{ item.title|raw }}
+                                        </a>
+                                    </h3>
+                                </div>
+                            {% endif %}
+
+                            {% if item.date or item.author %}
+                                <div class="g-articletabs-item-details">
+                                    {% if item.date %}
+                                        <span class="g-articletabs-item-date">
+                                            {{ item.date }}
+
+                                            {%- if item.author %},  {% endif %}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if item.author %}
+                                        <span class="g-articletabs-item-author">
+                                            {{ item.author }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+
+                            {% if item.content %}
+                                <div class="g-articletabs-item-text">
+                                    {{ item.content|raw }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-assets://js/tabs.js'), 11, 'footer') %}
+    <script>
+        document.addEventListener('click', async (event) => {
+            const button = event.target.closest('button.articletabs-pagination-button');
+            if (!button) return;
+            event.preventDefault();
+            const target = document.getElementById(`tab-${button.dataset.id}-${button.dataset.tab}`);
+            const url = new URL(window.location.href);
+            Object.entries({
+                option: 'com_ajax',
+                plugin: 'particle',
+                Itemid: '{{ genesis.page.itemid|int }}',
+                id: button.dataset.id,
+                tab: button.dataset.tab,
+                start: button.dataset.start,
+                format: 'json'
+            }).forEach(([key, value]) => url.searchParams.set(key, value));
+            try {
+                const response = await fetch(url, { headers: { Accept: 'application/json' } });
+                if (!response.ok) throw new Error(`Request failed (${response.status})`);
+                const payload = await response.json();
+                target.innerHTML = payload.data?.[0]?.html || payload.message || '';
+            } catch (error) {
+                target.textContent = 'Content could not be loaded.';
+            }
+        });
+    </script>
+{% endblock %}

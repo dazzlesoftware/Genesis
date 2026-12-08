@@ -1,0 +1,25 @@
+{% extends 'forms/' ~ layout|default('field') ~ '.html.twig' %}
+
+{#
+  The Style Preset of a particle type on the Styles page (docs/architecture/particle-design-system.md,
+  "Styles page"): one radio card per preset the particle supports, the first (empty value) being the
+  Particle Styles without a preset. Ids are unique per field (several panels share a page).
+#}
+{% block input %}
+    {% set fieldName = (scope ~ name)|fieldName %}
+    {% set idBase = 'g-sp-' ~ fieldName|replace({'[': '-', ']': '', '.': '-'}) %}
+    <div class="g-style-presets" role="radiogroup" aria-label="{{ field.label|trans_key('GENESIS_FORM_FIELD', scope, name, 'LABEL') }}">
+        {% for key, text in field.options %}
+            {% set key = key ~ '' %}
+            {% set id = idBase ~ '-' ~ (key ?: 'default') %}
+            {% set info = field.presets[key] ?? {} %}
+            <label class="g-style-preset-option{{ value == key ? ' is-checked' }}" for="{{ id }}">
+                <input type="radio" id="{{ id }}" name="{{ fieldName }}" value="{{ key }}"{{ value == key ? ' checked="checked"' }}{% if field.required in ['on', 'true', 1] %} required="required"{% endif %} data-g-style-preset-input>
+                <span class="g-style-preset-text">
+                    <span class="g-style-preset-title">{{ text }}</span>
+                    {% if info.description is defined and info.description %}<span class="g-style-preset-description">{{ info.description }}</span>{% endif %}
+                </span>
+            </label>
+        {% endfor %}
+    </div>
+{% endblock %}

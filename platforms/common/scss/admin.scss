@@ -1,0 +1,106 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+
+// Load Third Party Libraries
+
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
+
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+[data-genesis-container] {
+	@import "genesis-core";
+	@import "genesis-core/responsive";
+
+	// Admin templates and scripts hide elements with .hide (for example the
+	// "Inheriting from" overlay of particle forms and position assignments).
+	// Genesis Core no longer ships this legacy class for the front-end.
+	.hide {
+		display: none !important;
+	}
+}
+
+// Load Template Configuration
+@import "configuration/admin/base";
+
+// Colour tokens of the light and dark modes (--g-admin-*)
+@import "admin/color-modes";
+
+// Load Admin Mixins
+@import "admin/mixins/base";
+
+// Load Template Library
+@import "admin/modules/base";
+
+// TEMPLATE COMPONENTS
+
+// Core
+@import "admin/core";
+@import "admin/fonts";
+
+// Main
+@import "admin/main";
+@import "admin/overview";
+
+// Settings
+@import "admin/settings";
+
+// Styles
+@import "admin/styles";
+
+// Particle design system: grouped particle forms, Particle Presets
+@import "admin/particle-design";
+
+// Assignments
+@import "admin/assignments";
+
+// Configurations
+@import "admin/configurations";
+
+// Positions
+@import "admin/positions";
+
+// Headers
+@import "admin/headers";
+
+// Nav Bar
+@import "admin/navbar";
+
+// Typography
+@import "admin/typography";
+
+// Buttons
+@import "admin/buttons";
+
+// Input Grups
+@import "admin/input-groups";
+
+// Layout Manager
+@import "admin/layout-manager";
+@import "admin/layout-editor";
+
+// Page Settings
+@import "admin/page-settings";
+
+// Menu Editor
+@import "admin/menu";
+
+// Modal
+@import "admin/modules/modal";
+@import "admin/modal";
+
+// Popover
+@import "admin/popover";
+
+// Fields
+@import "admin/fields";
+
+// Changelog
+@import "admin/changelog";
+
+// Tooltips
+@import "admin/tooltips";
+
+// RTL
+@import "admin/rtl";

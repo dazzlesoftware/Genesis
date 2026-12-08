@@ -1,0 +1,18 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+    <div class="row">
+        {% for member in particle.members %}
+            <div class="col">
+                <img alt="image" src="{{ url(member.image)|default('http://www.placehold.it/200x250/f4f4f4') }}">
+            </div>
+            <div class="col">
+                <div class="genesis-content">
+                    <h3>{{ member.name|e }}</h3>
+                    <h6>{{ member.role|e }}</h6>
+                    {{ member.description }}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,43 @@
+name: Timeline
+description: Display dated content in a responsive vertical timeline.
+type: particle
+category: content
+icon: fa-history
+configuration: {caching: {type: static}}
+form:
+  fields:
+    enabled: {type: input.checkbox, label: Enabled, default: true}
+    class: {type: input.selectize, label: CSS Classes}
+    stylesource: {type: select.select, label: Style Source, default: inherit, description: Inherit the outline defaults from Particle Styles or use the values below., options: {inherit: Inherit from Particle Styles, override: Override in This Particle}}
+    title: {type: input.text, label: Particle Title}
+    alignment: {type: select.select, label: Override Timeline Layout, default: alternate, options: {alternate: Alternating, left: Content Right, right: Content Left}}
+    linecolor: {type: input.colorpicker, label: Override Line Color, default: '#dddddd'}
+    markercolor: {type: input.colorpicker, label: Override Marker Color, default: '#3366ff'}
+    datecolor: {type: input.colorpicker, label: Override Date Color, default: '#3366ff'}
+    cardbackground: {type: input.colorpicker, label: Override Card Background, default: '#ffffff'}
+    cardcolor: {type: input.colorpicker, label: Override Card Text Color, default: '#444444'}
+    gap: {type: input.number, label: Override Item Gap, min: 0, default: 32}
+    _content:
+      import@:
+        type: content/source
+        context: genesis-blueprints://
+
+    items:
+      type: collection.list
+      show_when: {field: content.source, value: manual}
+      array: true
+      label: Timeline Items
+      value: title
+      ajax: true
+      fields:
+        .title: {type: input.text, label: Title, default: Timeline item}
+        .enabled: {type: input.checkbox, label: Enabled, default: true}
+        .date: {type: input.text, label: Start Date}
+        .enddate: {type: input.text, label: End Date}
+        .icon: {type: input.icon, label: Marker Icon}
+        .image: {type: input.imagepicker, label: Image}
+        .imageshape: {type: select.select, label: Image Shape, default: rounded, options: {square: Square, rounded: Rounded, circle: Circle}}
+        .content: {type: textarea.textarea, label: Content}
+        .link: {type: input.text, label: Link, description: Optional. Wraps the item title in a link when set.}
+        .target: {type: select.select, label: Link Target, default: _self, options: {_self: Current Window, _blank: New Window}}
+        .subtitle: {type: input.text, label: Subtitle, description: Optional secondary line shown after the title.}

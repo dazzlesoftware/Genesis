@@ -1,0 +1,35 @@
+.g-simplemenu-particle {
+    display: flex;
+    justify-content: space-around;
+
+    .g-simplemenu-container {
+        @include media-breakpoint-down(md) {
+            text-align: center;
+        }
+
+        h6 {
+            margin: 0 0 $content-margin;
+            font-weight: $font-weight-black;
+
+            @include media-breakpoint-down(md) {
+                margin: 0 0 ($content-margin * 2);
+            }
+            & { @include responsive-font($responsive-font-size + 0.1, $core-font-size, false, false); }
+        }
+
+        .g-simplemenu {
+            list-style: none;
+            margin: 0;
+            font-weight: $font-weight-regular;
+            @include responsive-font($responsive-font-size + 0.1, $core-font-size, false, false);
+
+            @include media-breakpoint-down(md) {
+                margin: 0 0 ($content-margin * 2);
+            }
+
+            li {
+                padding: $content-margin - 0.4 0;
+            }
+        }
+    }
+}

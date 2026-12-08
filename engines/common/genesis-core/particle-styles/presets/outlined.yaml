@@ -1,0 +1,32 @@
+# Framework particle style preset (docs/architecture/particle-design-system.md, "Presets").
+title: Outlined
+description: A transparent surface with an accent border; filled with the solid accent on hover.
+order: 30
+appearance: any
+requires: [surface, fill, border, icon-surface]
+roles:
+  # No surface of their own: the particle's text follows the colour of what it sits on
+  # (currentColor = the inherited text colour), so a light theme section, a dark one or a
+  # dark colour mode all stay readable.
+  text: currentColor
+  heading: currentColor
+  muted: currentColor
+  surface: transparent
+  # Transparent on hover too: otherwise the particle's own hover background (Feature #eef1f6) sat
+  # under the theme's text colour (a light grey in some themes).
+  surface-hover: transparent
+  border: 'var(--g-color-accent)'
+  border-hover: 'var(--g-color-accent-hover)'
+  border-width: 2
+  shadow: none
+  icon-surface: transparent
+  icon: 'var(--g-page-accent-text)'
+  icon-surface-hover: 'var(--g-color-accent-solid)'
+  icon-hover: 'var(--g-color-on-accent-solid)'
+  fill: transparent
+  fill-border: 'var(--g-color-accent)'
+  on-fill: 'var(--g-page-accent-text)'
+  fill-hover: 'var(--g-color-accent-solid)'
+  fill-border-hover: 'var(--g-color-accent-solid)'
+  on-fill-hover: 'var(--g-color-on-accent-solid)'
+  color-mode: custom

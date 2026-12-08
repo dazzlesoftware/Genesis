@@ -1,0 +1,46 @@
+name: Development Builds
+
+# Builds the development packages of every platform on each push to master and keeps them as a
+# workflow artifact (Actions run page, 14 days). Nothing is published.
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  build-dev:
+    if: "github.repository == 'dazzlesoftware/Genesis'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.3
+          extensions: opcache, gd, zip
+          tools: composer:v2
+          coverage: none
+        env:
+          COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install packages
+        run: |
+          sudo apt-get -y update -qq  < /dev/null > /dev/null
+          sudo apt-get -y install -qq git zip php-zip < /dev/null > /dev/null
+      - name: Get composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir -d bin/builder)" >> $GITHUB_OUTPUT
+      - name: Cache dependencies
+        uses: actions/cache@v3
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+      - name: Build Genesis packages
+        run: composer build-dev
+      - name: Keep the packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: genesis-dev-packages
+          path: dist/*.zip
+          retention-days: 14

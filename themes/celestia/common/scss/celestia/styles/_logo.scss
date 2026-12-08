@@ -1,0 +1,26 @@
+.g-logo {
+    color: $black;
+    font-weight: $font-weight-ultrabold;
+    font-size: $core-font-size + 0.5;
+    @include media-breakpoint-down(sm) {
+        font-weight: $font-weight-bold;
+    }
+    @include media-breakpoint-down(md) {
+        text-align: center;
+        display: block;
+    }
+    img {
+        padding-right: 1rem;
+        @include media-breakpoint-down(md) {
+            padding: 0 7rem;
+        }
+        @include media-breakpoint-down(sm) {
+            padding: 0 5rem;
+        }
+        .dir-rtl & {
+            padding-right: 0;
+            padding-left: 1rem;
+        }
+    }
+
+}

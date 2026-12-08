@@ -1,0 +1,179 @@
+version: 3
+preset:
+  image: 'genesis-admin://images/layouts/3-col-left.png'
+  name: 3_column_-_left
+  timestamp: 1443802396
+layout:
+  /top/:
+    -
+      - system-messages-7705
+    -
+      - 'position-top-a 4'
+      - 'position-top-b 4'
+      - 'position-top-c 4'
+  /navigation/:
+    -
+      - 'position-navigation-a 4'
+      - 'position-navigation-b 4'
+      - 'position-navigation-c 4'
+  /header/:
+    -
+      - 'position-header-a 4'
+      - 'position-header-b 4'
+      - 'position-header-c 4'
+  /showcase/:
+    -
+      - 'position-showcase-a 4'
+      - 'position-showcase-b 4'
+      - 'position-showcase-c 4'
+  /above/:
+    -
+      - 'position-above-a 4'
+      - 'position-above-b 4'
+      - 'position-above-c 4'
+  /utility/:
+    -
+      - 'position-utility-a 4'
+      - 'position-utility-b 4'
+      - 'position-utility-c 4'
+  /feature/:
+    -
+      - 'position-feature-a 4'
+      - 'position-feature-b 4'
+      - 'position-feature-c 4'
+  container-main:
+    -
+      -
+        'mainbody 7':
+          -
+            - 'position-mainbar-a 4'
+            - 'position-mainbar-b 4'
+            - 'position-mainbar-c 4'
+          -
+            - system-content-4978
+      -
+        'sidebar 2':
+          -
+            - position-sidebar
+      -
+        'aside 2':
+          -
+            - position-aside
+  /expanded/:
+    -
+      - 'position-expanded-a 4'
+      - 'position-expanded-b 4'
+      - 'position-expanded-c 4'
+  /extension/:
+    -
+      - 'position-extension-a 4'
+      - 'position-extension-b 4'
+      - 'position-extension-c 4'
+  /bottom/:
+    -
+      - 'position-bottom-a 4'
+      - 'position-bottom-b 4'
+      - 'position-bottom-c 4'
+  /footer/:
+    -
+      - 'position-footer-a 4'
+      - 'position-footer-b 4'
+      - 'position-footer-c 4'
+    -
+      - 'logo-6548 2'
+      - 'horizontalmenu-8111 7'
+      - 'social-9832 2'
+  /copyright/:
+    -
+      - 'branding-7130 3'
+      - 'copyright-1305 6'
+      - 'totop-1599 3'
+    -
+      - 'position-copyright-a 4'
+      - 'position-copyright-b 4'
+      - 'position-copyright-c 4'
+  offcanvas:
+    -
+      - logo-8990
+    -
+      - social-1506
+    -
+      - mobile-menu-2733
+    -
+      - position-offcanvas
+structure:
+  top:
+    type: section
+    attributes:
+      id: g-top
+      boxed: ''
+  navigation:
+    type: section
+    attributes:
+      id: g-navigation
+      boxed: ''
+  header:
+    attributes:
+      id: g-header
+      boxed: ''
+  showcase:
+    type: section
+    attributes:
+      id: g-showcase
+      boxed: ''
+  above:
+    type: section
+    attributes:
+      id: g-above
+      boxed: ''
+  utility:
+    type: section
+    attributes:
+      id: g-utility
+      boxed: ''
+  feature:
+    type: section
+    attributes:
+      id: g-feature
+      boxed: ''
+  mainbody:
+    type: section
+    attributes:
+      id: g-mainbody
+  sidebar:
+    type: section
+    attributes:
+      id: g-sidebar
+  aside:
+    attributes:
+      id: g-aside
+  expanded:
+    type: section
+    attributes:
+      id: g-expanded
+      boxed: ''
+  extension:
+    type: section
+    attributes:
+      id: g-extension
+      boxed: ''
+  bottom:
+    type: section
+    attributes:
+      id: g-bottom
+      boxed: ''
+  footer:
+    attributes:
+      id: g-footer
+      boxed: ''
+  copyright:
+    type: section
+    attributes:
+      id: g-copyright
+      boxed: ''
+  offcanvas:
+    attributes:
+      id: g-offcanvas
+content:
+  system-messages-7705:
+    title: Messages

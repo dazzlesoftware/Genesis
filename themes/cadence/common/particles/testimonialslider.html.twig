@@ -1,0 +1,63 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% set attr_extra = '' %}
+{% if particle.extra %}
+    {% for attributes in particle.extra %}
+        {% for key, value in attributes %}
+            {% set attr_extra = attr_extra ~ ' ' ~ key|e ~ '="' ~ value|e('html_attr') ~ '"' %}
+        {% endfor %}
+    {% endfor %}
+{% endif %}
+
+{% block particle %}
+
+    <div id="{{ id }}" class="g-testimonialslider {{ particle.class|e }}" data-testimonialslider-id="{{ id }}" data-testimonialslider-speed="{{ particle.speed|default('10') }}" data-testimonialslider-rtl="{% if genesis.page.direction == 'rtl' %}true{% else %}false{% endif %}" data-testimonialslider-matchheight="{{ particle.matchheight|default('enabled') }}" data-testimonialslider-mobile="{{ genesis.config.get('styles.breakpoints.mobile-menu-breakpoint')|default('51rem') }}" {{ attr_extra|raw }}>
+        <div class="g-testimonialslider-carousel" data-testimonialslider-carousel-id="{{ id }}" {% if particle.matchheight == 'enabled' %}style="height: 50px;"{% elseif particle.matchheight == 'disabled' and particle.fixedheight %}style="height: {{ particle.fixedheight|css_value }}px;"{% endif %}>
+
+            {% for item in particle.items %}
+                <div class="g-testimonialslider-carousel-item-container">
+                    <div class="g-testimonialslider-carousel-item-content">
+                    {% if item.description %}
+                        <div class="g-testimonialslider-carousel-item-description">
+                            {{ item.description|raw }}
+                        </div>
+                    {% endif %}
+
+                    {% if item.avatar or item.author or item.authortitle %}
+                        <div class="g-testimonialslider-carousel-item-author-details">
+                            {% if item.avatar %}
+                                <div class="g-testimonialslider-carousel-item-avatar">
+                                    <img src="{{ url(item.avatar)|e }}" alt="{{ item.author|e }}" />
+                                </div>
+                            {% endif %}
+
+                            {% if item.author or item.authortitle %}
+                                <div class="g-testimonialslider-carousel-item-author-name-title">
+                                    {% if item.author %}
+                                        <div class="g-testimonialslider-carousel-item-author">
+                                            {{ item.author|e }}
+                                        </div>
+                                    {% endif %}
+
+                                    {% if item.authortitle %}
+                                        <div class="g-testimonialslider-carousel-item-author-title">
+                                            {{ item.authortitle|e }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascript_footer %}
+{% do genesis.document.addScript(url('genesis-assets://js/css-length.js'), 10, 'footer') %}
+{% do genesis.document.addScript(url('genesis-assets://js/testimonial-slider.js'), 10, 'footer') %}
+{% endblock %}

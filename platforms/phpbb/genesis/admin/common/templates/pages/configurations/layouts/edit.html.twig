@@ -1,0 +1,165 @@
+{% extends ajax-suffix ? "@genesis-admin/partials/ajax.html.twig" : "@genesis-admin/partials/base.html.twig" %}
+
+{% block genesis %}
+{% if configuration == 'default' and genesis.platform.no_base_layout %}
+
+<h2 class="page-title">{{ 'GENESIS_PLATFORM_LAYOUT'|trans }}</h2>
+<p>{{ 'GENESIS_PLATFORM_BASE_LAYOUT_DESC'|trans }}</p>
+
+{% else %}
+
+<div class="lm-layout-workspace" data-lm-container="">
+    {# The column picker clones these definitions. They are data, not a second UI. #}
+    <div class="genesis-lm-particles-picker lm-particle-template-registry" hidden aria-hidden="true">
+        <div class="particles-container">
+                {% for key, list in particles %}
+                    {% for type, particle in list %}
+                        {% for item_key, item in particle %}
+                            {% set isDisabled = not genesis.config.get('particles.' ~ item_key ~ '.enabled', true) %}
+                            <div class="genesis-lm-particle-{{ type }} particle-category-{{ item._genesis_category_slug|default('general') }}"
+                                data-lm-blocktype="{{ type }}"
+                                data-lm-subtype="{{ item_key }}"
+                                data-lm-icon="{{ item.icon|default('fa-cube') }}"
+                                data-lm-category-label="{{ key|capitalize }}"
+                                {% if item._genesis_source|default(null) == 'theme' %}data-lm-source="theme"{% endif %}
+                                data-lm-category="{{ item._genesis_category_slug|default('general') }}"
+                                {% if isDisabled %}
+                                data-lm-disabled=""
+                                title="{{ 'GENESIS_PLATFORM_PARTICLE_DISABLED'|trans }}"
+                                {% endif %}
+                            >
+                                <span class="particle-icon" {{ isDisabled ? 'data-lm-disabled' : '' }}>
+                                    <i class="fa fa-fw {{ item.icon|default('fa-cube') }}" aria-hidden="true" {{ isDisabled ? 'data-lm-disabled' : '' }}></i>
+                                </span>
+                                <span class="particle-title" {{ isDisabled ? 'data-lm-disabled' : '' }}>{{ item.name }}</span>
+                            </div>
+                        {%  endfor %}
+                    {% endfor %}
+                {% endfor %}
+        </div>
+    </div>
+    <div class="main-block">
+        <span class="float-end">
+            {#<a href="#" class="button"><i class="fa fa-fw fa-sign-in" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_IMPORT'|trans }}</span></a>
+            <a href="#" class="button"><i class="fa fa-fw fa-sign-out" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_EXPORT'|trans }}</span></a>#}
+            <button href="#"
+                    class="button"
+                    role="button"
+                    data-lm-switcher="{{ genesis.route(switcher_url) }}"
+                    aria-label="{{ 'GENESIS_PLATFORM_LM_LOAD_PRESET'|trans }}">
+                <i class="fa fa-fw fa-code-branch" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LOAD'|trans }}</span>
+            </button>
+            <div class="button" data-g-popover role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                <span><i class="far fa-fw fa-trash-alt" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_CLEAR'|trans }} <i class="font-small fa fa-fw fa-chevron-down" aria-hidden="true"></i></span>
+                <ul data-popover-content class="hidden">
+                    <li data-g-popover-follow>
+                        <a tabindex="0"
+                           href="#"
+                           data-lm-clear="full"
+                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}: {{ 'GENESIS_PLATFORM_LM_CLEAR_FULL'|trans }}"
+                        ><i class="fa fa-fw fa-trash" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_LM_CLEAR_FULL'|trans }}
+                        </a>
+                    </li>
+                    <li data-g-popover-follow>
+                        <a tabindex="0"
+                           href="#"
+                           data-lm-clear="keep-inheritance"
+                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}: {{ 'GENESIS_PLATFORM_LM_CLEAR_KEEP_INHERITANCE'|trans }}"
+                        ><i class="far fa-fw fa-trash-alt" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_LM_CLEAR_KEEP_INHERITANCE'|trans }}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <button href="#"
+                    class="button button-primary button-save"
+                    role="button"
+                    data-save="Layout"
+                    aria-label="{{ 'GENESIS_PLATFORM_SAVE_LAYOUT'|trans }}"
+            >
+                <i class="fa fa-fw fa-check" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_SAVE_LAYOUT'|trans }}</span>
+            </button>
+        </span>
+        <h2 class="page-title layout-title">
+            <span class="title">{{ 'GENESIS_PLATFORM_LAYOUT'|trans }} <small>({{ preset_title|default('GENESIS_PLATFORM_LM_PRESET_UNKNOWN'|trans) }})</small></span>
+        </h2>
+
+        <div class="lm-newblocks lm-toolbar clearfix" data-lm-blocktypes="">
+            <span class="lm-toolbar-start">
+                {# Reorder mode: the layout as an outline next to the visual layout (lm/reorder-tree.js). #}
+                <button type="button" class="button" data-lm-reorder aria-pressed="false" aria-controls="lm-reorder-panel">
+                    <i class="fa fa-fw fa-sitemap" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LM_REORDER'|trans }}</span>
+                </button>
+                <details class="lm-shortcuts">
+                    <summary class="button"><i class="fa fa-fw fa-keyboard" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LM_SHORTCUTS'|trans }}</span></summary>
+                    <dl class="lm-shortcuts-list">
+                        <dt><kbd>Ctrl</kbd> / <kbd>&#8984;</kbd> + <kbd>Z</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_UNDO'|trans }}</dd>
+                        <dt><kbd>Ctrl</kbd> / <kbd>&#8984;</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>, <kbd>Ctrl</kbd> + <kbd>Y</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_REDO'|trans }}</dd>
+                        <dt><kbd>Alt</kbd> + <kbd>&larr;</kbd> <kbd>&rarr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_MOVE'|trans }}</dd>
+                        <dt><kbd>Alt</kbd> + <kbd>Home</kbd> / <kbd>End</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_FIRST_LAST'|trans }}</dd>
+                        <dt><kbd>Shift</kbd> + <kbd>F10</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_MENU'|trans }}</dd>
+                        <dt><kbd>Esc</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_CANCEL'|trans }}</dd>
+                        <dt><kbd>&uarr;</kbd> <kbd>&darr;</kbd> <kbd>Space</kbd> <kbd>Enter</kbd></dt><dd>{{ 'GENESIS_PLATFORM_LM_SHORTCUT_TREE'|trans }}</dd>
+                    </dl>
+                </details>
+            </span>
+            <span class="float-end">
+                <span class="lm-unsaved-status" data-lm-unsaved hidden><i class="far fa-fw fa-circle" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_LM_UNSAVED'|trans }}</span>
+                <button type="button" data-lm-back="" class="button disabled" aria-disabled="true" aria-keyshortcuts="Control+Z"><i class="fa fa-fw fa-arrow-left" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_UNDO'|trans }}</button>
+                <button type="button" data-lm-forward="" class="button disabled" aria-disabled="true" aria-keyshortcuts="Control+Shift+Z Control+Y">{{ 'GENESIS_PLATFORM_REDO'|trans }} <i class="fa fa-fw fa-arrow-right" aria-hidden="true"></i></button>
+            </span>
+        </div>
+        <div id="page" class="lm-editor-area">
+            <aside id="lm-reorder-panel" data-lm-reorder-panel hidden aria-labelledby="lm-reorder-title"></aside>
+            <div class="lm-blocks"
+                 data-lm-page="{{ page_id }}"
+                 data-lm-preset="{{ preset|json_encode|e('html_attr') }}"
+                 data-lm-root="{{ layout|json_encode|e('html_attr') }}"
+            >
+            </div>
+            {% if layout is empty %}
+            <div id="lm-no-layout">
+                <div class="card full-width">
+                    <h4>{{ 'GENESIS_PLATFORM_NO_LAYOUT'|trans }}</h4>
+                    <div class="inner-params">
+                        {{ 'GENESIS_PLATFORM_NO_LAYOUT_DESC'|trans|raw }}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="g-footer-actions">
+            <span class="float-end">
+                <a href="#" class="button" data-lm-switcher="{{ genesis.route(switcher_url) }}">
+                    <i class="fa fa-fw fa-code-branch" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_LOAD'|trans }}</span>
+                </a>
+                <div data-g-popover class="button" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                <span><i class="far fa-fw fa-trash-alt" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_CLEAR'|trans }} <i class="fa fa-fw fa-chevron-down font-small" aria-hidden="true"></i></span>
+                <ul data-popover-content class="hidden">
+                    <li data-g-popover-follow>
+                        <a tabindex="0"
+                           href="#"
+                           data-lm-clear="full"
+                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}: {{ 'GENESIS_PLATFORM_LM_CLEAR_FULL'|trans }}"
+                        ><i class="fa fa-fw fa-trash" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_LM_CLEAR_FULL'|trans }}
+                        </a>
+                    </li>
+                    <li data-g-popover-follow>
+                        <a tabindex="0"
+                           href="#"
+                           data-lm-clear="keep-inheritance"
+                           aria-label="{{ 'GENESIS_PLATFORM_LM_CLEAR_LAYOUT'|trans }}: {{ 'GENESIS_PLATFORM_LM_CLEAR_KEEP_INHERITANCE'|trans }}"
+                        ><i class="far fa-fw fa-trash-alt" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_LM_CLEAR_KEEP_INHERITANCE'|trans }}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+                <a href="#" class="button button-primary button-save" data-save="Layout">
+                    <i class="fa fa-fw fa-check" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_SAVE_LAYOUT'|trans }}</span>
+                </a>
+            </span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

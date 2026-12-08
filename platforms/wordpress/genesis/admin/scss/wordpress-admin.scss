@@ -1,0 +1,59 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+
+// Load Third Party Libraries
+
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
+
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+// Load Optional Genesis Core Assets
+@import "genesis-core/theme/alerts";
+@import "wordpress-admin/alerts";
+
+// Load Admin Configuration
+@import "configuration/admin/base";
+
+// Contrast functions (WCAG)
+@import "wordpress-admin/contrast";
+
+// Core
+@import "wordpress-admin/core";
+
+// Keyboard focus
+@import "wordpress-admin/focus";
+
+// Buttons
+@import "wordpress-admin/buttons";
+
+// Sidebar
+@import "wordpress-admin/sidebar";
+
+// Headers
+@import "wordpress-admin/headers";
+
+// Footer
+@import "wordpress-admin/footer";
+
+// Modals
+@import "wordpress-admin/modals";
+
+// Overview
+@import "wordpress-admin/overview";
+
+// Typography
+@import "wordpress-admin/typography";
+
+// Layout Manager
+@import "wordpress-admin/layout-manager";
+
+// Navbar
+@import "wordpress-admin/navbar";
+
+// Settings
+@import "wordpress-admin/settings";
+
+// Widgets Page
+@import "wordpress-admin/widgets";

@@ -1,0 +1,34 @@
+meta: {  }
+head_bottom: ''
+atoms:
+  -
+    id: assets-3609
+    type: assets
+    title: 'Custom CSS / JS'
+    attributes:
+      enabled: '1'
+      css:
+        - { location: 'genesis-theme://css/animate.css', inline: '', extra: {  }, name: 'Animate CSS' }
+  -
+    type: frameworks
+    title: 'JavaScript Frameworks'
+    attributes:
+      enabled: '1'
+      bootstrap5:
+        enabled: '1'
+      mootools:
+        enabled: '0'
+        more: '0'
+    id: frameworks-1582
+  -
+    id: fixedheader-9630
+    type: fixedheader
+    title: 'Fixed Header'
+    attributes:
+      enabled: '1'
+      section: ''
+      pinnedbg: section
+      custombg: '#ffffff'
+      autohide: enabled
+      offset: ''
+      tolerance: ''

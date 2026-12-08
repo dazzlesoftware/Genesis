@@ -1,0 +1,33 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+    <div class="g-charts {{ particle.class|e }}">
+        {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
+        <div id="{{ id }}"></div>
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+<script src="{{ url('genesis-assets://js/line-chart.js') }}"></script>
+<script type="text/javascript">
+window.GenesisLineChart.render({
+    element: '{{ id }}',
+    data: [
+        {% for item in particle.items %}
+            { a: '{{ item.xkey|e('js') }}', b: "{% if ',' in item.ykey %}{{ item.ykey|replace({',':'.'})|e('js') }}{% else %}{{ item.ykey|e('js') }}{% endif %}" },
+        {% endfor %}
+    ],
+    axes: {% if particle.axes == 'enabled' %}true{% else %}false{% endif %},
+    resize: {% if particle.resize == 'enabled' %}true{% else %}false{% endif %},
+    grid: {% if particle.grid == 'enabled' %}true{% else %}false{% endif %},
+    lineColors: ['{{ particle.lineColor|e('js') }}'],
+    // The name of the data record attribute that contains x-values.
+    xkey: 'a',
+    // A list of names of data record attributes that contain y-values.
+    ykeys: ['b'],
+    // Labels for the ykeys -- will be displayed when you hover over the
+    // chart.
+    labels: ['{{ particle.label|e('js') }}']
+});
+</script>
+{% endblock %}

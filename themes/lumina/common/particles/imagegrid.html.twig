@@ -1,0 +1,31 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% do genesis.load('lightcase.init') %}
+
+{% block particle %}
+
+	{% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
+
+	<div class="g-imagegrid {{ particle.class|e }}">
+
+		{% if particle.desc %}<div class="g-imagegrid-desc">{{ particle.desc|raw }}</div>{% endif %}
+
+		<div class="g-imagegrid-wrapper {{ particle.cols|e }}">
+			{% for imagegriditem in particle.imagegriditems %}
+			    <div class="g-imagegrid-item">
+			        {# The image names the link: caption, else title or subtitle (themes differ); an unnamed item gets its position. #}
+			        {% set imagegridName = (imagegriditem.caption|default('') ?: imagegriditem.title|default('') ?: imagegriditem.subtitle|default(''))|striptags|trim %}
+			        <a class="g-imagegrid-link"{% if not imagegridName %} aria-label="Image {{ loop.index }}"{% endif %} href="{{ url(imagegriditem.image)|e }}" data-rel="lightcase{% if particle.album %}:{{ particle.album }}{% endif %}"><img src="{{ url(imagegriditem.image)|e }}" alt="{{ imagegridName|e }}">
+              <div class="indicator"><div>+</div></div>
+              </a>
+			    </div>
+			{% endfor %}
+		</div>
+
+	</div>
+
+{% endblock %}
+
+{% block javascript_footer %}
+<script type="text/javascript">window.getSize = function() { return {x: window.innerWidth, y: window.innerHeight } };</script>
+{% endblock %}

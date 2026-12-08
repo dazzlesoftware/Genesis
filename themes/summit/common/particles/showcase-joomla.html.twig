@@ -1,0 +1,125 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, true) %}
+
+{# Desktop #}
+<div class="g-showcase-slides desktop">
+    {% for row in articles | batch(4) %}
+        {% if loop.first %}{% set set_id = 'finished' %}
+        {% else %}{% set set_id = '' %}
+        {% endif %}
+
+        <div class="g-showcase-slides-set {% if particle.demo == " enabled" %}{% if loop.index == preset %}active{% endif %}{% else %}{% if loop.first %}active{% endif %}{% endif %}">
+
+            {% for article in row %}
+                {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+                    {% if article.images.image_intro and display.image.enabled == 'intro' %}
+                        {% set article_image = article.images.image_intro %}
+                    {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+                        {% set article_image = article.images.image_fulltext %}
+                    {% endif %}
+                {% endif %}
+
+                <div class="g-showcase-slides-slide item-{{ loop.index }} {{ set_id }}">
+                    <img src="{{ url(article_image)|e }}" alt="{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}">
+                    {% if loop.last %}
+                        <div class="g-showcase-slides-slide-content">
+
+                            {% if display.title.enabled and article.title %}
+                                <h3>{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}</h3>
+                            {% endif %}
+
+                            {% if display.text.type %}
+                                {% set article_text = display.text.type == 'intro' ? article.introtext: article.text %}
+
+                                {% if display.text.formatting == 'text' %}
+                                    {{ article_text|truncate_text(display.text.limit)|raw }}
+                                {% else %}
+                                    {{ article_text|truncate_html(display.text.limit)|raw }}
+                                {% endif %}
+
+                            {% endif %}
+
+                            {% if display.read_more.enabled %}
+                                <div class="g-showcase-slides-slide-button">
+                                    <a href="{{ article.route|e }}" target="{{ article.buttontarget|default('_self')|e }}" title="{{ article.title|e }}" class="button {{ display.read_more.css }}">{{ display.read_more.label|default('Read More...') }}</a>
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+    <div class="swiper-navigation">
+        <div class="swiper-button-prev">
+            <i class="fa fa-angle-up" aria-hidden="true"></i>
+        </div>
+        <div class="swiper-button-next">
+            <i class="fa fa-angle-down" aria-hidden="true"></i>
+        </div>
+    </div>
+</div>
+
+{# Mobile #}
+<div class="g-showcase-slides mobile g-swipercarousel swiper" data-showcase-slides-id="{{ id }}"
+        data-g-swiper
+        data-slides-per-view="{{ particle.displayitems|default(1)|e }}"
+        data-navigation="{{ particle.nav|default('disabled')|e }}"
+        data-pagination="{{ particle.dots|default('disabled')|e }}"
+        data-loop="{{ particle.loop|default('disabled')|e }}"
+        data-autoplay="{{ particle.autoplay|default('disabled')|e }}"
+        data-autoplay-delay="{{ particle.autoplaySpeed|default(particle.autoplayTimeout|default(5000))|e }}"
+        data-pause-on-hover="{{ particle.pauseOnHover|default('enabled')|e }}"
+        data-speed="{{ particle.scrollspeed|default(particle.transitionSpeed|default(particle.speed|default(500)))|e }}"
+        data-effect="{{ (particle.animateIn or particle.animateOut) ? 'fade' : 'slide' }}"
+        data-centered="{{ particle.center|default('disabled')|e }}">
+    {% for row in articles | batch(4) %}
+        {% if loop.first %}{% set set_id = 'finished' %}
+        {% else %}{% set set_id = '' %}
+        {% endif %}
+        {% for article in row %}
+            {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+                {% if article.images.image_intro and display.image.enabled == 'intro' %}
+                    {% set article_image = article.images.image_intro %}
+                {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+                    {% set article_image = article.images.image_fulltext %}
+                {% endif %}
+            {% endif %}
+            <div class="g-showcase-slides-slide item-{{ loop.index }}">
+                <img src="{{ url(article_image)|e }}" alt="{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}">
+
+                {% if loop.last %}
+                    <div class="g-showcase-slides-slide-content">
+                        {% if display.title.enabled and article.title %}
+                            <h3>{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}</h3>
+                        {% endif %}
+
+                        {% if display.text.type %}
+                            {% set article_text = display.text.type == 'intro' ? article.introtext: article.text %}
+
+                            {% if display.text.formatting == 'text' %}
+                                {{ article_text|truncate_text(display.text.limit)|raw }}
+                            {% else %}
+                                {{ article_text|truncate_html(display.text.limit)|raw }}
+                            {% endif %}
+
+                        {% endif %}
+
+                        {% if display.read_more.enabled %}
+                            <div class="g-showcase-slides-slide-button">
+                                <a href="{{ article.route|e }}" target="{{ article.buttontarget|default('_self')|e }}" title="{{ article.title|e }}" class="button {{ display.read_more.css }}">{{ display.read_more.label|default('Read More...') }}</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% endfor %}
+</div>
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-assets://js/swiper.js'), 11, 'footer') %}
+{% endblock %}

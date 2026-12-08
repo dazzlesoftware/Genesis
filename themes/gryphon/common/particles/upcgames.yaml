@@ -1,0 +1,141 @@
+name: Upcoming Games
+description: Display upcoming games as list
+type: particle
+category: general
+icon: fa-gamepad
+
+configuration:
+  caching:
+    type: static
+
+# Settings saved with the former "Content Source: Joomla" select: the arguments of
+# genesis.content.legacy() in the template, also used by the admin form to show them as
+# the content source "Joomla: Articles" (ContentManager::upgrade()).
+legacy_content:
+  defaults: {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      description: Globally enable particles.
+      default: true
+
+    _tabs:
+      type: container.tabs
+      fields:
+        _tab_settings:
+          label: Settings
+          overridable: false
+          fields:
+            class:
+              overridable: false
+              type: input.selectize
+              label: CSS Classes
+              description: CSS class name for the particle.
+
+            title:
+              overridable: false
+              type: input.text
+              label: Title
+              description: Customize the title text.
+              placeholder: Enter title
+
+
+        _tab_collection:
+          label: Particle Items
+          overridable: false
+          fields:
+            games:
+              type: collection.list
+              array: true
+              label: Games
+              description: Add games.
+              value: title
+              ajax: true
+
+              fields:
+                .title:
+                  type: input.text
+                  label: Title
+                  description: Please provide item title.
+                  skip: true
+                .date:
+                  type: input.text
+                  description: Please provide item date.
+                  label: Date
+                .link:
+                  type: input.text
+                  description: Please enter link.
+                  label: Link
+                .target:
+                  type: select.select
+                  label: Target
+                  description: Target browser window when item is clicked.
+                  placeholder: 'Select...'
+                  default: _blank
+                  options:
+                      _self: Self
+                      _blank: New Window
+
+        _tab_articles:
+          label: Articles
+          overridable: false
+          fields:
+            _content:
+              import@:
+                type: content/query
+                context: genesis-blueprints://
+
+        _tab_display:
+          label: Articles Display
+          overridable: false
+          fields:
+            article.display.title.enabled:
+              overridable: false
+              type: select.select
+              label: Title
+              description: Select if the article title should be shown.
+              options:
+                show: Show
+                '': Hide
+
+            article.display.title.limit:
+              overridable: false
+              type: input.text
+              label: Title Limit
+              description: Enter the maximum number of characters the article title should be limited to.
+              pattern: '\d+(\.\d+){0,1}'
+
+            article.display.date.enabled:
+              overridable: false
+              type: select.select
+              label: Date
+              description: Select if the article date should be shown.
+              options:
+                created: Show Created Date
+                published: Show Published Date
+                modified: Show Modified Date
+                '': Hide
+
+            article.display.date.format:
+              overridable: false
+              type: select.date
+              label: Date Format
+              description: Select preferred date format. Leave empty not to display a date.
+              selectize:
+                  allowEmptyOption: true
+              options:
+                  'l, F d, Y': Date1
+                  'l, d F': Date2
+                  'D, d F': Date3
+                  'F d': Date4
+                  'd F': Date5
+                  'd M': Date6
+                  'D, M d, Y': Date7
+                  'D, M d, y': Date8
+                  'l': Date9
+                  'l j F Y': Date10
+                  'j F Y': Date11
+                  'F d, Y': Date12

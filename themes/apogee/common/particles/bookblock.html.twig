@@ -1,0 +1,68 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
+{% block particle %}
+    <div class="{{ particle.class|e }} bb-main-wrapper" {% if particle.height %} style="height: {{ particle.height|css_value|e }}px;" {% endif %}>
+        <div id="{{ id }}" data-bookblock-id="{{ id }}" data-bookblock-direction="{{ genesis.page.direction }}" data-bookblock-loop="{% if particle.loop == "enabled" %}true{% else %}false{% endif %}" class="bb-bookblock">
+            {% if not genesis.content.isDynamic(particle_content) %}
+                {% for item in particle.items %}
+                    <div class="bb-item">
+                        {% if item.subject %}
+                            <h2 class="g-title">{{ item.subject|raw }}</h2>
+                        {% endif %}
+
+                        <div class="bb-custom-firstpage" style="height: {{ particle.height|css_value|e }}px;">
+                            {% if item.category %}
+                                <span class="bb-item-category">{{ item.category }}</span>
+                            {% endif %}
+
+                            {% if item.title %}
+                                <h3 class="bb-item-title">{{ item.title }}</h3>
+                            {% endif %}
+
+                            {% if item.intro %}
+                                <p class="bb-item-intro">{{ item.intro|raw }}</p>
+                            {% endif %}
+
+                            {% if item.content %}
+                                <p class="bb-item-content">{{ item.content|raw }}</p>
+                            {% endif %}
+
+                            {% if item.readmore %}
+                                <div class="bb-link-wrapper">
+                                    <a target="{{ item.readmoretarget|default('_self')|e }}" href="{{ item.readmorelink|e }}" class="bb-link {{ item.readmoreclass|e }}"><span>{{ item.readmore|raw }}</span></a>
+                                </div>
+                            {% endif %}
+
+                            <nav>
+                                <div class="bb-nav-prev bb-custom-icon">
+                                    <i class="fa fa-chevron-circle-left"></i>
+                                </div>
+                                <div class="bb-nav-next bb-custom-icon ">
+                                    <i class="fa fa-chevron-circle-right"></i>
+                                </div>
+                            </nav>
+                        </div>
+
+                        <div class="bb-custom-side" style="height: {{ particle.height|css_value|e }}px;">
+                            <div class="bb-sideimage">
+                                {% if item.image %}
+                                    <img src="{{ url(item.image)|e }}" alt="{{ item.title|e }}"/>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                {% include '@particles/bookblock-joomla.html.twig' %}
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+{% do genesis.document.addScript(url('genesis-assets://js/bookblock.js'), 11, 'footer') %}
+{% endblock %}

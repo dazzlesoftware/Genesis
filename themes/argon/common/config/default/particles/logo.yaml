@@ -1,0 +1,6 @@
+enabled: '1'
+url: ''
+image: ''
+svg: '<svg width="100%" height="100%" viewBox="0 0 180 48" role="img" aria-label="Argon" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M24 3 42 13.5v21L24 45 6 34.5v-21Z"/><ellipse cx="24" cy="24" rx="14" ry="6"/><ellipse cx="24" cy="24" rx="14" ry="6" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="14" ry="6" transform="rotate(120 24 24)"/></g><circle cx="24" cy="24" r="2.5" fill="currentColor"/><text x="51" y="31" fill="currentColor" font-family="Raleway, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="2">ARGON</text></svg>'
+text: ''
+class: 'g-logo g-logo-argon'

@@ -1,0 +1,89 @@
+// Theme color/branding layer for the calendar particle. Structure and behavior
+// live in the shared core particle — see engines/common/genesis-core/scss/genesis-core/_calendar.scss.
+.g-calendar-particle {
+    .g-calendar {
+        .clndr {
+            @include responsive-font($responsive-font-size, $core-font-size, false, false);
+
+            .controls {
+                background-color: lighten($base-background2, 10%);
+                color: $white;
+                @include responsive-font($responsive-font-size + 0.15, $core-font-size + 0.15, false, false);
+
+                .clndr-previous-button, .clndr-next-button {
+                    &:hover {
+                        background-color: lighten($base-background2, 20%);
+                    }
+                }
+
+                .month-year {
+                    font-weight: $font-weight-bold;
+                }
+            }
+
+            .days-container {
+                .days {
+                    background-color: $white;
+
+                    .day, .empty {
+                        color: $base-text-color;
+
+                        &.today {
+                            color: $black;
+                            font-weight: $font-weight-semibold;
+                        }
+
+                        &.event {
+                            background-color: lighten($base-background2, 10%);
+                            color: $white;
+
+                            &:hover {
+                                background-color: lighten($base-background2, 20%);
+                            }
+                        }
+                    }
+
+                    .headers {
+                        .day-header {
+                            color: fade-out(darken($base-background2, 40%), 0.60);
+                        }
+                    }
+                }
+
+                .events {
+                    background-color: lighten($base-background2, 10%);
+
+                    .event-header {
+                        background-color: lighten($base-background2, 10%);
+                        color: $white;
+                        font-weight: $font-weight-semibold;
+                    }
+
+                    .x-button {
+                        color: $white;
+
+                        &:hover {
+                            color: fade-out($white, 0.25);
+                        }
+                    }
+
+                    .events-list {
+                        .event {
+                            a {
+                                color: $white;
+
+                                &:hover {
+                                    color: $base-text-color;
+                                }
+                            }
+
+                            .event-desc {
+                                @include responsive-font($responsive-font-size - 0.3, $core-font-size, false, false);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

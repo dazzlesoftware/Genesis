@@ -1,0 +1,170 @@
+#!/usr/bin/env php
+<?php
+/**
+ * @package   Genesis
+ * @author    Dazzle Software https://dazzlesoftware.org
+ * @copyright Copyright (C) 2026 Dazzle Software, LLC
+ * @license GNU/GPLv3 and later
+ */
+
+setlocale(LC_ALL, ['en_GB.utf8', 'en_GB']);
+date_default_timezone_set('America/Denver');
+chdir(__DIR__ . '/builder');
+
+$hasVersion = false;
+$isProd = true;
+$hasTmpDir = false;
+$hasBuildDir = false;
+array_shift($argv);
+foreach ($argv as $arg) {
+    if (strpos($arg, '-') === 0) {
+        if (strpos($arg, '-Dxml.version=') === 0) {
+            $hasVersion = true;
+        } elseif (strpos($arg, '-Dtmp_dir=') === 0) {
+            $hasTmpDir = true;
+        } elseif (strpos($arg, '-Dbuild_dir=') === 0) {
+            $hasBuildDir = true;
+        }
+    } elseif (strpos($arg, 'dev') !== false) {
+        $isProd = false;
+    }
+}
+
+$base = dirname(__DIR__);
+if (stripos(PHP_OS, 'WIN') === 0) {
+    $drive = substr($base, 0, 2);
+    if (preg_match('/^[A-Za-z]:$/', $drive)) {
+        // Keep Phing working directories short on Windows to avoid MAX_PATH issues.
+        if (!$hasTmpDir) {
+            $argv[] = '-Dtmp_dir=' . $drive . '\\g5build\\tmp';
+        }
+        if (!$hasBuildDir) {
+            $argv[] = '-Dbuild_dir=' . $drive . '\\g5build\\package';
+        }
+    }
+}
+
+if (false === $hasVersion) {
+    $file = fopen("{$base}/CHANGELOG.md",'rb');
+    if (preg_match('/^# (\d\.\d+.\d+(-[a-z0-9.]+)?)\s*$/i', fgets($file), $matches) !== 1) {
+        echo 'First line of CHANGELOG.md has wrong Genesis version format, aborting';
+        exit(1);
+    }
+    $version = $matches[1];
+
+    [$gitDir, $gitCommonDir] = git_dirs($base);
+    if (false === $isProd && $gitDir !== null && is_file("{$gitDir}/HEAD")) {
+        $head = preg_replace('!^ref: (\S+)\s+$!m', '\\1', file_get_contents("{$gitDir}/HEAD"));
+        $branch = basename($head);
+        $commit = git_ref($gitDir, $gitCommonDir, $head);
+        $commitShort = substr($commit, 0, 9);
+        if ($branch !== 'master') {
+            $branch = 'dev-' . $branch;
+        }
+        if (!strpos($version, '-dev')) {
+            $version .= '-dev';
+        }
+        $version .= '-' . $commitShort;
+
+        $argv[] = '-Dstr.fileversion=_' . $branch;
+        $argv[] = '-Dcommit=' . $commit;
+    }
+
+    $argv[] = '-Dxml.version=' . $version;
+
+// Pre-flight: note if PHP intl extension is missing. Build can continue because build.xml
+// now uses PHP date fallback, but some environments may still expect intl.
+if (!extension_loaded('intl')) {
+    fwrite(STDERR, "\nWARNING: PHP 'intl' extension is not enabled for CLI.\n");
+    fwrite(STDERR, "The build will attempt a fallback (PHP date). Consider enabling 'intl' for full compatibility.\n");
+    fwrite(STDERR, "Verify with: php -m | findstr /i intl\n\n");
+    // continue without exiting
+}
+}
+
+// Ensure Phing can create zip archives even if CLI php.ini doesn't load zip by default.
+$phpCommand = 'php';
+if (!extension_loaded('zip')) {
+    $extensionDir = ini_get('extension_dir') ?: '';
+    if ($extensionDir && !preg_match('#^([a-zA-Z]:[\\\\/]|[\\\\/])#', $extensionDir)) {
+        $extensionDir = dirname(PHP_BINARY) . DIRECTORY_SEPARATOR . $extensionDir;
+    }
+    $zipExtension = 'zip.' . PHP_SHLIB_SUFFIX;
+    if (stripos(PHP_OS, 'WIN') === 0) {
+        $zipExtension = 'php_zip.' . PHP_SHLIB_SUFFIX;
+    }
+
+    $zipPath = rtrim($extensionDir, '/\\') . DIRECTORY_SEPARATOR . $zipExtension;
+    if (is_file($zipPath)) {
+        $phpCommand .= ' -d extension=' . $zipExtension;
+    }
+}
+
+// Packages copy the platforms' vendor folders as they are: refuse to package development
+// dependencies (PHPUnit and its libraries in a web-reachable plugin folder). `composer build-dev`
+// and `composer build-prod` install without them first (bin/composer-install: --no-dev).
+$devVendors = [];
+foreach (glob("{$base}/platforms/*/*/vendor/composer/installed.json") ?: [] as $installed) {
+    $data = json_decode((string) file_get_contents($installed), true);
+    $vendor = dirname($installed, 2);
+    foreach ((array) ($data['dev-package-names'] ?? []) as $package) {
+        if (is_dir("{$vendor}/{$package}")) {
+            $devVendors[] = substr(str_replace('\\', '/', $vendor), strlen(str_replace('\\', '/', $base)) + 1);
+            break;
+        }
+    }
+}
+if ($devVendors) {
+    fwrite(STDERR, "These vendor folders have development dependencies installed:\n  " . implode("\n  ", $devVendors)
+        . "\nRun `composer build-dev` (or `php bin/composer-install` first) so packages do not ship them.\n");
+    exit(1);
+}
+
+$escapedArgs = array_map('escapeshellarg', $argv);
+$command = $phpCommand . ' vendor/bin/phing ' . implode(' ', $escapedArgs);
+if (false === system($command, $result) || $result) {
+    throw new \RuntimeException('Failed to run build script');
+}
+
+/**
+ * Git directory of the checkout and its common directory. In a linked worktree (git worktree add) .git is a
+ * file ("gitdir: <path>") and the branches are in the main repository's directory (named in "commondir").
+ *
+ * @return array{0: string|null, 1: string|null}
+ */
+function git_dirs(string $base): array
+{
+    $gitDir = "{$base}/.git";
+    if (is_file($gitDir)) {
+        if (preg_match('/^gitdir:\s*(.+?)\s*$/m', (string) file_get_contents($gitDir), $matches) !== 1) {
+            return [null, null];
+        }
+        $gitDir = preg_match('#^([a-zA-Z]:)?[\\/]#', $matches[1]) ? $matches[1] : "{$base}/{$matches[1]}";
+    }
+    if (!is_dir($gitDir)) {
+        return [null, null];
+    }
+    $commonDir = $gitDir;
+    if (is_file("{$gitDir}/commondir")) {
+        $common = trim((string) file_get_contents("{$gitDir}/commondir"));
+        $commonDir = preg_match('#^([a-zA-Z]:)?[\\/]#', $common) ? $common : "{$gitDir}/{$common}";
+    }
+
+    return [$gitDir, $commonDir];
+}
+
+/** Commit of a ref (refs/heads/...): loose ref of the worktree or the repository, else packed-refs. */
+function git_ref(string $gitDir, ?string $commonDir, string $ref): string
+{
+    foreach (array_unique([$gitDir, $commonDir ?? $gitDir]) as $dir) {
+        if (is_file("{$dir}/{$ref}")) {
+            return trim((string) file_get_contents("{$dir}/{$ref}"));
+        }
+    }
+    $packed = ($commonDir ?? $gitDir) . '/packed-refs';
+    if (is_file($packed) && preg_match('/^([0-9a-f]{40}) ' . preg_quote($ref, '/') . '$/m', (string) file_get_contents($packed), $matches) === 1) {
+        return $matches[1];
+    }
+
+    return '';
+}

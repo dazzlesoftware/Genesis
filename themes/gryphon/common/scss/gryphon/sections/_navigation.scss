@@ -1,0 +1,51 @@
+#g-navigation {
+    color: $navigation-text-color;
+    background: $navigation-background;
+
+    @if $navigation-background-image {
+        // A veil of the navigation colour over the picture: the menu's text stays readable on its light areas.
+        background-image: linear-gradient(fade-out($navigation-background, 0.6), fade-out($navigation-background, 0.6)), url($navigation-background-image);
+        background-size: cover;
+        background-position: center;
+    }
+
+    &.fp-slideshow {
+        background-image: none;
+    }
+
+    a {
+        color: $navigation-text-color;
+
+        &:hover {
+            color: $accent-color-1;
+        }
+    }
+
+    .active {
+        a:hover {
+            color: $navigation-text-color;
+        }
+    }
+
+    // The social icons on hover: the accent readable on the navigation colour and, with a picture, on the veil
+    // over a mid-grey picture (the default picture's greys under the veil: #454545 to #494949, where the accent
+    // #5a63ff was 2:1).
+    .g-social a:hover {
+        $hover: readable-color($accent-color-1, $navigation-background, 3.2);
+        @if $navigation-background-image {
+            $hover: readable-color($hover, mix($navigation-background, #808080, 40%), 3.2);
+        }
+        color: $hover;
+    }
+
+    .row {
+        align-items: center;
+    }
+}
+
+@media print {
+    #g-navigation {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}

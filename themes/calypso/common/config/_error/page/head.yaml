@@ -1,0 +1,19 @@
+atoms:
+  -
+    type: assets
+    title: 'Custom CSS / JS'
+    attributes:
+      enabled: '1'
+      css:
+        - { location: 'genesis-theme://css/animate.css', inline: '', extra: {  }, name: 'Animate CSS' }
+      javascript:
+  -
+    type: frameworks
+    title: 'JavaScript Frameworks'
+    attributes:
+      enabled: '1'
+      bootstrap:
+        enabled: '1'
+      mootools:
+        enabled: '0'
+        more: '0'

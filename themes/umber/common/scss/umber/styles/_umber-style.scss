@@ -1,0 +1,430 @@
+// Frontpage Navigation
+.fp-navigation {
+    &#g-container-navigation {
+        .g-main-nav {
+            .g-toplevel {
+                > li {
+                    > .g-menu-item-container {
+                        > .g-menu-item-content {
+                            color: $base-background;
+                        }
+
+                        .g-menu-parent-indicator {
+                            color: $base-background;
+                        }
+                    }
+
+                    &:hover, &.active {
+                        > .g-menu-item-container {
+                            color: $navigation-text-color;
+
+                            > .g-selected {
+                                color: $navigation-text-color;
+                            }
+
+                            > .g-menu-item-content {
+                                color: $navigation-text-color;
+                            }
+
+                            .g-menu-parent-indicator {
+                                color: $navigation-text-color;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .g-logo {
+        color: $base-background;
+    }
+}
+
+// Header offset and tweaks
+.fp-header {
+    margin-top: -11rem;
+    position: relative;
+    .fp-header-slideshow {
+        .genesis-content {
+            margin: 0;
+            padding: 0;
+        }
+        .g-swipercarousel-layout-standard .swiper-slide > div {
+            .image {
+                &:before {
+                    background: linear-gradient(140deg, rgba(0,0,0,0.0) 50%, transparentize($accent-color-2, 0.50) 50%);
+
+                    .dir-rtl & {
+                        background: linear-gradient(-140deg, rgba(0,0,0,0.0) 50%, transparentize($accent-color-2, 0.50) 50%);
+                    }
+                }
+            }
+        }
+        .g-swipercarousel-layout-standard .swiper-slide > div .g-swipercarousel-item-title {
+            text-transform: uppercase;
+        }
+    }
+}
+// Slideshow section offset and tweaks
+.fp-slideshow {
+    .fp-slideshow-imagegrid {
+        .genesis-content {
+            margin: 0;
+            padding: 0;
+        }
+    }
+}
+// Booking Form Frontpage specific look
+.fp-showcase {
+    margin-top: -20%;
+    @include media-breakpoint-only(md) {
+        margin-top: 0;
+    }
+    @include media-breakpoint-down(md) {
+        margin-top: 0;
+    }
+}
+.fp-bookingform {
+    background: $base-background;
+    .genesis-content {
+        padding: $content-padding - 1 $content-padding - 1 0 $content-padding - 1;
+    }
+    border-radius: $border-radius;
+    @include media-breakpoint-down(md) {
+        border-radius: 0;
+    }
+    @include media-breakpoint-only(md) {
+        border-radius: 0;
+        width: 100%;
+        flex: 0 100%;
+
+    }
+    & { position: relative; }
+    & { z-index: 3; }
+
+    .g-bookingform-visible, .g-bookingform-hidden {
+        display: flex;
+        @include media-breakpoint-down(md) {
+            flex-flow: row wrap;
+        }
+
+        .g-bookingform-item {
+            flex: 1 0 10rem;
+            @include media-breakpoint-down(md) {
+                flex: 0 0 100%;
+            }
+            & { margin-bottom: 0; }
+        }
+        .g-bookingform-spinner {
+            flex: 0 0 10%;
+            @include media-breakpoint-down(md) {
+                flex: 0 0 100%;
+            }
+        }
+        .g-bookingform-button1, .g-bookingform-button2, .g-bookingform-buttonback {
+            flex: 0 0 auto;
+            @include media-breakpoint-down(md) {
+                flex: 0 0 100%;
+            }
+        }
+        .g-bookingform-buttonback {
+            margin-right: $content-margin;
+            .dir-rtl & {
+                margin-right: 0;
+                margin-left: $content-margin;
+            }
+        }
+    }
+}
+
+// Feature Adjustments
+.fp-feature-simplecontent {
+    text-align: center;
+    color: $base-background;
+    background: url('genesis-media://backgrounds/feature/img-05.jpg') no-repeat;
+    background-size: cover;
+    margin-bottom: $content-padding + $content-margin;
+    @include media-breakpoint-down(md) {
+        margin-bottom: 0;
+    }
+    & { display: flex; }
+    & { align-items: center; }
+    & { justify-content: center; }
+
+    .genesis-content {
+        margin: 0 $content-margin;
+        padding: 0 $content-padding;
+        @include media-breakpoint-down(md) {
+            margin: $content-margin;
+            padding: $content-padding;
+        }
+    }
+
+    .g-simplecontent-item-content-title {
+        font-size: 2vw;
+        @include media-breakpoint-only(md) {
+            font-size: $h2-font-size - 0.5;
+        }
+        @include media-breakpoint-down(md) {
+            font-size: $h2-font-size;
+        }
+    }
+    .g-simplecontent-item-leading-content {
+        font-size: 1.2vw;
+        @include media-breakpoint-only(md) {
+            display: none;
+        }
+        @include media-breakpoint-down(md) {
+            display: none;
+        }
+    }
+
+    strong {
+        font-size: $h1-font-size;
+        font-weight: $font-weight-regular;
+    }
+    sup {
+        font-size: $core-font-size + 0.5;
+    }
+    .g-simplecontent-item-main-content {
+        padding: $content-padding 0;
+        font-size: $core-font-size + 0.3;
+    }
+}
+.fp-feature-imagegrid {
+    margin-bottom: $content-padding + $content-margin;
+    .genesis-content {
+        padding: 0;
+        margin: 0;
+        margin-left: 1px;
+    }
+}
+.fp-feature-simplemenu {
+    .genesis-content {
+        @include media-breakpoint-down(md) {
+            justify-content: center;
+            display: flex;
+        }
+    }
+    .g-simplemenu-particle {
+        .g-simplemenu {
+            margin: 0 $content-padding * 2;
+            @include media-breakpoint-only(md) {
+                margin: 0 $content-padding;
+            }
+            @include media-breakpoint-down(md) {
+                margin: 0;
+            }
+        }
+        & { display: flex; }
+        & { justify-content: center; }
+        @include media-breakpoint-down(md) {
+            display: block;
+        }
+        i {
+            font-size: $core-font-size;
+            color: $accent-color-1;
+            margin-right: $content-margin;
+            .dir-rtl & {
+                margin-right: 0;
+                margin-left: $content-margin;
+            }
+        }
+
+        a {
+            color: $base-text-color;
+            font-family: get-font-family($font-family-subpromo);
+            font-style: italic;
+            font-weight: $font-weight-regular;
+            font-size: $core-font-size + 0.5;
+            @include media-breakpoint-only(md) {
+                font-size: $core-font-size + 0.2;
+            }
+        }
+    }
+    .genesis-content {
+        padding-bottom: $content-padding * 2;
+    }
+}
+
+// Expanded Adjustments
+.fp-simplebooking {
+    background: $base-background;
+    border-radius: $border-radius;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: $content-padding * 4;
+
+    .genesis-content {
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .g-simplebooking-items, .g-simplebooking-form {
+        margin-left: (-1 * ($content-padding + $content-margin));
+        margin-right: (-1 * ($content-padding + $content-margin));
+    }
+    .g-simplebooking-form {
+        padding-left: ($content-padding + $content-margin);
+        padding-right: ($content-padding + $content-margin);
+    }
+    .g-simplebooking-items {
+        .g-simplebooking-item {
+            .g-simplebooking-item-container {
+                padding-left: ($content-padding + $content-margin);
+                padding-right: ($content-padding + $content-margin);
+            }
+        }
+    }
+}
+
+// Social Description
+.g-social-footer {
+    text-align: right;
+
+    @include media-breakpoint-down(md) {
+        text-align: center;
+    }
+    .genesis-content {
+        margin-left: 0;
+        padding-left: 0;
+
+        @include media-breakpoint-down(md) {
+            margin-left: $content-margin;
+            padding-left: $content-padding;
+        }
+
+        .dir-rtl & {
+            margin-left: $content-margin;
+            padding-left: $content-padding;
+            margin-right: 0;
+            padding-right: 0;
+        }
+    }
+
+    .dir-rtl & {
+        text-align: left;
+    }
+
+    h2 {
+        font-size: $core-font-size + 0.3;
+        display: inline-block;
+        padding: 0;
+        margin: 0;
+        margin-right: $content-margin;
+
+        @include media-breakpoint-down(md) {
+            display: none;
+        }
+        @include media-breakpoint-only(md) {
+            display: none;
+        }
+    }
+
+    .g-social {
+        display: inline-block;
+    }
+}
+
+.g-simpleweather-footer {
+    text-align: left;
+
+    .genesis-content {
+        margin-right: 0;
+        padding-right: 0;
+
+        @include media-breakpoint-down(md) {
+            margin-right: $content-margin;
+            padding-right: $content-padding;
+        }
+
+        .dir-rtl & {
+            margin-right: $content-margin;
+            padding-right: $content-padding;
+            margin-left: 0;
+            padding-left: 0;
+        }
+    }
+
+    .dir-rtl & {
+        text-align: right;
+    }
+
+    .g-simpleweather-title {
+        font-size: $core-font-size + 0.3;
+        font-family: get-font-family($font-family-default);
+        font-weight: $font-weight-regular;
+        color: $copyright-text-color;
+
+        @include media-breakpoint-down(md) {
+            display: none;
+        }
+        @include media-breakpoint-only(md) {
+            display: none;
+        }
+    }
+    .g-simpleweather {
+        margin-top: -17px;
+        color: $base-background;
+        display: inline-block;
+    }
+}
+
+//Copyright Fixes
+.fp-copyright {
+    .g-simplemenu-particle {
+        h6 {
+            white-space: nowrap;
+        }
+    }
+    .g-simplemenu {
+        white-space: nowrap;
+        a {
+            font-size: $core-font-size + 0.15;
+            @include media-breakpoint-only(md) {
+                font-size: 1.5vmax;
+            }
+            & { color: $copyright-text-color; }
+            & { font-weight: $font-weight-regular; }
+            &:hover {
+                color: $white;
+            }
+        }
+    }
+    .g-simplecontent {
+        .g-simplecontent-item-content-title {
+            font-size: $core-font-size - 0.1;
+            margin: 0.75rem 0 1.5rem 0;
+            margin-bottom: $content-margin;
+            opacity: 0.5;
+            text-transform: uppercase;
+        }
+        .g-simplecontent-item-leading-content {
+            margin: 0;
+            font-size: $core-font-size;
+            color: $copyright-text-color;
+            font-family: get-font-family($font-family-default);
+            font-weight: $font-weight-regular;
+            font-style: normal;
+        }
+    }
+    .g-newsletter-footer {
+        .genesis-content {
+            margin-left: 0;
+            margin-right: 0;
+            padding-left: 0;
+            padding-right: 0;
+            @include media-breakpoint-down(md) {
+                margin: $content-margin;
+                padding: $content-padding;
+            }
+        }
+    }
+}
+
+// Particles Page
+.g-particles-above {
+    #g-abovemain {
+        background: none !important;
+    }
+}

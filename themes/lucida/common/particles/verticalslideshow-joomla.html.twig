@@ -1,0 +1,34 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, false) %}
+
+{% for article in articles %}
+    {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+        {% if article.images.image_intro and display.image.enabled == 'intro' %}
+            {% set article_image = article.images.image_intro %}
+        {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+            {% set article_image = article.images.image_fulltext %}
+        {% endif %}
+    {% endif %}
+
+    {% if display.author_image.enabled and article.images.image_intro or article.images.image_fulltext %}
+        {% if article.images.image_intro and display.author_image.enabled == 'intro' %}
+            {% set article_author_image = article.images.image_intro %}
+        {% elseif article.images.image_fulltext and display.author_image.enabled == 'full' %}
+            {% set article_author_image = article.images.image_fulltext %}
+        {% endif %}
+    {% endif %}
+
+    <div class="swiper-slide" style="background-image: url({{ url(article_image)|css_url|e }}); background-position: center center;">
+        <div class="slide">
+            <div class="slide-content">
+                {% if display.title.enabled and article.title %}
+                    <h1 class="g-verticalslideshow-main-title">
+                        {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+                    </h1>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endfor %}

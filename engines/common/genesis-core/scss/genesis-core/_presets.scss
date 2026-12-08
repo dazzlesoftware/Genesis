@@ -1,0 +1,194 @@
+// Particle style presets that draw their own surface (docs/architecture/particle-design-system.md,
+// "Presets"): the particle wrapper gets g-style-appearance-<light|dark|accent> (and Bootstrap's
+// data-bs-theme for light and dark). The preset sets the particle's own colour fields; these rules
+// keep what those fields do not cover readable on that surface: links in the particle's text and
+// Bootstrap buttons. Needs the tokens (_tokens.scss).
+
+.g-style-appearance-light {
+    color-scheme: light;
+    --g-preset-surface: var(--g-light-surface);
+    --g-preset-text: var(--g-light-text);
+    --g-preset-heading: var(--g-light-heading);
+    --g-preset-stripe: rgba(0, 0, 0, 0.04);
+    --g-preset-row-hover: rgba(0, 0, 0, 0.075);
+    --g-preset-rule: var(--g-light-border);
+    --g-preset-link: var(--g-light-accent-text);
+    --g-preset-link-hover: var(--g-light-heading);
+    --g-preset-button: var(--g-color-accent-solid);
+    --g-preset-button-hover: var(--g-color-accent-solid-hover);
+    --g-preset-on-button: var(--g-color-on-accent-solid);
+    --g-preset-outline: var(--g-light-accent-text);
+    --g-preset-on-outline: var(--g-light-surface);
+}
+
+.g-style-appearance-dark {
+    color-scheme: dark;
+    --g-preset-surface: var(--g-dark-surface);
+    --g-preset-text: var(--g-dark-text);
+    --g-preset-heading: var(--g-dark-heading);
+    --g-preset-stripe: rgba(255, 255, 255, 0.05);
+    --g-preset-row-hover: rgba(255, 255, 255, 0.09);
+    --g-preset-rule: var(--g-dark-border);
+    --g-preset-link: var(--g-dark-accent-text);
+    --g-preset-link-hover: var(--g-dark-heading);
+    --g-preset-button: var(--g-color-accent-solid);
+    --g-preset-button-hover: var(--g-color-accent-solid-hover);
+    --g-preset-on-button: var(--g-color-on-accent-solid);
+    --g-preset-outline: var(--g-dark-accent-text);
+    --g-preset-on-outline: var(--g-dark-surface);
+}
+
+// The accent surface has white text: links are white and underlined, buttons are inverted.
+.g-style-appearance-accent {
+    --g-preset-surface: var(--g-color-accent-solid);
+    --g-preset-text: var(--g-color-on-accent-solid);
+    --g-preset-heading: var(--g-color-on-accent-solid);
+    --g-preset-stripe: rgba(0, 0, 0, 0.12);
+    --g-preset-row-hover: rgba(0, 0, 0, 0.2);
+    --g-preset-rule: rgba(255, 255, 255, 0.35);
+    --g-preset-link: var(--g-color-on-accent-solid);
+    --g-preset-link-hover: var(--g-color-on-accent-solid);
+    --g-preset-button: var(--g-color-on-accent-solid);
+    --g-preset-button-hover: var(--g-light-surface-hover);
+    // The darker solid accent: the solid accent has 4.5:1 on white only, not on the hover grey.
+    --g-preset-on-button: var(--g-color-accent-solid-hover);
+    --g-preset-outline: var(--g-color-on-accent-solid);
+    --g-preset-on-outline: var(--g-color-accent-solid);
+
+    a:not(.btn) {
+        text-decoration: underline;
+    }
+}
+
+// The particle as a whole is drawn on the preset's surface, in its text colour. Parts the
+// particle does not colour with its own fields follow: headings and bold text (themes colour
+// them for the page), tables and inactive tabs (Bootstrap and themes give them a page
+// background). The selectors stay at one class (:where), so a particle's own colour fields win.
+.g-style-appearance-light,
+.g-style-appearance-dark,
+.g-style-appearance-accent {
+    background-color: var(--g-preset-surface);
+    color: var(--g-preset-text);
+
+    :where(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+        color: var(--g-preset-heading);
+    }
+
+    // Theme section titles (h2.g-title, 0,1,1) set their own colour or fade (Cognita #000, Meridian
+    // opacity .5): on the preset's surface they take its heading colour at full strength.
+    .g-title {
+        color: var(--g-preset-heading);
+        opacity: 1;
+    }
+
+    :where(strong, b) {
+        color: inherit;
+    }
+
+    // Table cells: Genesis Core and the themes colour them for the page (#eaeaea stripes, #f2f2f2
+    // headers, hover rows) with selectors of up to two classes, loaded after this file: body cells
+    // need three (:not(.g-preset-keep) is the third; a table with that class keeps its own
+    // colours). Header cells stay at :where(.table) strength, so a particle's own header
+    // colours (Advanced Table) still win.
+    :where(.table) > thead > tr > th {
+        background-color: transparent;
+        color: inherit;
+    }
+
+    .table:not(.g-preset-keep) > :is(tbody, tfoot) > tr > :is(th, td) {
+        background-color: transparent;
+        color: inherit;
+        border-color: var(--g-preset-rule);
+    }
+
+    .table-striped:not(.g-preset-keep) > tbody > tr:nth-child(2n+1) > :is(th, td) {
+        background-color: var(--g-preset-stripe);
+    }
+
+    .table-hover:not(.g-preset-keep) > tbody > tr:hover > :is(th, td) {
+        background-color: var(--g-preset-row-hover);
+    }
+
+    :where(.table) {
+        --bs-table-color: var(--g-preset-text);
+        --bs-table-bg: transparent;
+        --bs-table-border-color: var(--g-preset-rule);
+        --bs-table-striped-color: var(--g-preset-text);
+        --bs-table-striped-bg: var(--g-preset-stripe);
+        --bs-table-active-color: var(--g-preset-text);
+        --bs-table-active-bg: var(--g-preset-row-hover);
+        --bs-table-hover-color: var(--g-preset-text);
+        --bs-table-hover-bg: var(--g-preset-row-hover);
+    }
+
+    // Inactive tabs: themes give them a page background; no particle field colours it.
+    .nav-link:not(.active) {
+        background-color: transparent;
+    }
+
+    a:not(.btn) {
+        color: var(--g-preset-link);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--g-preset-link-hover);
+        }
+    }
+
+    .btn-primary {
+        color: var(--g-preset-on-button);
+        background-color: var(--g-preset-button);
+        border-color: var(--g-preset-button);
+
+        &:hover,
+        &:focus-visible,
+        &:active {
+            color: var(--g-preset-on-button);
+            background-color: var(--g-preset-button-hover);
+            border-color: var(--g-preset-button-hover);
+        }
+    }
+
+    .btn-outline-primary {
+        color: var(--g-preset-outline);
+        background-color: transparent;
+        border-color: var(--g-preset-outline);
+
+        &:hover,
+        &:focus-visible,
+        &:active {
+            color: var(--g-preset-on-outline);
+            background-color: var(--g-preset-outline);
+            border-color: var(--g-preset-outline);
+        }
+    }
+}
+
+// Card and Elevated draw a raised surface (a light grey in some themes): Bootstrap's outline
+// buttons keep #0d6efd-like colours made for white. Use the accent text, readable on both.
+.g-style-preset-card,
+.g-style-preset-elevated {
+    .btn-outline-primary {
+        --bs-btn-color: var(--g-color-accent-text);
+        --bs-btn-border-color: var(--g-color-accent-text);
+        color: var(--g-color-accent-text);
+        border-color: var(--g-color-accent-text);
+    }
+}
+
+// Presets without a surface of their own (Minimal, Outlined) and the raised ones (Card, Elevated)
+// keep the theme's link colour at rest, but a theme's hover / focus colour is often a light grey
+// (#888888 on white, 3.5:1) the particle's own link colour used to hide. Plain text links (and the
+// text links of the Articles Scroller ticker and Person) take the colour of the text around them on
+// hover and focus, underlined: readable wherever they sit (page, table cell, raised or hover
+// surface), unlike one accent colour, which is light on a dark-looking theme's page. Other links
+// with a class of their own (buttons, overlays on images) keep their particle styling.
+.g-style-preset-minimal,
+.g-style-preset-outlined,
+.g-style-preset-card,
+.g-style-preset-elevated {
+    :is(a:not([class]), a.g-articlesscroller-ticker-link, a.g-person-profile-link):is(:hover, :focus-visible) {
+        color: inherit;
+        text-decoration-line: underline;
+    }
+}

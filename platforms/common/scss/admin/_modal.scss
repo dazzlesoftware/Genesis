@@ -1,0 +1,187 @@
+@import "toastr";
+
+html.genesis-dialog-open {
+    overflow: hidden;
+}
+
+[data-genesis-container] {
+    .genesis-dialog, .genesis-dialog *, .genesis-dialog *:before, .genesis-dialog *:after {
+        box-sizing: border-box;
+    }
+
+    .genesis-dialog {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 1111;
+
+        .settings-block input:not(.settings-param-toggle):not(.g-keyvalue-input-key):not(.g-keyvalue-input-value):not([type="checkbox"]):not([type="radio"]), .settings-block select, .settings-block .collection-list ul, .settings-block .g-colorpicker, .settings-block .g-selectize-input {
+            width: 250px;
+            @include media-breakpoint-down(md) {
+                width: 90% !important;
+            }
+        }
+    }
+
+    .genesis-overlay {
+        animation: fadeIn 0.5s;
+        transform: translate3d(0, 0, 0);
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        pointer-events: none;
+        background: var(--g-admin-overlay);
+    }
+
+    .genesis-content {
+        animation: fadeIn 0.5s;
+        background: var(--g-admin-surface);
+        outline: transparent;
+    }
+
+    .genesis-dialog.genesis-closing .genesis-content {
+        animation: fadeOut 0.3s;
+    }
+
+    .genesis-dialog.genesis-closing .genesis-overlay {
+        animation: fadeOut 0.3s;
+    }
+
+    .genesis-close:before {
+        font-family: Arial, sans-serif;
+        content: "\00D7";
+    }
+
+    .genesis-dialog.genesis-dialog-theme-default {
+
+        &.genesis-closing .genesis-content {
+            animation: flyOut 0.5s;
+        }
+        .genesis-content {
+            animation: flyIn 0.5s;
+        }
+        .genesis-content {
+            border-radius: 5px;
+            background: var(--g-admin-main-bg);
+            color: var(--g-admin-text);
+            padding: 1rem;
+            position: relative;
+            margin: 10vh auto;
+            max-width: 100%;
+            width: 600px;
+            font-size: 1rem;
+            line-height: 1.5;
+            h1, h2, h3, h4, h5, h6, p, ul {
+                color: inherit;
+            }
+        }
+        .genesis-close {
+            // A <button>: no native button chrome; the cross is drawn by :before.
+            appearance: none;
+            border: 0;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            width: 36px;
+            height: 36px;
+            border-radius: 5px;
+            position: absolute;
+            top: 0;
+            right: 0;
+            cursor: pointer;
+            &:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: -2px;
+            }
+            &:before {
+                border-radius: 3px;
+                position: absolute;
+                content: "\00D7";
+                font-size: 26px;
+                font-weight: normal;
+                line-height: 31px;
+                height: 30px;
+                width: 30px;
+                text-align: center;
+                top: 3px;
+                right: 3px;
+                // Readable in both colour modes (#bbb on the light dialog was 1.9:1).
+                color: var(--g-admin-text-muted);
+                background: transparent;
+            }
+            &:hover:before, &:active:before {
+                color: var(--g-admin-text);
+                background: var(--g-admin-surface-sunken);
+            }
+        }
+
+        .g-menuitem-path {
+            display: block;
+            color: var(--g-admin-link);
+        }
+
+        .g-modal-actions {
+            background: var(--g-admin-surface-sunken);
+            padding: 0.5em 1em;
+            margin: 0 -1em -1em;
+            border-top: 1px solid var(--g-admin-border);
+            border-radius: 0 0 5px 5px;
+            text-align: right;
+        }
+
+        form {
+            margin: 0;
+        }
+    }
+
+    .genesis-dialog-loading-spinner.genesis-dialog-theme-default {
+        box-shadow: 0 0 0 0.5em var(--g-admin-main-bg), 0 0 1px 0.5em var(--g-admin-shadow);
+        border-radius: 100%;
+        background: var(--g-admin-main-bg);
+        border: 0.2em solid transparent;
+        border-top-color: var(--g-admin-text-faint);
+        top: 1em;
+        bottom: auto;
+    }
+
+    // collections
+    .genesis-dialog.genesis-modal-collection-editall .genesis-content {
+        width: 90%;
+
+        .settings-block:not(:only-child) {
+            margin: 10px 0;
+        }
+
+        /*.settings-block:not(:only-child) {
+            width: 48% !important;
+            margin: 10px 1% !important;
+        }*/
+
+        @include media-breakpoint-down(md) {
+            .settings-block {
+                width: 100% !important;
+            }
+        }
+    }
+
+    .genesis-dialog-loading-spinner {
+        animation: rotate 0.7s linear infinite;
+        box-shadow: 0 0 1em rgba(0, 0, 0, 0.1);
+        position: fixed;
+        z-index: 100000;
+        margin: auto;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2em;
+        width: 2em;
+        background: var(--g-admin-surface);
+    }
+}

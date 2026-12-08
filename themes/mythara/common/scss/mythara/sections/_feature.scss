@@ -1,0 +1,56 @@
+#g-feature {
+    background: $feature-background;
+    color: $feature-text-color;
+}
+
+.fp-feature {
+	.genesis-content {
+		margin: 35px auto 0;
+		@include media-breakpoint-down(md) {
+			margin-top: 65px;
+		}
+
+	@include media-breakpoint-up(xl) {
+		width: 60%;
+	}	
+	@include media-breakpoint-only(lg) {
+		width: 60%;
+	}	
+
+	}
+	.title {
+		font-size: 300%;
+    	line-height: 160%;
+    	margin-bottom: 0;
+
+		@include media-breakpoint-only(lg) {
+			font-size: 250%;
+		}
+		@include media-breakpoint-only(md) {
+			font-size: 200%;
+		}
+		@include media-breakpoint-down(md) {
+			font-size: 160%;
+		}    	
+
+		& { color: lighten($accent-color-2, 5%); }
+		span {
+			color: darken($accent-color-2, 10%);
+		}
+		&:after {
+			background: $accent-color-2;
+			content: "";
+		    display: block;
+		    width: 25%;
+		    height: 1px;
+		    margin: auto;
+		}
+	}
+}
+
+@media print {
+	#g-feature {
+		background: #fff !important;
+		color: #000 !important;
+	}
+}

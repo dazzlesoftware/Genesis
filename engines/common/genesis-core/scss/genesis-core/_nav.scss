@@ -1,0 +1,271 @@
+// Bootstrap 5 navigation integration. Bootstrap owns dropdown/collapse state,
+// positioning, focus handling, and responsive visibility. Genesis classes are
+// retained only as stable theme/particle hooks.
+
+.g-main-nav {
+    @extend .navbar;
+    flex-wrap: wrap;
+    padding: 0;
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .g-toplevel {
+        @extend .navbar-nav;
+        flex-direction: row;
+    }
+
+    .g-menu-item {
+        @extend .nav-item;
+
+        &.g-menu-item-type-particle,
+        &.g-menu-item-type-module {
+            cursor: initial;
+        }
+    }
+
+    .g-menu-item-container {
+        position: relative;
+        display: block;
+
+        input,
+        textarea {
+            color: $gray-700;
+        }
+
+        > i {
+            vertical-align: middle;
+            margin-right: .2rem;
+        }
+    }
+
+    // A menu item can embed an arbitrary particle (e.g. via the Genesis menu
+    // manager's "Add Particle" item type). That particle's own markup has no
+    // idea it's being rendered inside a nav item, so without this reset it
+    // renders with full page-level typography (default h1-h6/p sizes and
+    // margins), visually blowing up the menu item and inflating the whole
+    // navbar's height.
+    .menu-item-particle {
+        display: inline-block;
+        max-width: 100%;
+        font-size: inherit;
+        line-height: inherit;
+        vertical-align: middle;
+
+        h1, h2, h3, h4, h5, h6, p {
+            margin: 0;
+            font-size: inherit;
+            font-weight: inherit;
+            line-height: inherit;
+        }
+
+        img, svg {
+            max-width: 100%;
+            height: auto;
+            vertical-align: middle;
+        }
+    }
+
+    .g-menu-item-content {
+        display: inline-block;
+        vertical-align: middle;
+        word-break: break-word;
+    }
+
+    .g-menu-item-subtitle {
+        display: block;
+        font-size: $core-font-size - .2;
+        line-height: 1.1;
+    }
+
+    .g-menu-item.g-parent {
+        position: relative;
+
+        > a.g-menu-item-container {
+            padding-right: 1.75rem;
+        }
+    }
+
+    .g-menu-parent-indicator.dropdown-toggle {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 2;
+        width: 1.75rem;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: inherit;
+        appearance: none;
+
+        &:focus,
+        &:hover,
+        &:active,
+        &.show {
+            border-color: transparent;
+            background: transparent;
+            box-shadow: none;
+            color: inherit;
+        }
+    }
+
+    .dropdown-menu.g-dropdown {
+        // The element has Bootstrap's .dropdown-menu class itself. An @extend .dropdown-menu here copied
+        // ".g-main-nav .dropdown-menu.g-dropdown" (0,3,0) into every Bootstrap dropdown rule, which then
+        // beat the themes' own dropdown backgrounds and colours (".g-main-nav .g-dropdown", 0,2,0): white
+        // dropdowns in Morphos, Relic and Virelia.
+
+        // Bootstrap 5 ships `.navbar-nav .dropdown-menu { position: static }`
+        // by default and only restores `position: absolute` via
+        // `.navbar-expand .navbar-nav .dropdown-menu`, which wins purely by
+        // having one more class in the selector than the static rule. Since
+        // the toggle lives inside `.navbar`, Bootstrap's Dropdown also
+        // detects `_inNavbar` and skips Popper entirely, so there's no
+        // fallback positioning if that fragile specificity margin is ever
+        // lost (theme/plugin CSS loaded after ours, a markup tweak that
+        // drops `navbar-expand`, etc). Pin it down explicitly so desktop
+        // dropdowns can't fall back into normal document flow.
+        position: absolute !important;
+
+        // No Bootstrap hover background on the links (.dropdown-item:hover, a light grey): the themes style their
+        // dropdown items themselves, and their light hover text was put on that grey (1.05:1 in
+        // Altairis, 2.4:1 in Argon).
+        --bs-dropdown-link-hover-bg: transparent;
+
+        &:not(.show) {
+            display: none;
+        }
+
+        &.show {
+            display: block;
+        }
+    }
+
+    // A dropdown inside a dropdown opens beside its parent item, in the item's dropdown direction;
+    // the Bootstrap migration dropped this, so nested dropdowns opened over their parent dropdown.
+    .g-standard .g-dropdown {
+        .g-parent {
+            position: relative;
+        }
+
+        .g-dropdown {
+            top: 0;
+
+            &.g-dropdown-right,
+            &.g-dropdown-center {
+                left: 100%;
+                right: auto;
+            }
+
+            &.g-dropdown-left {
+                right: 100%;
+                left: auto;
+            }
+        }
+    }
+
+    .g-fullwidth {
+        position: static;
+
+        > .dropdown-menu.g-dropdown {
+            right: 0;
+            left: 0;
+            width: 100%;
+        }
+    }
+
+    .g-dropdown-column,
+    .g-dropdown-column > .row {
+        width: 100%;
+    }
+}
+
+#g-mobilemenu-container {
+    .navbar-nav.g-toplevel {
+        display: block;
+        width: 100%;
+    }
+
+    .g-menu-item {
+        position: relative !important;
+    }
+
+    .g-menu-item-container {
+        padding: $content-padding 1rem;
+    }
+
+    .g-menu-parent-indicator.dropdown-toggle {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 2;
+        width: 3rem;
+        min-height: 3rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        // As on the desktop (.g-main-nav above): the caret has the colour of its item. The list is moved out of
+        // .g-main-nav into the offcanvas, where the button had Bootstrap's dark button text colour (1.2:1 on
+        // dark offcanvas panels).
+        color: inherit;
+    }
+
+    .collapse.g-dropdown {
+        position: static !important;
+        inset: auto !important;
+        float: none;
+        width: 100%;
+        margin: 0;
+        border: 0;
+        background: transparent;
+        transform: none !important;
+        opacity: 1;
+        visibility: visible;
+        // Without .dropdown-menu (desktop only) the submenu lists are plain lists: no list markers.
+        padding: 0;
+        list-style: none;
+
+        .g-sublevel {
+            margin: 0;
+            padding-left: 1rem;
+            list-style: none;
+        }
+
+        // Bootstrap's .dropdown-item does not wrap: long titles were cut off by the edge of the offcanvas.
+        .dropdown-item {
+            white-space: normal;
+        }
+    }
+
+    .collapsing.g-dropdown {
+        height: 0;
+        overflow: hidden;
+    }
+
+    .g-dropdown-column [class*="col-"] {
+        @extend .w-100;
+    }
+}
+
+// The submenu indicator of a parent item, in the main menu, the mobile menu and a theme's own menu. Bootstrap draws
+// a border caret (empty content); the themes replace it with a Font Awesome glyph (content: "\f107"), which
+// the original menu drew in the FontAwesome font. The font is given here, for every theme: without it the glyph had the
+// text font of the button and showed as an empty box. An empty content (the border caret) draws no text.
+.g-menu-parent-indicator::after {
+    font-family: $fa-font-family;
+    font-weight: $fa-font-weight;
+}
+
+[dir="rtl"] {
+    .g-main-nav .g-menu-parent-indicator.dropdown-toggle,
+    #g-mobilemenu-container .g-menu-parent-indicator.dropdown-toggle {
+        right: auto;
+        left: 0;
+    }
+}

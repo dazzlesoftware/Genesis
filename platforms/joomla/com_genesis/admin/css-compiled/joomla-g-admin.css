@@ -1,0 +1,211 @@
+html {
+  height: inherit !important;
+}
+
+textarea, input, .input-append, .input-prepend, #sbox-window {
+  -webkit-box-sizing: content-box;
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+}
+
+body.com_genesis {
+  color: #ddd;
+  background-color: var(--g-admin-body-bg) !important;
+}
+body.com_genesis #content {
+  padding: 0px;
+}
+@media (max-width: 767px) {
+  body.com_genesis [data-genesis-container] {
+    margin-left: -20px;
+    margin-right: -5px;
+  }
+}
+body.com_genesis textarea, body.com_genesis input, body.com_genesis .input-append, body.com_genesis .input-prepend {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+body.com_genesis a {
+  text-decoration: none;
+}
+body.com_genesis .btn-subhead, body.com_genesis .subhead-collapse.collapse, body.com_genesis .header, body.com_genesis .subhead {
+  display: none;
+}
+body.com_genesis #header {
+  display: block;
+}
+body.com_genesis .container-main {
+  padding: 0;
+}
+body.com_genesis #status {
+  box-shadow: none !important;
+}
+body.com_genesis #footer a {
+  color: var(--g-admin-footer-link);
+}
+body.com_genesis [data-genesis-container] .inner-container {
+  margin: 0;
+}
+body.com_genesis [data-genesis-container] li {
+  line-height: inherit;
+}
+body.com_genesis [data-genesis-container] textarea, body.com_genesis [data-genesis-container] input {
+  box-shadow: none;
+}
+body.com_genesis [data-genesis-container] input, body.com_genesis [data-genesis-container] button, body.com_genesis [data-genesis-container] select, body.com_genesis [data-genesis-container] textarea {
+  font-family: inherit;
+}
+body.com_genesis nav.navbar * {
+  -webkit-box-sizing: content-box;
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+}
+body.com_genesis > div:last-child[style^="position: absolute; z-index: -1; top: 0px; left: 0px; right: 0px; height: "] {
+  display: none;
+}
+
+body.com_modules [data-genesis-container], body.com_advancedmodules [data-genesis-container], body.com_menus [data-genesis-container] {
+  font-size: inherit;
+}
+body.com_modules [data-genesis-container] .inner-container, body.com_advancedmodules [data-genesis-container] .inner-container, body.com_menus [data-genesis-container] .inner-container {
+  color: inherit;
+  margin: 0;
+  box-shadow: none;
+}
+body.com_modules [data-genesis-container] .main-block, body.com_advancedmodules [data-genesis-container] .main-block, body.com_menus [data-genesis-container] .main-block {
+  background-color: inherit;
+}
+body.com_modules [data-genesis-container] .genesis-content, body.com_advancedmodules [data-genesis-container] .genesis-content, body.com_menus [data-genesis-container] .genesis-content {
+  margin: 0;
+  padding: 0;
+}
+body.com_modules [data-genesis-container] .g-instancepicker-title, body.com_advancedmodules [data-genesis-container] .g-instancepicker-title, body.com_menus [data-genesis-container] .g-instancepicker-title {
+  font-size: 1rem;
+  font-style: italic;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  display: inline-block;
+}
+body.com_modules [data-genesis-container] .g-instancepicker-title:empty, body.com_advancedmodules [data-genesis-container] .g-instancepicker-title:empty, body.com_menus [data-genesis-container] .g-instancepicker-title:empty {
+  margin-right: 0;
+}
+body.com_modules [data-genesis-container] .g-instancepicker-title + .button, body.com_advancedmodules [data-genesis-container] .g-instancepicker-title + .button, body.com_menus [data-genesis-container] .g-instancepicker-title + .button {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+[data-genesis-container] .button-primary {
+  background: #2D75B2;
+  color: #fff;
+}
+[data-genesis-container] .button-primary:not(.disabled):not([disabled]):hover, [data-genesis-container] .button-primary:focus {
+  background: rgb(38.8251121076, 100.9452914798, 153.5748878924);
+  color: #fff;
+}
+
+body.com_genesis [data-genesis-container] [data-mode-indicator=production] {
+  background-color: #2D75B2;
+}
+body.com_genesis [data-genesis-container] #main-header .genesis-content {
+  padding: 0 1.563rem;
+}
+body.com_genesis [data-genesis-container] #main-header .dev-mode-toggle {
+  background: rgb(34.7085201794, 90.2421524664, 137.2914798206);
+}
+body.com_genesis [data-genesis-container] #main-header .dev-mode-toggle a {
+  background: rgb(86.9775784753, 154.9417040359, 212.5224215247);
+}
+body.com_genesis [data-genesis-container] #main-header .button-save {
+  background: rgb(34.7085201794, 90.2421524664, 137.2914798206);
+  color: #fff;
+}
+body.com_genesis [data-genesis-container] #main-header .button-save:not(.disabled):not([disabled]):hover, body.com_genesis [data-genesis-container] #main-header .button-save:focus {
+  background: rgb(28.533632287, 74.1874439462, 112.866367713);
+  color: #fff;
+}
+body.com_genesis [data-genesis-container] #main-header ul li a:focus {
+  background: rgb(36.7668161435, 95.5937219731, 145.4331838565);
+}
+body.com_genesis [data-genesis-container] #main-header ul li:hover a {
+  background: rgb(36.7668161435, 95.5937219731, 145.4331838565);
+}
+body.com_genesis [data-genesis-container] #main-header ul li.active a {
+  background: rgb(29.5627802691, 76.8632286996, 116.9372197309);
+}
+body.com_genesis [data-genesis-container] #navbar {
+  padding: 0 0.625rem;
+}
+body.com_genesis [data-genesis-container] .inner-header {
+  background-color: #222;
+  color: #2D75B2;
+}
+body.com_genesis [data-genesis-container] .settings-state {
+  background: #2D75B2;
+  color: #fff;
+}
+body.com_genesis [data-genesis-container] .button.button-update {
+  background: rgb(99.4163346614, 53.53187251, 120.96812749);
+  color: #fff;
+}
+body.com_genesis [data-genesis-container] .button.button-update:not(.disabled):not([disabled]):hover, body.com_genesis [data-genesis-container] .button.button-update:focus {
+  background: rgb(81.9828685259, 44.1446215139, 99.7553784861);
+  color: #fff;
+}
+body.com_genesis [data-genesis-container] .tooltip {
+  position: static;
+  opacity: 1;
+  line-height: inherit;
+  font-size: inherit;
+}
+
+[data-genesis-container] .overview-header .theme-title {
+  color: var(--g-admin-brand-text);
+}
+
+[data-genesis-container] h1 {
+  font-size: 2.25rem;
+}
+[data-genesis-container] h2 {
+  font-size: 1.9rem;
+}
+[data-genesis-container] h3 {
+  font-size: 1.5rem;
+}
+[data-genesis-container] h4 {
+  font-size: 1.15rem;
+}
+[data-genesis-container] h5 {
+  font-size: 1rem;
+}
+[data-genesis-container] h6 {
+  font-size: 0.85rem;
+}
+[data-genesis-container] h1, [data-genesis-container] h2, [data-genesis-container] h3, [data-genesis-container] h4, [data-genesis-container] h5, [data-genesis-container] h6 {
+  line-height: inherit;
+}
+[data-genesis-container] .page-title {
+  color: inherit;
+  text-shadow: none;
+  line-height: inherit;
+}
+
+body.com_genesis [data-genesis-container] .navbar-block #genesis-logo {
+  right: 2.1rem;
+}
+
+[data-genesis-container] .settings-block input:focus, [data-genesis-container] .settings-block textarea:focus, [data-genesis-container] .settings-block select:focus {
+  border-color: rgba(45, 117, 178, 0.5);
+}
+
+:root,
+[data-bs-theme=light] {
+  --g-admin-body-bg: #404040;
+  --g-admin-brand-text: #2D75B2;
+}
+
+[data-bs-theme=dark] {
+  --g-admin-body-bg: #11161c;
+  --g-admin-brand-text: #8cc0ec;
+}
+/*# sourceMappingURL=joomla-g-admin.css.map */

@@ -1,0 +1,31 @@
+.g-button-wrap {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+.g-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gbtn-gap, 8px);
+    font-size: var(--gbtn-size);
+    font-weight: var(--gbtn-weight);
+}
+
+.g-button.is-custom-size {
+    padding: var(--gbtn-padding);
+}
+
+.g-button.g-button-custom {
+    border: 1px solid var(--gbtn-border);
+    background: var(--gbtn-bg);
+    color: var(--gbtn-color);
+}
+
+.g-button.g-button-custom:hover,
+.g-button.g-button-custom:focus {
+    border-color: var(--gbtn-hover-border);
+    background: var(--gbtn-hover-bg);
+    color: var(--gbtn-hover-color);
+}

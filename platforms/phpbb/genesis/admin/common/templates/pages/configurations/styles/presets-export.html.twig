@@ -1,0 +1,18 @@
+{% extends ajax-suffix ? "@genesis-admin/partials/ajax.html.twig" : "@genesis-admin/partials/base.html.twig" %}
+
+{# Particle Presets export: the YAML to copy, or to download (import it on the Particle Presets page). #}
+{% block genesis %}
+<div id="particle-presets-export" class="g-particle-presets">
+    <span class="float-end">
+        <a href="{{ genesis.route('configurations', configuration, 'styles/presets') }}" class="button button-secondary">
+            <i class="fa fa-fw fa-arrow-left" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_PARTICLE_PRESETS'|trans }}</span>
+        </a>
+        <a href="data:text/yaml;charset=utf-8;base64,{{ yaml|base64 }}" download="{{ filename }}" class="button button-primary">
+            <i class="fa fa-fw fa-download" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_PRESETS_DOWNLOAD'|trans }}</span>
+        </a>
+    </span>
+    <h2 class="page-title">{{ 'GENESIS_PLATFORM_PRESETS_EXPORT'|trans }}</h2>
+    <label for="g-presets-export-yaml">{{ 'GENESIS_PLATFORM_PRESETS_EXPORT_DESC'|trans }}</label>
+    <textarea id="g-presets-export-yaml" class="g-preset-yaml" rows="24" readonly>{{ yaml }}</textarea>
+</div>
+{% endblock %}

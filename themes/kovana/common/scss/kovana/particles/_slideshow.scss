@@ -1,0 +1,189 @@
+// Slideshow Styling
+.swiper {
+    overflow: visible;
+    @include media-breakpoint-down(md) {
+        padding: 0 0;
+    }
+}
+
+.g-slideshow {
+    position: relative;
+    z-index: 1;
+    .g-slideshow-carousel {
+        position: relative;
+        .swiper-wrapper {
+            display: flex;
+            .swiper-slide {
+                padding: 0; // Active slide custom styling
+                padding-bottom: 0;
+                &.active {
+                    padding: 0;
+                    position: relative;
+                    z-index: 5;
+                    @media only screen and (max-width: 500px) {
+                        margin-right: -10px;
+                        .dir-rtl & {
+                            margin-right: 0;
+                        }
+                    }
+                    .g-slideshow-carousel-image-container {
+                        transform: scale(1);
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            top: 0;
+                            bottom: 0;
+                            width: 100%;
+                            height: 100%;
+                            z-index: 2;
+                            background: transparentize(darken($accent-color-1, 50%), .55);
+                        }
+                    }
+                }
+            }
+            .g-slideshow-carousel-image-container {
+                background-size: cover;
+                background-position: center;
+                justify-content: center;
+                flex-direction: column;
+                align-items: center;
+                transition: all 850ms cubic-bezier(.51, .4, .35, .9) 70ms;
+                box-shadow: 0 0px 38px 0px transparentize($black, 0.70);
+                display: flex;
+                @include media-breakpoint-only(md){
+                    min-height: 400px !important;
+                }
+                @include media-breakpoint-only(sm) {
+                    min-height: 300px !important;
+                }
+                @include media-breakpoint-down(md) {
+                    margin: 0;
+                    min-height: 300px !important;
+                }
+
+                .dir-rtl & {
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        bottom: 0;
+                        width: 100%;
+                        height: 100%;
+                        z-index: 2;
+                        background: transparentize(darken($accent-color-1, 50%), .55);
+                    }
+                }
+
+            }
+            .g-slideshow-carousel-content-wrapper {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                margin: 0 auto;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                z-index: 30;
+
+                .g-slideshow-carousel-small-title {
+                    font-weight: $font-weight-light;
+                    position: relative;
+                    z-index: 50;
+                    text-shadow: 1px 1px 10px $black;
+                }
+                .g-slideshow-carousel-title {
+                    position: relative;
+                    z-index: 50;
+                    font-weight: $font-weight-bold;
+                    @include responsive-font($responsive-font-size + 1.5, $core-font-size + 1, false, false);
+                    & { line-height: $core-line-height; }
+                    & { padding: 0 .5rem; }
+                    & { margin: 0 0 $content-padding + .5; }
+                    & { color: $white; }
+                    & { left: 0; }
+                    & { max-width: 60%; }
+                    & { text-shadow: 1px 1px 10px $black; }
+                    & { transition: all 0.25s; }
+
+                    .dir-rtl & {
+                        left: auto;
+                        right: 0;
+                    }
+                    @include media-breakpoint-down(md) {
+                        font-size: $core-font-size + 0.5;
+                        line-height: $core-line-height;
+                    }
+                    span {
+                        padding: .5rem 1rem;
+                        box-decoration-break: clone;
+                        -webkit-box-decoration-break: clone;
+                        border-radius: 7px;
+                        font-family: get-font-family($font-family-playfair);
+                        font-weight: 700;
+                    }
+                }
+            }
+        } // Nav
+        .swiper-navigation {
+            button.swiper-button-prev,
+            button.swiper-button-next {
+                position: absolute;
+                top: 50%;
+                width: 45px;
+                height: 45px;
+                opacity: 1;
+                z-index: 1;
+                transform: translateY(-50%);
+                color: $white;
+                text-align: center;
+                @include responsive-font($responsive-font-size, $core-font-size + 0.7, false, false);
+                & { transition: all 0.3s; }
+                .fa {
+                    position: relative;
+                }
+                &:hover {
+                    color: transparentize($white, 0.4);
+                }
+            }
+            .swiper-button-prev {
+                left: 10%;
+                .fa {
+                    left: -1px;
+                    top: 1px;
+                }
+            }
+            .swiper-button-next {
+                right: 10%;
+                .fa {
+                    left: 1px;
+                    top: 1px;
+                }
+            }
+        } // Dots
+        .swiper-pagination {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            bottom: $content-padding * 2;
+            right: $content-padding;
+            z-index: 2;
+            @include media-breakpoint-down(md) {
+                bottom: $content-padding;
+            }
+            .dir-rtl & {
+                right: auto;
+                left: $content-padding;
+            }
+            .swiper-pagination-bullet {
+                width: 12px;
+                height: 12px;
+                margin-bottom: 0.3rem;
+                border: 2px solid $black;
+                border-radius: 100%;
+                &.active {
+                    background: $black;
+                }
+            }
+        }
+    }
+}

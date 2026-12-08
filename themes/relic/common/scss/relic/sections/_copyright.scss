@@ -1,0 +1,55 @@
+#g-copyright {
+    background: $copyright-background;
+    color: $copyright-text-color;
+
+    @extend .section-paddings;
+
+    .row {
+        &:not(:last-child) {
+            border-bottom: 2px solid transparentize($copyright-text-color, 0.75);
+        }
+    }
+
+    a {
+        &:hover {
+            color: $white;
+        }
+    }
+
+    // Social Particle
+    .g-social {
+        text-align: right;
+        .dir-rtl & {
+            text-align: left;
+        }
+        white-space: nowrap;
+        @include media-breakpoint-down(md) {
+            text-align: center;
+        }
+
+        // The copyright text colour, not the page's (#4f5056 was 2.6:1 on the black copyright).
+        a {
+            color: readable-color($copyright-text-color, $copyright-background, 3.2);
+        }
+    }
+
+    // Simple Menu
+    .g-simplemenu-particle {
+        .g-simplemenu {
+            a {
+                color: $copyright-text-color;
+
+                &:hover {
+                    color: $white;
+                }
+            }
+        }
+    }
+}
+
+@media print {
+    #g-copyright {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}

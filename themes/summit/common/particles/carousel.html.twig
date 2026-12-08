@@ -1,0 +1,52 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+{% do genesis.load('lightcase.init') %}
+{% block particle %}
+    {% styles %}
+        <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
+    {% endstyles %}
+    <div class="{{ particle.class|e }} g-swipercarousel-carousel">
+        {% if particle.title %}
+            <h2 class="g-title">{{ particle.title|raw }}</h2>
+        {% endif %}
+        <div id="g-carousel-{{ id }}" class="g-carousel swiper"
+        data-g-swiper
+        data-slides-per-view="4"
+        data-navigation="{{ particle.nav|default('disabled')|e }}"
+        data-pagination="{{ particle.dots|default('disabled')|e }}"
+        data-loop="{{ particle.loop|default('disabled')|e }}"
+        data-autoplay="{{ particle.autoplay|default('disabled')|e }}"
+        data-autoplay-delay="{{ particle.autoplaySpeed|default(particle.autoplayTimeout|default(5000))|e }}"
+        data-pause-on-hover="{{ particle.pauseOnHover|default('enabled')|e }}"
+        data-speed="{{ particle.scrollspeed|default(particle.transitionSpeed|default(particle.speed|default(500)))|e }}"
+        data-effect="{{ (particle.animateIn or particle.animateOut) ? 'fade' : 'slide' }}"
+        data-centered="{{ particle.center|default('disabled')|e }}">
+            {% if not genesis.content.isDynamic(particle_content) %}
+                {% for item in particle.items %}
+                    <div class="g-carousel-item">
+                        {% if item.image %}
+                            <div class="g-carousel-image-wrapper">
+                                <a {% if item.linkto == 'image' %} href="{{ url(item.image)|e }}" data-rel="lightcase" data-lc-options='{"maxWidth": "100%", "maxHeight": "100%"}' title="{{ item.caption|e }}" {% elseif item.linkto == 'link' %}href="{{ url(item.link)|e }}" {% endif %} class="g-carousel-image-link">
+                                    <img src="{{ url(item.image)|e }}" alt="{{ item.alt|e }}"/>
+
+                                    {% if item.title %}
+                                        <span class="g-carousel-title">{{ item.title|raw }}</span>
+                                    {% endif %}
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                {% include '@particles/carousel-joomla.html.twig' %}
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-assets://js/swiper.js'), 11, 'footer') %}
+{% endblock %}

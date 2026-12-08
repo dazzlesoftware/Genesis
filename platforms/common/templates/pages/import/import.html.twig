@@ -1,0 +1,75 @@
+{% extends ajax-suffix ? "@genesis-admin/partials/ajax.html.twig" : "@genesis-admin/partials/base.html.twig" %}
+
+{% block genesis %}
+    <div id="import">
+        <span class="float-end">
+            <button class="button button-back-to-conf" tabindex="0"
+                    aria-label="{{ 'GENESIS_PLATFORM_BACK_SETUP'|trans }}"><i class="fa fa-fw fa-fw fa-arrow-left" aria-hidden="true"></i>
+                <span>{{ 'GENESIS_PLATFORM_BACK_SETUP'|trans }}</span></button>
+        </span>
+    </div>
+    <form method="post" enctype="multipart/form-data" action="{{ genesis.route('import') }}">
+        <div class="card settings-block">
+            {% if success %}
+                <div class="alert alert-success">{{  'GENESIS_PLATFORM_SAVED'|trans }}</div>
+                {% if messages is defined and messages %}
+                <div class="g-import-report" data-genesis-import-report>
+                    <p id="genesis-import-report-title"><strong>{{ 'GENESIS_PLATFORM_IMPORT_REPORT'|trans }}</strong></p>
+                    <ul aria-labelledby="genesis-import-report-title">
+                    {% for message in messages %}
+                        <li class="alert {{ message.type == 'warning' ? 'alert-warning' : 'alert-info' }}" data-genesis-import-message="{{ message.type }}">{{ message.text }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                {% if widget_report %}
+                <div class="alert alert-info" data-genesis-import-widgets>
+                    <ul>
+                    {% for action, count in widget_report %}
+                        <li data-action="{{ action }}">{{ ('GENESIS_PLATFORM_IMPORT_WIDGETS_' ~ action|upper)|trans(count) }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            {% endif %}
+            <h2 class="page-title">
+                {{ 'GENESIS_PLATFORM_IMPORT'|trans }}
+            </h2>
+            <div class="inner-params">
+                {% include 'forms/fields/input/file.html.twig' with { field: { name: 'file', type: 'input.file', label: 'Import File', accept: '.zip' }} %}
+                {% if genesis.platform.has('outline_import_pages') %}
+                <div class="settings-param input-checkbox">
+                    <span class="settings-param-title float-start"><label for="genesis-import-pages">{{ 'GENESIS_PLATFORM_IMPORT_PAGES'|trans }}</label></span>
+                    <div class="settings-param-field">
+                        <input type="checkbox" id="genesis-import-pages" name="pages" value="1" aria-describedby="genesis-import-pages-desc" data-genesis-import-pages>
+                        <p id="genesis-import-pages-desc" class="settings-param-desc">{{ 'GENESIS_PLATFORM_IMPORT_PAGES_DESC'|trans }}</p>
+                    </div>
+                </div>
+                {% endif %}
+                {% for option in ['menus', 'assignments', 'sql'] %}
+                {% if import_options[option] ?? false %}
+                <div class="settings-param input-checkbox">
+                    <span class="settings-param-title float-start"><label for="genesis-import-{{ option }}">{{ ('GENESIS_PLATFORM_IMPORT_' ~ option|upper)|trans }}</label></span>
+                    <div class="settings-param-field">
+                        <input type="checkbox" id="genesis-import-{{ option }}" name="{{ option }}" value="1" aria-describedby="genesis-import-{{ option }}-desc" data-genesis-import-{{ option }}>
+                        <p id="genesis-import-{{ option }}-desc" class="settings-param-desc">{{ ('GENESIS_PLATFORM_IMPORT_' ~ option|upper ~ '_DESC')|trans }}</p>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+                {% if genesis.platform.has('outline_import_widgets') %}
+                <div class="settings-param input-checkbox">
+                    <span class="settings-param-title float-start"><label for="genesis-import-widget-copies">{{ 'GENESIS_PLATFORM_IMPORT_WIDGET_COPIES'|trans }}</label></span>
+                    <div class="settings-param-field">
+                        <input type="checkbox" id="genesis-import-widget-copies" name="widget_copies" value="1" aria-describedby="genesis-import-widget-copies-desc" data-genesis-import-widget-copies>
+                        <p id="genesis-import-widget-copies-desc" class="settings-param-desc">{{ 'GENESIS_PLATFORM_IMPORT_WIDGET_COPIES_DESC'|trans }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            <div class="g-modal-actions">
+                <button class="button button-primary" type="submit">{{ 'GENESIS_PLATFORM_APPLY'|trans }}</button>
+            </div>
+        </div>
+    </form>
+{% endblock %}

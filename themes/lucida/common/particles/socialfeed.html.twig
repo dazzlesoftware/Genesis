@@ -1,0 +1,42 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+    <div class="{{ particle.class|e }} g-socialfeed" data-socialfeed-id="{{ id }}" data-socialfeed-accesstoken="{{ particle.accesstoken }}" data-socialfeed-userid="{{ particle.user_id }}" data-socialfeed-source="{% if not particle.source or particle.source == 'particle' %}particle{% else %}{{ particle.source }}{% endif %}">
+
+
+        {% if particle.title %}
+            <div class="g-socialfeed-grid-item g-socialfeed-title">
+                {% if particle.uppertitle %}
+                    <span class="g-socialfeed-uppertitle">{{ particle.uppertitle|raw }}</span>
+                {% endif %}
+                {{ particle.title }}
+            </div>
+        {% endif %}
+
+        <div class="g-socialfeed-grid {{ particle.cols }}">
+            <div class="g-socialfeed-grid-sizer"></div>
+            {% if not particle.source or particle.source == 'particle' %}
+                {% for item in particle.feed %}
+                    <div class="g-socialfeed-grid-item">
+                        <div class="g-socialfeed-grid-item-wrapper">
+                            {% if item.image %}
+                                <div class="g-socialfeed-grid-item-image">
+                                    <a data-rel="lightcase:gallery-{{ id }}" href="{{ url(item.image) }}" title="{{ item.title }}">
+                                        <img src="{{ url(item.image)|e }}" alt=""/>
+                                    </a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.load('lightcase.init') %}
+    <script src="{{ url('genesis-assets://js/native-grid.js') }}"></script>
+    <script src="{{ url('genesis-assets://js/social-feed.js') }}"></script>
+{% endblock %}

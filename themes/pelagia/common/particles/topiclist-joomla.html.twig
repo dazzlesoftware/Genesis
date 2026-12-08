@@ -1,0 +1,25 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, false) %}
+<div class="g-topiclist-topics">
+    {% for article in articles %}
+        <div class="g-topiclist-topic">
+            {% if display.title.enabled and article.title %}
+                <a href="{{ article.route }}">
+                    {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+                </a>
+            {% endif %}
+            <span>
+                {% if display.date.enabled == 'published' %}
+                    {{ article.publish_up|date(particle.date_format) }}
+                {% elseif display.date.enabled == 'modified' %}
+                    {{ article.modified|date(particle.date_format) }}
+                {% else %}
+                    {{ article.created|date(particle.date_format) }}
+                {% endif %}
+            </span>
+        </div>
+    {% endfor %}
+</div>
+

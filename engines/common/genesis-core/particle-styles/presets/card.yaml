@@ -1,0 +1,22 @@
+# Framework particle style preset (docs/architecture/particle-design-system.md, "Presets").
+title: Card
+description: A raised surface with a light border, rounded corners and a soft shadow. Follows the light and dark colour modes.
+order: 40
+appearance: any
+requires: [surface]
+roles:
+  surface: 'var(--g-surface-raised)'
+  # The surface stays on hover (the accent border shows it): the grey hover surface sat under the
+  # theme's text colour, which some themes keep light (#6e6e6e on #e9ecef, 4.3:1).
+  surface-hover: 'var(--g-surface-raised)'
+  text: 'var(--g-text)'
+  heading: 'var(--g-text-heading)'
+  muted: 'var(--g-text-muted)'
+  accent-text: 'var(--g-color-accent-text)'
+  icon: 'var(--g-color-accent-text)'
+  border: 'var(--g-border-color)'
+  border-hover: 'var(--g-color-accent)'
+  border-width: 1
+  radius: 8
+  padding: 24
+  shadow: 'var(--g-shadow-sm)'

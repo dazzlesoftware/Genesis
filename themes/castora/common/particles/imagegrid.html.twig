@@ -1,0 +1,33 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% do genesis.load('lightcase.init') %}
+
+{% block particle %}
+{% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
+<div class="g-imagegrid {{ particle.class|e }}">
+    {% if particle.desc %}<div class="g-imagegrid-desc">{{ particle.desc|raw }}</div>{% endif %}
+    <div class="g-imagegrid-wrapper {{ particle.cols|e }} {{ particle.layout }}">
+        {% for imagegriditem in particle.imagegriditems %}
+        <div class="g-imagegrid-item">
+            {# The image names the link: caption, else title or subtitle (themes differ); an unnamed item gets its position. #}
+            {% set imagegridName = (imagegriditem.caption|default('') ?: imagegriditem.title|default('') ?: imagegriditem.subtitle|default(''))|striptags|trim %}
+            <a class="g-imagegrid-link"{% if not imagegridName %} aria-label="Image {{ loop.index }}"{% endif %} {% if imagegriditem.linkto == 'image' %} href="{{ url(imagegriditem.image)|e }}" data-rel="lightcase{% if particle.album %}:{{ particle.album }}{% endif %}" {% else %} href="{{ url(imagegriditem.link)|e }}" {% endif %}>
+                {% if particle.layout == 'g-imagegrid-captions' %}
+                <div class="g-imagegrid-caption">
+                    <div>{{ imagegriditem.caption }}</div>
+                </div>
+                {% endif %}
+                <img src="{{ url(imagegriditem.image)|e }}" alt="{{ imagegridName|e }}" />
+                <div class="indicator">
+                    <div>
+                        {% if particle.layout == 'g-imagegrid-standard' %}
+                            {{ imagegriditem.caption }}
+                        {% endif %}
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{# Joomla 5 and later (templateDetails.xml targetplatform). #}
+{% extends "@genesis-core/page_head.html.twig" %}
+
+{% block head_title -%}
+{%- endblock %}
+
+{% block head_application -%}
+    {% if genesis.platform.checkVersion(4) %} {# Joomla 4.x #}
+    <jdoc:include type="metas" />
+    <jdoc:include type="styles" />
+    <jdoc:include type="scripts" />
+    {% endif %}
+{%- endblock %}
+
+{% block head_platform -%}
+    {{ parent() }}
+    {% if genesis.theme.joomla %}
+        {% if genesis.platform.checkVersion(4) %} {# Joomla 4.x #}
+            {# Bootstrap CSS is compiled into the shared Genesis Core stylesheet. #}
+            <link rel="stylesheet" href="{{ url('media/system/css/joomla-fontawesome.min.css') }}" type="text/css" />
+        {% endif %}
+    {% endif %}
+
+    {% if genesis.theme.joomla %}
+        {% if genesis.platform.checkVersion(5) %}
+            {# Joomla 5.x #}
+            <link rel="stylesheet" href="{{ url('media/plg_system_debug/css/debug.css') }}" type="text/css"/>
+        {% elseif genesis.platform.checkVersion(4) %}
+            {# Joomla 4.x #}
+            <link rel="stylesheet" href="{{ url('media/system/css/debug.css') }}" type="text/css"/>
+        {% endif %}
+    {% endif %}
+{%- endblock %}
+
+{% block head -%}
+    {{ parent() }}
+{%- endblock %}

@@ -1,0 +1,74 @@
+{#
+  A Particle Styles panel of the Styles page (docs/architecture/particle-design-system.md, "Styles page"):
+  the Style Preset of the particle type, its key settings (accent colour with the palette swatches,
+  sliders for radius, size and padding), the other settings in a collapsed Advanced section, and a
+  live preview of the particle rendered with the values being edited (styles/preview/<particle>).
+  Field names are those of the Particle Styles block (styles[particle-<name>][...]).
+#}
+{% set particle = id[9:] %}
+{% set fields = block.form.fields|default({}) %}
+{% set keys = genesis.styles.keyFields(id) %}
+{% set palette = genesis.styles.palette() %}
+{% set presetField = fields.stylepreset ?? null %}
+{% set advanced = fields|filter((field, name) => name != 'stylepreset' and name not in keys|keys) %}
+
+<div class="g-particle-style" data-g-particle-style="{{ particle }}"
+     data-g-preview-url="{{ genesis.route('configurations', configuration, 'styles/preview/' ~ particle) }}">
+    <div class="g-particle-style-controls">
+        {% if presetField %}
+            <div class="g-particle-style-group g-particle-style-group-presets settings-block">
+                {% include 'forms/fields.html.twig' with {'overrideable': overrideable, 'blueprints': {'fields': {'stylepreset': presetField|merge({'type': 'input.style-presets', 'label': 'GENESIS_PLATFORM_STYLE_PRESET'|trans})}}, 'data': data, 'prefix': prefix} %}
+            </div>
+        {% endif %}
+
+        {% if keys %}
+            <div class="g-particle-style-group g-particle-style-group-appearance settings-block">
+                <h4 class="g-particle-style-heading">{{ 'GENESIS_PLATFORM_PARTICLE_SECTION_APPEARANCE'|trans }}</h4>
+                {% for name, control in keys %}
+                    <div class="g-style-key g-style-key-{{ control.kind }}" data-g-style-key="{{ control.kind }}"
+                         {%- if control.kind == 'range' %} data-min="{{ control.min }}" data-max="{{ control.max }}" data-step="{{ control.step }}"{% endif %}>
+                        {% include 'forms/fields.html.twig' with {'overrideable': overrideable, 'blueprints': {'fields': {(name): fields[name]}}, 'data': data, 'prefix': prefix} %}
+                        {% if control.kind == 'color' and palette %}
+                            <div class="g-style-swatches" role="group" aria-label="{{ 'GENESIS_PLATFORM_STYLE_PALETTE'|trans }}">
+                                {% for color in palette %}
+                                    <button type="button" class="g-style-swatch" data-g-style-swatch="{{ color }}" style="background-color: {{ color|css_value }};"
+                                            title="{{ color }}" aria-label="{{ 'GENESIS_PLATFORM_STYLE_USE_COLOR'|trans }} {{ color }}"></button>
+                                {% endfor %}
+                            </div>
+                        {% elseif control.kind == 'range' %}
+                            <input type="range" class="g-style-range" min="{{ control.min }}" max="{{ control.max }}" step="{{ control.step }}"
+                                   data-g-style-range aria-label="{{ fields[name].label|default(name) }}">
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if advanced %}
+            <details class="g-particle-style-group g-particle-style-advanced settings-block"{{ not keys and not presetField ? ' open' }}>
+                <summary class="g-particle-style-heading">
+                    {{ 'GENESIS_PLATFORM_PARTICLE_SECTION_ADVANCED'|trans }}
+                    <span class="g-particle-style-count">{{ advanced|filter(field => field.type is defined and not (field.type starts with 'separator'))|length }}</span>
+                </summary>
+                <div class="g-particle-style-advanced-fields">
+                    {% include 'forms/fields.html.twig' with {'overrideable': overrideable, 'blueprints': {'fields': advanced}, 'data': data, 'prefix': prefix} %}
+                </div>
+            </details>
+        {% endif %}
+    </div>
+
+    <div class="g-particle-style-preview">
+        <div class="g-particle-style-preview-bar">
+            <h4 class="g-particle-style-heading">{{ 'GENESIS_PLATFORM_LIVE_PREVIEW'|trans }}</h4>
+            <div class="g-particle-style-preview-modes" role="group" aria-label="{{ 'GENESIS_PLATFORM_PREVIEW_COLOR_MODE'|trans }}">
+                <button type="button" class="button button-small" data-g-preview-mode="light" aria-pressed="true">{{ 'GENESIS_PLATFORM_LIGHT'|trans }}</button>
+                <button type="button" class="button button-small" data-g-preview-mode="dark" aria-pressed="false">{{ 'GENESIS_PLATFORM_DARK'|trans }}</button>
+            </div>
+        </div>
+                {# The frame is created on the panel's first preview (application/styles): an empty iframe in each
+           of the ~50 hidden panels kept Firefox from ever reporting the network idle once they were removed. #}
+        <div class="g-particle-style-frame-slot" data-g-preview-slot
+             data-title="{{ 'GENESIS_PLATFORM_LIVE_PREVIEW'|trans }}: {{ block.name }}"></div>
+        <p class="g-particle-style-preview-note">{{ 'GENESIS_PLATFORM_LIVE_PREVIEW_NOTE'|trans }}</p>
+    </div>
+</div>

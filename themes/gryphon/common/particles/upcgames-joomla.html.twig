@@ -1,0 +1,29 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, false) %}
+{% for article in articles %}
+
+
+    <li>
+        <span class="g-upcgames-number">{{ loop.index }}</span>
+        {% if display.title.enabled and article.title %}
+            <a target="_blank" href="{{ article.route|e }}" title="{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}">
+            {% endif %}
+            {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+
+            {% if display.date.enabled %}
+                <span>
+                    {% if display.date.enabled == 'published' %}
+                        {{ article.publish_up|date(display.date.format) }}
+                    {% elseif display.date.enabled == 'modified' %}
+                        {{ article.modified|date(display.date.format) }}
+                    {% else %}
+                        {{ article.created|date(display.date.format) }}
+                    {% endif %}
+                </span>
+            {% endif %}
+        </a>
+    </li>
+{% endfor %}
+

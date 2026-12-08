@@ -1,0 +1,38 @@
+#g-slideshow {
+    color: $slideshow-text-color;
+    background: $slideshow-background;
+    position: relative;
+    z-index: 0;
+    @extend .section-paddings;
+
+    .g-simplecontent-layout-header {
+        .g-simplecontent-item-content-title {
+            width: 50%;
+            margin: 0 auto;
+            font-size: $core-font-size + 1.35;
+            font-weight: $font-weight-thin;
+            text-align: center;
+
+            @include media-breakpoint-only(md) {
+                width: 70%;
+            }
+
+            @include media-breakpoint-down(md) {
+                width: 85%;
+            }
+
+            @include media-breakpoint-down(sm) {
+                width: 90%;
+                font-size: $core-font-size + 0.5;
+            }
+        }
+    }
+
+}
+
+@media print {
+    #g-slideshow {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}

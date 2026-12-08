@@ -1,0 +1,127 @@
+name: Testimonials
+description: Display testimonials.
+type: particle
+category: content
+icon: fa-users
+
+# Settings saved with the former "Content Source: Joomla" select: the arguments of
+# genesis.content.legacy() in the template, also used by the admin form to show them as
+# the content source "Joomla: Articles" (ContentManager::upgrade()).
+legacy_content:
+  defaults: {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}
+
+form:
+  overrideable: false
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      description: Globally enable particles.
+      default: true
+
+    _tabs:
+      type: container.tabs
+      fields:
+        _tab_settings:
+          label: Settings
+          overridable: false
+          fields:
+            class:
+              overridable: false
+              type: input.selectize
+              label: CSS Classes
+              description: CSS class name for the particle.
+
+            title:
+              overridable: false
+              type: input.text
+              label: Title
+              description: Customize the title text.
+              placeholder: Enter title
+
+            cols:
+              overridable: false
+              type: select.select
+              label: Grid Column
+              description: Select the grid column amount
+              placeholder: 'Select...'
+              default: cols-4
+              options:
+                cols-2: 2 Columns
+                cols-3: 3 Columns
+                cols-4: 4 Columns
+                cols-5: 5 Columns
+
+
+        _tab_collection:
+          label: Particle Items
+          overridable: false
+          fields:
+            testimonial:
+              type: collection.list
+              array: true
+              label: Testimonial
+              description: Create testimonial.
+              value: name
+              ajax: true
+              fields:
+                .content:
+                    type: textarea.textarea
+                    label: Testimonial Content
+                    description: Add testimonial content
+                .photo:
+                    type: input.imagepicker
+                    label: Logo
+                    description: Pick desired photo.
+                .alttext:
+                    type: input.text
+                    label: Alt Tag
+                    description: Add Alt text
+                    default: "Testimonial"
+
+        _tab_articles:
+          label: Articles
+          overridable: false
+          fields:
+            _content:
+              import@:
+                type: content/query
+                context: genesis-blueprints://
+
+        _tab_display:
+          label: Articles Display
+          overridable: false
+          fields:
+            article.display.text.type:
+              overridable: false
+              type: select.select
+              label: Article Text
+              description: Select if and how the article text should be shown.
+              options:
+                intro: Introduction
+                full: Full Article
+                '': Hide
+
+            article.display.text.limit:
+              overridable: false
+              type: input.text
+              label: Text Limit
+              description: Type in the number of characters the article text should be limited to.
+              pattern: '\d+'
+
+            article.display.text.formatting:
+              overridable: false
+              type: select.select
+              label: Text Formatting
+              description: Select the formatting you want to use to display the article text.
+              options:
+                text: Plain Text
+                html: HTML
+
+            article.display.author.enabled:
+              type: select.select
+              label: Author
+              description: Select if author should be shown.
+              options:
+                show: Show
+                '': Hide

@@ -1,0 +1,28 @@
+# Framework particle style preset (docs/architecture/particle-design-system.md, "Presets").
+title: Minimal
+description: No surface, border or shadow; accent-coloured text for actions.
+order: 10
+appearance: any
+requires: [surface, fill, border, icon-surface]
+roles:
+  # No surface of their own: the particle's text follows the colour of what it sits on
+  # (currentColor = the inherited text colour), so a light theme section, a dark one or a
+  # dark colour mode all stay readable.
+  text: currentColor
+  heading: currentColor
+  muted: currentColor
+  surface: transparent
+  surface-hover: transparent
+  border: transparent
+  border-hover: transparent
+  border-width: 0
+  shadow: none
+  icon-surface: transparent
+  icon-surface-hover: 'var(--g-color-accent-subtle)'
+  fill: transparent
+  fill-border: transparent
+  on-fill: 'var(--g-page-accent-text)'
+  fill-hover: 'var(--g-color-accent-subtle)'
+  fill-border-hover: transparent
+  on-fill-hover: 'var(--g-page-accent-text)'
+  color-mode: custom

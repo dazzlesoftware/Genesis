@@ -1,0 +1,158 @@
+.g-home-positions,
+.g-home-particles,
+.g-features-particles {
+    &.g-calypso-style {
+        #g-navigation {
+            color: fade-out($black, 0.5);
+            background: transparent;
+            position: relative;
+            z-index: 12;
+            .container {
+                .col {
+                    > .genesis-content {
+                        margin: 0;
+                        padding: 1rem ($content-margin + $content-padding);
+                        border-bottom: 1px solid fade-out($black, 0.95);
+                        @include media-breakpoint-down(md) {
+                            border-bottom: 0;
+                        }
+                    }
+                }
+            }
+            .g-offsidebar-toggle {
+                color: fade-out($black, 0.5);
+            }
+            .g-social a {
+                width: 1.6rem;
+                height: 1.6rem;
+                line-height: 1.8rem;
+                font-size: 1.1rem;
+                color: $white;
+                background: fade-out($black, 0.9);
+                &:hover {
+                    background: $accent-color-1;
+                }
+            }
+            @include media-breakpoint-down(sm) {
+                background: $navigation-background;
+                color: $navigation-text-color;
+            }
+        }
+        #g-slideshow {
+            color: $black;
+            margin-top: -5em;
+            position: relative;
+            z-index: 10;
+            @include media-breakpoint-down(md) {
+                margin-top: -6rem;
+            }
+            @include media-breakpoint-down(sm) {
+                margin-top: 0;
+            }
+            .g-swipercarousel-item-content-wrapper {
+                @include media-breakpoint-up(xl) {
+                    margin-top: -4%;
+                }
+                @include media-breakpoint-only(lg) {
+                    margin-top: 0;
+                }
+                @include media-breakpoint-only(md) {
+                    margin-top: 4%;
+                }
+                @include media-breakpoint-only(sm) {
+                    margin-top: 10%;
+                }
+                @include media-breakpoint-down(sm) {
+                    margin-top: 5%;
+                }
+            }
+            .g-swipercarousel-item-title {
+                color: fade-out($black, 0.25);
+            }
+            .g-swipercarousel-item-desc {
+                opacity: 0.5;
+            }
+            .swiper-navigation button {
+                margin-top: -5%;
+            }
+            .swiper-pagination {
+                position: absolute;
+                text-align: center;
+                width: 100%;
+                @include media-breakpoint-up(xl) {
+                  bottom: 28%;
+                }
+                @include media-breakpoint-only(lg) {
+                  bottom: 10%;
+                }
+                @include media-breakpoint-only(md) {
+                  bottom: 22%;
+                }
+            }
+        }
+        #g-header {
+            position: relative;
+            z-index: 11;
+
+            .g-mosaicgrid-title {
+                position: relative;
+                top: -14rem;
+                margin-bottom: 0;
+            }
+            .g-mosaicgrid {
+                @include media-breakpoint-up(xl) {
+                  margin-top: -14rem;
+                }
+                @include media-breakpoint-only(lg) {
+                  margin-top: -5rem;
+                }
+                @include media-breakpoint-only(md) {
+                  margin-top: -2rem;
+                }
+                @include media-breakpoint-down(md) {
+                  margin-top: 0;
+                }
+            }
+        }
+
+        .g-offcanvas-toggle {
+            @include media-breakpoint-only(sm) {
+                color: fade-out($black, 0.5);
+            }
+        }
+
+        &.g-style-preset4 {
+            #g-navigation,
+            #g-navigation .g-offsidebar-toggle {
+                color: fade-out($white, 0.35);
+            }
+            #g-slideshow {
+                .g-swipercarousel {
+                    .swiper-slide:nth-child(3),
+                    .swiper-slide:nth-child(6) {
+                        .g-swipercarousel-item-title {
+                            color: $white;
+                        }
+                        .g-swipercarousel-item-desc {
+                            color: $white;
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.g-calypso-style {
+    &.g-style-preset6 {
+        #g-above {
+            a {
+                color: fade-out($above-text-color, 0.35);
+                &:hover {
+                    color: inherit;
+                }
+            }
+        }
+    }
+}

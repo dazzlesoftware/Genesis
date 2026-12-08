@@ -1,0 +1,5 @@
+# Layout presets that the administration does not save as they are (Layout::save() validates the
+# settings of every item: tests/integration/Layouts/ThemeLayoutPresetSaveTest.php). Theme data
+# issues: the settings modal of the item rejects these values too. Fix the preset (or the
+# blueprint) and remove the line; the list may only shrink.
+# <theme>/<preset>: <message>

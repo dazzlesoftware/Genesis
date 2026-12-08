@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Integration tests: the real Genesis classes with the real libraries.
+  Needs `composer build-dev` first. Run on every supported PHP version with
+  bin/test.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd"
+         bootstrap="tests/integration/bootstrap.php"
+         colors="true"
+         convertErrorsToExceptions="true"
+         convertNoticesToExceptions="true"
+         convertWarningsToExceptions="true"
+         convertDeprecationsToExceptions="true"
+         failOnWarning="true"
+         failOnRisky="true">
+  <testsuites>
+    <testsuite name="Genesis integration">
+      <directory>tests/integration</directory>
+      <!-- Old location of the temporary sites (now tests/.sites, outside the scanned folders). -->
+      <exclude>tests/integration/.sites</exclude>
+    </testsuite>
+  </testsuites>
+  <!-- The particle showcase build (bin/showcase) writes pages, it is not a test run: it runs only when the showcase group is selected. -->
+  <groups>
+    <exclude>
+      <group>showcase</group>
+    </exclude>
+  </groups>
+  <!-- Coverage of the shared code (Xdebug or PCOV): see tests/README.md, "Coverage". -->
+  <coverage cacheDirectory="tests/.sites/.coverage-cache">
+    <include>
+      <directory suffix=".php">src/classes</directory>
+    </include>
+  </coverage>
+  <php>
+    <ini name="error_reporting" value="-1"/>
+    <!-- Hundreds of full theme renders (one container and Twig environment each). -->
+    <ini name="memory_limit" value="1G"/>
+    <ini name="display_errors" value="On"/>
+  </php>
+</phpunit>

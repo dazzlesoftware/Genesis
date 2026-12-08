@@ -1,0 +1,92 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+{% block particle %}
+    <div class="{{ particle.class|e }} g-testimonials" data-testimonials-id="{{ id }}" data-testimonials-autoplay="{% if particle.autoplay == "enabled" %}true{% else %}false{% endif %}" data-testimonials-loop="{% if particle.loop == "enabled" %}true{% else %}false{% endif %}" data-testimonials-timeout="{{ particle.autoplayTimeout }}" data-testimonials-speed="{{ particle.speed }}">
+        {% if particle.title %}
+            <div class="g-testimonials-header">
+                {% if particle.title %}
+                    <div class="g-testimonials-title">
+                        {{ particle.title|raw }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <!-- Swiper -->
+        <div class="g-testimonials-container" {% if genesis.page.direction == 'rtl' %}dir="rtl"{% endif %}>
+            <div class="g-testimonials-pagination">
+                {% if particle.nav == 'enabled' %}
+                    <div class="swiper-button-prev">
+                        <i class="fa fa-angle-up"></i>
+                    </div>
+                {% endif %}
+
+                {% if particle.dots == 'enabled' %}
+                    <div class="swiper-pagination"></div>
+                {% endif %}
+
+                {% if particle.nav == 'enabled' %}
+                    <div class="swiper-button-next">
+                        <i class="fa fa-angle-down"></i>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="swiper-wrapper testimonial-wrapper" style="height: {{ particle.height|default('700px')|css_value }};">
+
+                {% if not genesis.content.isDynamic(particle_content) %}
+                        {% for testimonial in particle.testimonial %}
+                            <div class="swiper-slide">
+                                <div class="g-testimonials-image">
+                                    <img src="{{ url(testimonial.photo) }}" alt="{{ testimonial.alttext|default(testimonial.content|truncate_text(40)) }}" />
+                                </div>
+
+                                <div class="g-testimonials-wrapper">
+                                    {% if testimonial.content %}
+                                        <h2 class="g-testimonials-content">
+                                            {{ testimonial.content|raw }}
+                                        </h2>
+                                    {% endif %}
+
+                                    {% if testimonial.author %}
+                                        <p class="g-testimonials-author">
+                                            – {{ testimonial.author|raw }}
+                                            {% if testimonial.position %}
+                                            {{ testimonial.position|raw }}
+                                            {% endif %}
+                                        </p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+
+                {% else %}
+                    {% include '@particles/testimonials-joomla.html.twig' %}
+                {% endif %}
+
+            </div>
+            {% if particle.nav == 'enabled' %}
+            <div class="mobile-nav-wrapper">
+                <div class="swiper-button-prev">
+                    <i class="fa fa-angle-left"></i>
+                </div>
+                <div class="swiper-button-next">
+                    <i class="fa fa-angle-right"></i>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" type="text/css" href="genesis-theme://css/swiper.min.css" />
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-assets://js/swiper.js'), 10, 'footer') %}
+    {% do genesis.document.addScript(url('genesis-assets://js/testimonials.js'), 10, 'footer') %}
+{% endblock %}

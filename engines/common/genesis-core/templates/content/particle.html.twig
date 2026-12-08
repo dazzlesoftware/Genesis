@@ -1,0 +1,52 @@
+{% try %}
+    {% set in_particle = (in_particle ?? 0) + 1 %}
+    {% if in_particle > 5 %}
+        {% throw 500 'Particle loop detected' %}
+    {% endif %}
+
+    {% set id = segment.id %}
+    {% if not particle %}
+        {% if noConfig %}
+            {% set enabled = true %}
+            {% set particle = segment.attributes %}
+        {% else %}
+            {% set enabled = genesis.config.get('particles.' ~ segment.subtype ~ '.enabled', 1) %}
+            {% set particle = genesis.config.getJoined('particles.' ~ segment.subtype, segment.attributes) %}
+        {% endif %}
+    {% endif %}
+
+    {# The Particle Styles of the outline (Styles page): see Genesis\Framework\ParticleStyles. #}
+    {% set particle = particle_styles(segment.subtype, particle, segment.attributes) %}
+
+    {% set html %}
+        {% if enabled and (segment.attributes.enabled is null or segment.attributes.enabled) %}
+            {% include ['particles/' ~ segment.subtype ~ '.html.twig',
+            '@particles/' ~ segment.subtype ~ '.html.twig',
+            '@genesis-core/content/missing.html.twig'] %}
+        {% endif %}
+    {% endset %}
+    {% set html = html|trim %}
+
+    {% set classes = ((not inContent ? 'genesis-content g-particle ' : 'g-particle ') ~ segment.classes|join(' '))|trim %}
+    {# The style preset in use (a hook for theme CSS and the showcase; its values are already in the particle settings). #}
+    {% if particle.stylepreset is defined and particle.stylepreset %}
+        {% set classes = classes ~ ' g-style-preset-' ~ particle.stylepreset|e('html_attr') %}
+    {% endif %}
+    {# The surface the preset draws: Bootstrap's colour mode for light and dark, a class for all (genesis-core/_presets.scss). #}
+    {% set appearance = particle.styleappearance is defined and particle.styleappearance in ['light', 'dark', 'accent'] ? particle.styleappearance : '' %}
+    {% if appearance %}
+        {% set classes = classes ~ ' g-style-appearance-' ~ appearance %}
+    {% endif %}
+    {% set themeAttribute = appearance in ['light', 'dark'] ? ' data-bs-theme="' ~ appearance ~ '"' : '' %}
+    {%- if html -%}
+            {% if genesis.debug %}<!-- START PARTICLE {{ id }} -->{% endif %}
+
+            {% if ajax is not defined %}<div id="{{ id }}-particle" class="{{ classes }}"{{ themeAttribute|raw }}>{% endif %}
+            {{ html|raw }}
+            {% if ajax is not defined %}</div>{% endif %}
+            {% if genesis.debug %}<!-- END PARTICLE {{ id }} -->{% endif %}
+    {%- endif -%}
+
+{% catch %}
+    <div class="alert alert-error"><strong>Error</strong> while rendering {{ segment.subtype }} particle.</div>
+{% endtry %}

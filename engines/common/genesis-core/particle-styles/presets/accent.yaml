@@ -1,0 +1,30 @@
+# Framework particle style preset (docs/architecture/particle-design-system.md, "Presets").
+# The surface is the accent made dark enough for white text (--g-color-accent-solid): 4.5:1
+# whatever the theme accent. Links and Bootstrap buttons inside follow (g-style-appearance-accent).
+title: Accent
+description: The theme accent as the surface, with white text on it.
+order: 20
+appearance: accent
+requires: [surface]
+roles:
+  surface: 'var(--g-color-accent-solid)'
+  surface-hover: 'var(--g-color-accent-solid-hover)'
+  text: 'var(--g-color-on-accent-solid)'
+  heading: 'var(--g-color-on-accent-solid)'
+  muted: 'var(--g-color-on-accent-solid)'
+  accent-text: 'var(--g-color-on-accent-solid)'
+  accent-text-hover: 'var(--g-color-on-accent-solid)'
+  icon: 'var(--g-color-on-accent-solid)'
+  icon-hover: 'var(--g-color-on-accent-solid)'
+  border: 'var(--g-color-accent-solid-hover)'
+  border-hover: 'var(--g-color-accent-solid-hover)'
+  fill: 'var(--g-color-on-accent-solid)'
+  fill-border: 'var(--g-color-on-accent-solid)'
+  # The darker solid accent: the solid accent has 4.5:1 on white only, not on the fill-hover grey
+  # (#f3f4f6), and a particle may keep the rest text colour on hover.
+  on-fill: 'var(--g-color-accent-solid-hover)'
+  fill-hover: 'var(--g-light-surface-hover)'
+  fill-border-hover: 'var(--g-light-surface-hover)'
+  on-fill-hover: 'var(--g-color-accent-solid-hover)'
+  track: 'var(--g-color-accent-solid-hover)'
+  color-mode: custom

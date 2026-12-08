@@ -1,0 +1,53 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+    <div class="{{ particle.class|e }} g-latestnews" data-latestnews-id="{{ id }}" data-latestnews-accesstoken="{{ particle.accesstoken }}">
+        {% if particle.title %}
+            <div class="g-latestnews-grid-item g-latestnews-title g-title">
+                {% if particle.uppertitle %}
+                    <span class="g-latestnews-uppertitle">{{ particle.uppertitle|raw }}</span>
+                {% endif %}
+
+                {{ particle.title }}
+            </div>
+        {% endif %}
+
+        <div class="g-latestnews-grid {{ particle.cols }}">
+            <div class="g-latestnews-grid-sizer"></div>
+
+            {% for item in particle.items %}
+                <div class="g-latestnews-grid-item">
+                    <div class="g-latestnews-grid-item-wrapper g-latestnews-layout-text ">
+                        {% if item.image %}
+                            <div class="g-latestnews-grid-item-image">
+                                <img src="{{ url(item.image)|e }}" alt="{{ item.title }}" />
+                            </div>
+                        {% endif %}
+
+                        <div class="g-latestnews-grid-item-content">
+                                {% if item.description %}
+                                    <div class="g-latestnews-grid-item-description">
+                                        {{ item.description|raw }}
+                                    </div>
+                                {% endif %}
+
+                            {% if item.date %}
+                                <div class="g-latestnews-grid-item-date">
+                                    <span>{{ item.date|date(particle.date_format) }}</span>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <a href="{{ item.url }}" target="{{ item.target|default('_blank') }}" class="g-latestnews-link-overlay" aria-label="{{ (item.title|default('') ~ '')|striptags|trim ?: 'Read more' }}"></a>
+                    </div>
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    <script src="{{ url('genesis-assets://js/native-grid.js') }}"></script>
+    <script src="{{ url('genesis-assets://js/latest-news.js') }}"></script>
+{% endblock %}

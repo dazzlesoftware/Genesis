@@ -1,0 +1,13 @@
+// Genesis icon. This SVG mask replaces the former icon-font glyph while preserving
+// the public class names integrations already use.
+.fa-genesis:before, .fa-genesis-symbol:before,
+.fa-genesis-logo:before, .fa-genesis-logo-both:before, .fa-genesis-both:before {
+    background: currentColor;
+    content: "";
+    display: inline-block;
+    height: 1em;
+    -webkit-mask: url("genesis-assets://images/genesis-symbol.svg") center / contain no-repeat;
+    mask: url("genesis-assets://images/genesis-symbol.svg") center / contain no-repeat;
+    vertical-align: -0.125em;
+    width: 1em;
+}

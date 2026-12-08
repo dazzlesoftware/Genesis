@@ -1,0 +1,27 @@
+.g-social {
+    // Wraps: one line of links (and a long label) widened the page on phones.
+    a {
+        color: $accent-color-2 !important;
+        padding: 0.1rem 0.2rem;
+        display: inline-block;
+        width: auto;
+        height: auto;
+        font-size: $core-font-size + 0.7;
+        border-radius: 2px;
+
+        .fa:before {
+            vertical-align: middle;
+        }
+
+        &:hover {
+            color: #ffffff !important;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        text-align: center;
+    }
+    @include media-breakpoint-only(md) {
+        text-align: center;
+    }
+}

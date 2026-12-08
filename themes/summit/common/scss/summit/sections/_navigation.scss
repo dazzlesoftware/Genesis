@@ -1,0 +1,37 @@
+#g-navigation {
+    color: $navigation-text-color;
+    background: $navigation-background;
+
+    .row {
+        align-items: center;
+    }
+
+    // Logo
+    .g-logo {
+        color: $navigation-text-color;
+    }
+
+    // Social
+    .g-social {
+        @include media-breakpoint-only(md) {
+            margin: $content-margin;
+        }
+
+        @include media-breakpoint-down(md) {
+            margin-bottom: $content-margin;
+            padding-bottom: $content-padding;
+        }
+
+        // The accent on hover, deepened to 3:1 on the navigation (#ffb120 was 1.8:1 on white).
+        a:hover {
+            color: readable-color($accent-color-1, $navigation-background, 3.2);
+        }
+    }
+}
+
+@media print {
+    #g-navigation {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}

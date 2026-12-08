@@ -1,0 +1,142 @@
+{% extends ajax-suffix ? "@genesis-admin/partials/ajax.html.twig" : "@genesis-admin/partials/base.html.twig" %}
+
+{#
+  Particle Presets of an outline (Genesis\Admin\Controller\Html\Configurations\Styles::presets()):
+  reusable looks particles choose in their Style Preset field. See
+  docs/architecture/particle-design-system.md. Every form posts to the same route with an
+  "action" (save, duplicate, rename, delete, reset, import) and changes only this outline.
+#}
+{% block genesis %}
+{% set action_url = genesis.route('configurations', configuration, 'styles/presets') %}
+<div id="particle-presets" class="g-particle-presets">
+    <span class="float-end">
+        <a href="{{ genesis.route('configurations', configuration, 'styles') }}" class="button button-secondary">
+            <i class="fa fa-fw fa-arrow-left" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_STYLES'|trans }}</span>
+        </a>
+        <a href="{{ genesis.route('configurations', configuration, 'styles/presets/export') }}" class="button button-secondary">
+            <i class="fa fa-fw fa-download" aria-hidden="true"></i> <span>{{ 'GENESIS_PLATFORM_PRESETS_EXPORT'|trans }}</span>
+        </a>
+    </span>
+    <h2 class="page-title">{{ 'GENESIS_PLATFORM_PARTICLE_PRESETS'|trans }}</h2>
+    <p class="g-particle-presets-intro">{{ 'GENESIS_PLATFORM_PARTICLE_PRESETS_DESC'|trans }}</p>
+
+    {% if message.text is defined %}
+        <div class="alert alert-{{ message.type == 'error' ? 'danger' : message.type }}" role="{{ message.type == 'error' ? 'alert' : 'status' }}" data-g-presets-message="{{ message.type }}">{{ message.text }}</div>
+    {% endif %}
+
+    <div class="g-filter-actions">
+        <div class="g-panel-filters" data-g-global-filter="">
+            <div class="search settings-block">
+                <input type="text" data-g-collapse-filter placeholder="{{ 'GENESIS_PLATFORM_FILTER'|trans }} {{ 'GENESIS_PLATFORM_PARTICLE_PRESETS'|trans }}..." aria-label="{{ 'GENESIS_PLATFORM_FILTER'|trans }} {{ 'GENESIS_PLATFORM_PARTICLE_PRESETS'|trans }}" role="search">
+                <i class="fa fa-fw fa-search" aria-hidden="true"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="cards-wrapper row">
+    {% for id, preset in presets %}
+        {% set is_own = own[id] is defined %}
+        {% set is_inherited = id in inheritedIds %}
+        <div class="card settings-block g-particle-preset" data-g-preset="{{ id }}">
+            <h4>
+                <span class="g-title">{{ preset.title }}</span>
+                <span class="badge font-small" title="{{ 'GENESIS_PLATFORM_PRESET_ID'|trans }}">{{ id }}</span>
+                <span class="badge font-small g-preset-source g-preset-source-{{ preset.source }}">{{ ('GENESIS_PLATFORM_PRESET_SOURCE_' ~ preset.source|upper)|trans }}</span>
+                {% if is_own and is_inherited %}
+                    <span class="badge font-small g-preset-customized">{{ 'GENESIS_PLATFORM_PRESET_CUSTOMIZED'|trans }}</span>
+                {% endif %}
+            </h4>
+            <div class="inner-params">
+                {% if preset.description %}<p>{{ preset.description }}</p>{% endif %}
+
+                {# Swatches of the colour roles: tokens are shown by name, literal colours drawn. #}
+                <ul class="g-preset-roles">
+                    {% for role, value in preset.roles %}
+                        <li><code>{{ role }}</code>
+                            {% if value matches '/^(#[0-9a-fA-F]{3,8}|rgba?\\(|hsla?\\(|transparent$)/' %}
+                                <span class="g-preset-swatch" style="background: {{ value|css_value }};" aria-hidden="true"></span>
+                            {% endif %}
+                            <span class="g-preset-value">{{ value }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                <details class="g-preset-support">
+                    <summary>{{ 'GENESIS_PLATFORM_PRESET_SUPPORTED_BY'|trans }} ({{ support[id]|length }})</summary>
+                    <p>{{ support[id]|join(', ') ?: 'GENESIS_PLATFORM_PRESET_SUPPORTED_NONE'|trans }}</p>
+                </details>
+
+                <details class="g-preset-edit">
+                    <summary>{{ 'GENESIS_PLATFORM_PRESET_EDIT'|trans }}</summary>
+                    {% include '@genesis-admin/pages/configurations/styles/preset-form.html.twig' with {preset_id: id, definition: preset.toArray(), new: false} %}
+                </details>
+
+                <div class="g-preset-actions">
+                    <form method="post" action="{{ action_url }}" class="g-preset-inline-form">
+                        <input type="hidden" name="action" value="duplicate">
+                        <input type="hidden" name="id" value="{{ id }}">
+                        <label>{{ 'GENESIS_PLATFORM_PRESET_NEW_ID'|trans }} <input type="text" name="new_id" value="{{ id }}-copy" pattern="[a-z0-9_-]+" required></label>
+                        <button type="submit" class="button">{{ 'GENESIS_PLATFORM_PRESET_DUPLICATE'|trans }}</button>
+                    </form>
+                    <form method="post" action="{{ action_url }}" class="g-preset-inline-form">
+                        <input type="hidden" name="action" value="rename">
+                        <input type="hidden" name="id" value="{{ id }}">
+                        <label>{{ 'GENESIS_PLATFORM_PRESET_TITLE'|trans }} <input type="text" name="title" value="{{ preset.title }}" required></label>
+                        <button type="submit" class="button">{{ 'GENESIS_PLATFORM_PRESET_RENAME'|trans }}</button>
+                    </form>
+                    {% if is_own and is_inherited %}
+                    <form method="post" action="{{ action_url }}" class="g-preset-inline-form">
+                        <input type="hidden" name="action" value="reset">
+                        <input type="hidden" name="id" value="{{ id }}">
+                        <button type="submit" class="button">{{ 'GENESIS_PLATFORM_PRESET_RESET'|trans }}</button>
+                    </form>
+                    {% endif %}
+                    <form method="post" action="{{ action_url }}" class="g-preset-inline-form">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="id" value="{{ id }}">
+                        <button type="submit" class="button button-danger">{{ 'GENESIS_PLATFORM_PRESET_DELETE'|trans }}</button>
+                    </form>
+                    {% set export_url = genesis.route('configurations', configuration, 'styles/presets/export') %}
+                    <a class="button" href="{{ export_url ~ ('?' in export_url ? '&' : '?') ~ 'id=' ~ id|url_encode }}">{{ 'GENESIS_PLATFORM_PRESETS_EXPORT'|trans }}</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+
+    {% if hidden %}
+    <div class="card settings-block g-particle-presets-hidden">
+        <h4>{{ 'GENESIS_PLATFORM_PRESETS_HIDDEN'|trans }}</h4>
+        <div class="inner-params">
+            {% for id in hidden %}
+                <form method="post" action="{{ action_url }}" class="g-preset-inline-form">
+                    <input type="hidden" name="action" value="reset">
+                    <input type="hidden" name="id" value="{{ id }}">
+                    <code>{{ id }}</code> <button type="submit" class="button">{{ 'GENESIS_PLATFORM_PRESET_RESTORE'|trans }}</button>
+                </form>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="card settings-block g-particle-preset-new">
+        <h4>{{ 'GENESIS_PLATFORM_PRESET_CREATE'|trans }}</h4>
+        <div class="inner-params">
+            {% include '@genesis-admin/pages/configurations/styles/preset-form.html.twig' with {preset_id: '', definition: {appearance: 'any', requires: ['surface']}, new: true} %}
+        </div>
+    </div>
+
+    <div class="card settings-block g-particle-preset-import">
+        <h4>{{ 'GENESIS_PLATFORM_PRESETS_IMPORT'|trans }}</h4>
+        <div class="inner-params">
+            <form method="post" action="{{ action_url }}">
+                <input type="hidden" name="action" value="import">
+                <label for="g-presets-import-source">{{ 'GENESIS_PLATFORM_PRESETS_IMPORT_DESC'|trans }}</label>
+                <textarea id="g-presets-import-source" name="source" rows="8" class="g-preset-yaml" required></textarea>
+                <label><input type="checkbox" name="overwrite" value="1"> {{ 'GENESIS_PLATFORM_PRESETS_IMPORT_OVERWRITE'|trans }}</label>
+                <button type="submit" class="button button-primary">{{ 'GENESIS_PLATFORM_PRESETS_IMPORT'|trans }}</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, true) %}
+
+{% for article in articles %}
+    {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+        {% if article.images.image_intro and display.image.enabled == 'intro' %}
+            {% set article_image = article.images.image_intro %}
+        {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+            {% set article_image = article.images.image_fulltext %}
+        {% endif %}
+    {% endif %}
+
+    {% if display.author_image.enabled and article.images.image_intro or article.images.image_fulltext %}
+        {% if article.images.image_intro and display.author_image.enabled == 'intro' %}
+            {% set article_author_image = article.images.image_intro %}
+        {% elseif article.images.image_fulltext and display.author_image.enabled == 'full' %}
+            {% set article_author_image = article.images.image_fulltext %}
+        {% endif %}
+    {% endif %}
+
+    <div class="g-flipster-card g-flipster-card-accent-accent1">
+        <div class="g-flipster-card-container {% if article_image %}g-flipster-card-image{% endif %}">
+            {% if not article_image %}
+                {% if display.text.type != '' %}
+                    <div class="g-flipster-description">
+                        {% set article_text = display.text.type == 'intro' ? article.introtext: article.text %}
+                        {{ article_text|truncate_text(display.text.limit)|raw }}
+                    </div>
+                {% endif %}
+
+                <div class="g-flipster-title">
+                    {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+                </div>
+
+                {% if display.link.enabled == "enabled" %}
+                    <div class="g-flipster-button">
+                        <a href="{{ url(article.route)|e }}" target="{{ display.link.target|default('_self') }}">{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}</a>
+                    </div>
+                {% endif %}
+            {% else %}
+                <img src="{{ url(article_image)|e }}" alt="{{ article.title|e }}" />
+            {% endif %}
+        </div>
+    </div>
+{% endfor %}

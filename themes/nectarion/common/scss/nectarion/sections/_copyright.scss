@@ -1,0 +1,50 @@
+#g-copyright {
+	background: $copyright-background;
+	color: $copyright-text-color;	
+	// container
+	.container {
+		border-top: 1px solid $rule-color;
+		@include media-breakpoint-down(sm) {
+			text-align: center;
+		}		
+	}
+	// Accent Color
+	a {
+		color: $white;
+		&:hover {
+			color: inherit;
+		}
+	}
+	// Copyright Content
+	.g-copyright > .genesis-content {
+		font-size: $core-font-size - 0.2;
+		line-height: 1.8;	
+		@include media-breakpoint-down(sm) {
+			padding: 0;
+		}			
+	}
+	// Logo 
+	.g-logo {
+		font-family: get-font-family($font-family-promo);
+		text-transform: uppercase;
+		font-weight: bold;
+	}
+	// Horizontal Menu
+	.g-horizontalmenu li {
+		@include media-breakpoint-only(md) {
+			font-size: 0.75rem;
+			margin: 0 0.15rem;
+		}	
+		@include media-breakpoint-only(sm) {
+			font-size: 0.8rem;
+			margin: 0 0.25rem;
+		}				
+	}
+}
+
+@media print {
+	#g-copyright {
+		background: #fff !important;
+		color: #000 !important;
+	}
+}

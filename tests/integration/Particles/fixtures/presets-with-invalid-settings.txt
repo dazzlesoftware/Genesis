@@ -1,0 +1,6 @@
+# Settings of layout preset particles that the administration posts but does not accept
+# (Genesis\Admin\Validator; tests/integration/Particles/ThemeSettingsValidationTest.php), and
+# stored values of select fields that are not one of the field's options (the form would show
+# and save another option). Theme data issues: the browser rejects these values too. Fix the
+# preset (or the blueprint) and remove the line; the list may only shrink.
+# <theme>/<preset>:<particle id>: <message>

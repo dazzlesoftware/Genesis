@@ -1,0 +1,159 @@
+name: Text Block
+description: Display formatted text with optional columns, drop cap, and content truncation.
+type: particle
+category: content
+icon: fa-font
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    class:
+      type: input.selectize
+      label: CSS Classes
+
+    stylesource: {type: select.select, label: Style Source, default: inherit, description: Inherit the outline defaults from Particle Styles or use the values below., options: {inherit: Inherit from Particle Styles, override: Override in This Particle}}
+    title:
+      type: input.text
+      label: Title
+
+    heading:
+      type: select.select
+      label: Override Title Element
+      default: h3
+      options:
+        h1: H1
+        h2: H2
+        h3: H3
+        h4: H4
+        h5: H5
+        h6: H6
+
+    text:
+      type: textarea.textarea
+      label: Content
+      description: Enter formatted text or HTML.
+      default: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+
+    filter:
+      type: input.checkbox
+      label: Process Shortcodes
+      default: '0'
+
+    alignment:
+      type: select.select
+      label: Override Alignment
+      default: left
+      options:
+        left: Left
+        center: Center
+        right: Right
+        justify: Justify
+
+    textcolor:
+      type: input.colorpicker
+      label: Override Text Color
+
+    fontsize:
+      type: input.number
+      label: Override Font Size
+      description: Font size in pixels. Leave empty to inherit the theme.
+      min: 0
+
+    lineheight:
+      type: input.number
+      label: Override Line Height
+      description: Unitless line height. Leave empty to inherit the theme.
+      min: 0
+      step: 0.1
+
+    columns:
+      type: input.number
+      label: Override Desktop Columns
+      min: 1
+      max: 5
+      default: 1
+
+    columns_tablet:
+      type: input.number
+      label: Override Tablet Columns
+      min: 1
+      max: 5
+      default: 1
+
+    columns_mobile:
+      type: input.number
+      label: Override Mobile Columns
+      min: 1
+      max: 5
+      default: 1
+
+    columngap:
+      type: input.number
+      label: Override Column Gap
+      description: Gap between columns in pixels.
+      min: 0
+      max: 200
+      default: 30
+
+    dropcap:
+      type: select.select
+      label: Override Drop Cap
+      default: disable
+      options:
+        enable: Enable
+        disable: Disable
+
+    dropcapsize:
+      type: input.number
+      label: Override Drop Cap Size
+      description: Drop cap size in pixels.
+      min: 0
+      max: 200
+      default: 56
+
+    dropcapcolor:
+      type: input.colorpicker
+      label: Override Drop Cap Color
+
+    truncate:
+      type: select.select
+      label: Content Truncation
+      default: disable
+      options:
+        enable: Enable
+        disable: Disable
+
+    maxwords:
+      type: input.number
+      label: Maximum Words
+      min: 1
+      default: 30
+
+    actiontext:
+      type: input.text
+      label: Action Text
+      default: Show More
+
+    actioncolor:
+      type: input.colorpicker
+      label: Override Action Color
+      default: '#3366ff'
+
+    titlecolor:
+      type: input.colorpicker
+      label: Override Title Color
+
+    titlemargin:
+      type: input.number
+      label: Override Title Bottom Margin
+      description: Bottom margin in pixels.
+      min: 0
+      default: 10

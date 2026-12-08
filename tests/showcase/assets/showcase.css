@@ -1,0 +1,59 @@
+/*
+ * Genesis Particle Showcase chrome: the header and the scenario labels added around the theme's own markup
+ * (tests/integration/Showcase/ShowcasePage.php). Only .showcase-* elements; the theme is not restyled.
+ * The browser checks leave these elements out.
+ */
+.showcase-header,
+.showcase-label {
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #1d2330;
+    background: #f4f6fb;
+    border-bottom: 1px solid #d5dbe8;
+    padding: 8px 16px;
+    margin: 0;
+    text-align: left;
+    direction: ltr;
+}
+.showcase-header h1 {
+    font: 600 20px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    margin: 4px 0;
+    color: #1d2330;
+}
+.showcase-header h1 small {
+    font-weight: 400;
+    font-size: 13px;
+    color: #4a5368;
+}
+.showcase-header a { color: #1f4fd8; }
+.showcase-meta { margin: 0; color: #4a5368; overflow-wrap: anywhere; } /* long file and theme names: no page overflow at 320 px */
+.showcase-failures { color: #a01818; margin: 4px 0 0; }
+.showcase-label {
+    border-top: 3px solid #3366ff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: baseline;
+}
+.showcase-group {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .05em;
+    color: #fff;
+    background: #4a5368;
+    border-radius: 3px;
+    padding: 1px 6px;
+}
+.showcase-title { font-weight: 600; }
+.showcase-id { font: 12px/1.4 ui-monospace, Consolas, monospace; color: #4a5368; }
+.showcase-config { width: 100%; }
+.showcase-config summary { cursor: pointer; color: #1f4fd8; }
+.showcase-config pre {
+    max-height: 320px;
+    overflow: auto;
+    background: #fff;
+    border: 1px solid #d5dbe8;
+    padding: 8px;
+    font: 12px/1.4 ui-monospace, Consolas, monospace;
+    white-space: pre-wrap;
+    word-break: break-all;
+}

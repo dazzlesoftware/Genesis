@@ -1,0 +1,47 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+
+// Load Third Party Libraries
+
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
+
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+// Load Optional Genesis Core Assets
+@import "genesis-core/theme/alerts";
+
+// Load Theme Variable Driven Genesis Core Elements
+@import "joomla/theme/base";
+
+// Load Template Configuration
+@import "configuration/base";
+
+//-------------------------------------------
+
+// JOOMLA TEMPLATE SPECIFIC
+@import "argon-joomla/styles/core";
+@import "argon-joomla/styles/typography";
+@import "argon-joomla/styles/forms";
+@import "argon-joomla/styles/buttons";
+@import "argon-joomla/styles/tabs";
+@import "argon-joomla/styles/tags";
+@import "argon-joomla/styles/utilities";
+@import "argon-joomla/styles/modules";
+
+// JOOMLA TEMPLATE SPECIFIC COMPONENTS STYLING
+@import "argon-joomla/components/content";
+@import "argon-joomla/components/contact";
+@import "argon-joomla/components/users";
+@import "argon-joomla/components/search";
+
+// JOOMLA TEMPLATE SPECIFIC PARTICLES STYLING
+@import "argon-joomla/particles/popupmodule";
+
+//-------------------------------------------
+
+// BREAKPOINTS
+@import "joomla/theme/breakpoints/base";
+
+//-------------------------------------------

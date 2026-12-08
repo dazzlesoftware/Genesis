@@ -1,0 +1,16 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+
+    <ul class="g-horizontalmenu {{ particle.class|e }}">
+
+        {# An item without text was an empty, unnamed link. #}
+        {% for item in (particle.items ?? [])|filter(item => item.text|trim) %}
+            <li>
+                <a target="{{ particle.target }}" href="{{ item.link|e }}" title="{{ item.text }}">{{ item.text }}</a>
+            </li>
+        {% endfor %}
+
+    </ul>
+
+{% endblock %}

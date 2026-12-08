@@ -1,0 +1,115 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+<div class="{{ particle.class|e }}">
+  {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
+
+  <div class="g-contenttabs">
+    <div id="g-contenttabs-{{ id }}" class="g-contenttabs-container">
+      <ul class="g-contenttabs-tab-wrapper-container">
+        {% for item in particle.items %}
+{# Panel id: the tab name, or a per-particle id when it is empty (an empty id broke the tab). #}
+{% set tabid = item.tabname|default('')|replace({' ': ''}) ?: 'g-contenttabs-item-' ~ id ~ '-' ~ loop.index %}
+        <li class="g-contenttabs-tab-wrapper">
+          <span class="g-contenttabs-tab-wrapper-head">
+            <a class="g-contenttabs-tab" href="#{{ tabid|e }}">
+              <span class="g-contenttabs-tab-title">{{ item.title|raw }}</span>
+              <span class="g-contenttabs-tab-subtitle">{{ item.subtitle|raw }}</span>
+            </a>
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <div class="clearfix"></div>
+
+      <ul class="g-contenttabs-content-wrapper-container">
+        {% for item in particle.items %}
+{# Panel id: the tab name, or a per-particle id when it is empty (an empty id broke the tab). #}
+{% set tabid = item.tabname|default('')|replace({' ': ''}) ?: 'g-contenttabs-item-' ~ id ~ '-' ~ loop.index %}
+        <li class="g-contenttabs-tab-wrapper">
+          <div class="g-contenttabs-tab-wrapper-body">
+            <div id="{{ tabid|e }}" class="g-contenttabs-content">
+              {% if item.desc %}
+              {{ item.desc|raw }}
+              {% endif %}
+              {% for tag in item.tags %}
+              <div class="g-contenttabs-tag">
+                <div class="g-contenttabs-content-tag">
+                  <span class="g-contenttabs-content-tag-text">{{ tag.tag|raw }}</span>
+                  <span class="g-contenttabs-content-subtag-dot g-contenttabs-content-subtag-dot-{{ tag.subtagdotaccent|default('accent1') }}" {% if tag.subtagdotcustom %}style="background-color: {{ tag.subtagdotcustom|css_value|e }}"{% endif %} ></span>
+                  <span class="g-contenttabs-content-subtag-text">{{ tag.subtagtext|raw }}</span>
+                </div>
+                <div class="g-contenttabs-content-text">
+                  <span>{{ tag.subtagdesc|raw }}</span>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <div class="clearfix"></div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
+
+{% block javascript_footer %}
+<script>
+(() => {
+    const tabs = document.getElementById('g-contenttabs-{{ id }}');
+    if (!tabs || tabs.dataset.tabsReady) return;
+    tabs.dataset.tabsReady = 'true';
+    const links = [...tabs.querySelectorAll('.g-contenttabs-tab')];
+    // The panel of a tab: its id, among this particle's elements. Not querySelector(link.hash): a tab name with
+    // accents or symbols is percent-encoded in the hash, an invalid selector that stopped the tabs.
+    const panelId = (link) => { try { return decodeURIComponent(link.hash.slice(1)); } catch (e) { return link.hash.slice(1); } };
+    const panels = links.map((link) => [...tabs.querySelectorAll('[id]')].find((el) => el.id === panelId(link)) ?? null);
+
+    const select = (selected, focus = false) => {
+        links.forEach((link, index) => {
+            const active = index === selected;
+            link.setAttribute('role', 'tab');
+            link.setAttribute('aria-selected', String(active));
+            link.tabIndex = active ? 0 : -1;
+            link.closest('li')?.classList.toggle('ui-tabs-active', active);
+            if (panels[index]) {
+                panels[index].hidden = !active;
+                panels[index].setAttribute('role', 'tabpanel');
+            }
+        });
+        if (focus) links[selected]?.focus();
+    };
+
+    links.forEach((link, index) => {
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            select(index);
+        });
+        link.addEventListener('keydown', (event) => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            let target = event.key === 'Home' ? 0 : event.key === 'End' ? links.length - 1
+                : (index + (event.key === 'ArrowRight' ? 1 : -1) + links.length) % links.length;
+            select(target, true);
+        });
+    });
+    const tablist = tabs.querySelector('.g-contenttabs-tab-wrapper-container');
+    tablist?.setAttribute('role', 'tablist');
+    links.forEach((link, index) => {
+        // The list items (and heads) between the tablist and its tabs only lay the tabs out.
+        for (let node = link.parentElement; node && node !== tablist && tablist?.contains(node); node = node.parentElement) {
+            node.setAttribute('role', 'presentation');
+        }
+        if (panels[index]?.id) link.setAttribute('aria-controls', panels[index].id);
+    });
+    select(0);
+})();
+</script>
+{% endblock %}

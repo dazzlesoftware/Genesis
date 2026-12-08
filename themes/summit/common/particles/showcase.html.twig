@@ -1,0 +1,108 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
+{% block particle %}
+    {% styles %}
+        <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
+    {% endstyles %}
+    {% if particle.demo == "enabled" %}
+        {% if genesis.theme.preset %}
+            {% set preset = genesis.theme.preset | replace({'preset': ''}) %}
+        {% else %}
+            {% set preset = 1 %}
+        {% endif %}
+    {% endif %}
+
+    <div id="{{ id }}" class="g-showcase {{ particle.class|e }}" data-showcase-id="{{ id }}" data-showcase-loop="{% if particle.loop == "enabled" %}true{% else %}false{% endif %}" data-showcase-items="{{ particle.items_amount }}" data-showcase-rtl="{% if genesis.page.direction == 'rtl' %}true{% else %}false{% endif %}" data-showcase-mobile="{{ genesis.config.get('styles.breakpoints.large-mobile-container')|default('30rem') }}" data-showcase-tablet="{{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem') }}" data-showcase-desktop="{{ genesis.config.get('styles.breakpoints.desktop-container')|default('76rem') }}" data-showcase-preset="{% if particle.demo == "enabled" %}{{ preset }}{% else %}false{% endif %}">
+        {% if particle.title %}
+            <h2 class="g-title">{{ particle.title|raw }}</h2>
+        {% endif %}
+        {% if not genesis.content.isDynamic(particle_content) %}
+            <div class="g-showcase-slides desktop">
+                {% for row in particle.sets %}
+                    {% if loop.first %}{% set set_id = 'finished' %}
+                    {% else %}{% set set_id = '' %}
+                    {% endif %}
+
+                    <div class="g-showcase-slides-set {% if particle.demo == "enabled" %}{% if loop.index == preset %}active{% endif %}{% else %}{% if loop.first %}active{% endif %}{% endif %}">
+                        {% for item in row.items %}
+                            <div class="g-showcase-slides-slide item-{{ loop.index }} {{ set_id }}">
+                                {% if item.image %}
+                                    <img src="{{ url(item.image)|e }}" alt="{{ item.title }}">
+                                {% endif %}
+                                {% if item.heading or item.description %}
+                                    <div class="g-showcase-slides-slide-content">
+                                        {% if item.heading %}
+                                            <h3>{{ item.heading }}</h3>
+                                        {% endif %}
+                                        {% if item.description %}
+                                            {{ item.description }}
+                                        {% endif %}
+                                        {% if item.buttontext %}
+                                            <div class="g-showcase-slides-slide-button">
+                                                <a target="{{ item.buttontarget|default('_self')|e }}" href="{{ item.buttonlink|e }}" title="{{ item.buttontext|e }}" class="button {{ item.buttonclass|e }}">{{ item.buttontext|e }}</a>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                <div class="swiper-navigation">
+                    <div class="swiper-button-prev">
+                        <i class="fa fa-angle-up" aria-hidden="true"></i>
+                    </div>
+                    <div class="swiper-button-next">
+                        <i class="fa fa-angle-down" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="g-showcase-slides mobile g-swipercarousel swiper" data-showcase-slides-id="{{ id }}"
+        data-g-swiper
+        data-slides-per-view="{{ particle.displayitems|default(1)|e }}"
+        data-navigation="{{ particle.nav|default('disabled')|e }}"
+        data-pagination="{{ particle.dots|default('disabled')|e }}"
+        data-loop="{{ particle.loop|default('disabled')|e }}"
+        data-autoplay="{{ particle.autoplay|default('disabled')|e }}"
+        data-autoplay-delay="{{ particle.autoplaySpeed|default(particle.autoplayTimeout|default(5000))|e }}"
+        data-pause-on-hover="{{ particle.pauseOnHover|default('enabled')|e }}"
+        data-speed="{{ particle.scrollspeed|default(particle.transitionSpeed|default(particle.speed|default(500)))|e }}"
+        data-effect="{{ (particle.animateIn or particle.animateOut) ? 'fade' : 'slide' }}"
+        data-centered="{{ particle.center|default('disabled')|e }}">
+                {% for row in particle.sets %}
+                    {% for item in row.items %}
+                        <div class="g-showcase-slides-slide item-{{ loop.index }}">
+                            {% if item.image %}
+                                <img src="{{ url(item.image)|e }}" alt="{{ item.title }}">
+                            {% endif %}
+                            <div class="g-showcase-slides-slide-content">
+                                {% if item.heading %}
+                                    <h3>{{ item.heading }}</h3>
+                                {% endif %}
+                                {% if item.description %}
+                                    {{ item.description }}
+                                {% endif %}
+                                {% if item.buttontext %}
+                                    <div class="g-showcase-slides-slide-button">
+                                        <a target="{{ item.buttontarget|default('_self')|e }}" href="{{ item.buttonlink|e }}" title="{{ item.buttontext|e }}" class="button {{ item.buttonclass|e }}">{{ item.buttontext|e }}</a>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% else %}
+            {% include '@particles/showcase-joomla.html.twig' %}
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-assets://js/swiper.js'), 11, 'footer') %}
+{% endblock %}

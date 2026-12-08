@@ -1,0 +1,64 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
+{% endblock %}
+
+{% block javascript_footer %}
+    {# The bundled Swiper (it was Swiper 3 from a CDN, with selectors shared by every instance on the page). #}
+    {% do genesis.document.addScript(url('genesis-assets://js/swiper.js'), 11, 'footer') %}
+    <script>
+    (function () {
+        var start = function () {
+            var root = document.getElementById('{{ id|e('js') }}-swiper');
+            if (!root || !window.Swiper) {
+                return;
+            }
+            var top = new Swiper(root.querySelector('.gallery-top'), { spaceBetween: 0 });
+            var thumbs = new Swiper(root.querySelector('.gallery-thumbs'), {
+                spaceBetween: 10,
+                centeredSlides: true,
+                slidesPerView: 'auto',
+                touchRatio: 0.2,
+                slideToClickedSlide: true
+            });
+            // Swiper 3's "control": the gallery and its thumbnails follow each other.
+            top.on('slideChange', function () { thumbs.slideTo(top.activeIndex); });
+            thumbs.on('slideChange', function () { top.slideTo(thumbs.activeIndex); });
+        };
+        if (document.readyState === 'complete') {
+            start();
+        } else {
+            window.addEventListener('load', start);
+        }
+    })();
+    </script>
+{% endblock %}
+
+{% block particle %}
+	{% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
+
+    <div class="g-swiper {{ particle.class|e }}" id="{{ id }}-swiper">
+    	<div class="swiper swiper-container gallery-top">
+    		<div class="swiper-wrapper">
+		        {% for item in particle.items|default([]) %}
+		            <div class="swiper-slide" style="background-image: url('{{ url(item.image)|css_url|e }}')">
+						<div class="swiper-slide-content">
+		            		<div class="g-title">{{ item.title|raw }}</div>
+							<div class="g-swiper-desc">{% if item.desc %}{{ item.desc|raw }}{% endif %}</div>
+						<a class="g-button-arrow" href="{{ item.link|e }}">&#8594;</a>
+					</div>
+				</div>	
+		        {% endfor %}
+		    </div>
+		</div>
+		
+	    <div class="swiper swiper-container gallery-thumbs">
+	        <div class="swiper-wrapper">
+		        {% for item in particle.items|default([]) %}
+		            <div class="swiper-slide" style="background-image: url('{{ url(item.image)|css_url|e }}')"></div>
+		        {% endfor %}
+	        </div>
+	    </div>
+	</div>	 
+{% endblock %}

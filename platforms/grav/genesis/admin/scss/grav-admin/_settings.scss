@@ -1,0 +1,28 @@
+[data-genesis-container] {
+    .settings-block {
+        input, textarea, select {
+            background-color: var(--g-admin-input-bg);
+            &:focus {
+                border-color: rgba($core-accent, .5);
+            }
+            &[disabled], &[readonly] {
+                cursor: not-allowed;
+                background-color: var(--g-admin-grav-input-readonly-bg);
+            }
+            &[type="radio"], &[type="checkbox"] {
+                &[disabled], &[readonly] {
+                    background-color: transparent;
+                }    
+            }
+        }
+
+        .fa {
+            height: 1.3rem;
+            line-height: 1.3rem;
+        }
+
+        .g-selectize-control .g-item {
+            vertical-align: middle;
+        }
+    }
+}

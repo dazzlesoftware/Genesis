@@ -1,0 +1,127 @@
+[data-genesis-container] {
+    // wrapper
+    #page-settings #atoms {
+
+        .card {
+            position: relative;
+        }
+
+        .atoms-picker {
+            @extend %list-reset;
+
+            .atom-settings, .atom-remove {
+                display: none;
+            }
+        }
+        
+        .atoms-list {
+            min-height: 3.5rem;
+            margin: 0.5rem;
+
+            .drag-indicator {
+                display: none;
+            }
+
+            &:empty {
+                background-color: var(--g-admin-surface-muted);
+
+                &:after {
+                    content: "Drop atoms here...";
+                    display: block;
+                    text-align: center;
+                    margin: 0 auto;
+                    position: relative;
+                    vertical-align: middle;
+                    color: var(--g-admin-text-faint);
+                    line-height: 3.5rem;
+                }
+            }
+        }
+
+        .atoms-picker, .atoms-list {
+            .atom-settings, .atom-remove {
+                color: var(--g-admin-text);
+                opacity: 0.7;
+                cursor: pointer;
+                transition: opacity 0.2s ease-in-out;
+
+                &:hover {
+                    opacity: 1;
+                }
+            }
+
+            .atom-remove {
+                appearance: none;
+                border: 0;
+                background: transparent;
+                padding: 0 0.25rem;
+                line-height: 1;
+            }
+
+            .drag-indicator {
+                opacity: 0.5;
+            }
+
+            li {
+                cursor: move;
+                display: inline-block;
+                border-radius: $core-border-radius;
+                color: var(--g-admin-atom-text);
+                border: 2px solid var(--g-admin-atom-text);
+                padding: $content-padding / 2;
+                margin: $content-margin / 2;
+                vertical-align: middle;
+                
+                .atom-title {
+                    vertical-align: middle;
+                }
+
+                &:not(.atom-force-style) {
+                    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+                }
+
+                &.atom-dragging:not(.atom-disabled) {
+                    border-color: $atom;
+                    background-color: $atom;
+                    color: $white;
+
+                    .atom-settings {
+                        color: $white;
+                    }
+                }
+
+                &.g-inheriting {
+                    @include stripes-background($atom, 50px, 45deg);
+                    color: $white;
+                    i {
+                        color: $white;
+                    }
+                }
+
+                &.atom-disabled {
+                    @extend .particle-disabled;
+                    border-color: var(--g-admin-popover-border);
+                    color: var(--g-admin-text-muted);
+                    opacity: 0.7;
+
+                    &.g-inheriting {
+                        @include stripes-background($dark-gray, 50px, 45deg);
+                        color: $white;
+                        i {
+                            color: $white;
+                        }
+                    }
+                }
+            }
+        }
+
+        .atoms-picker li {
+            color: var(--g-admin-text-muted);
+            border-color: var(--g-admin-text-muted);
+        }
+
+        &.atoms-override .atoms-list {
+            margin: 0.5rem 2rem 0.5rem 0.5rem;
+        }
+    }
+}

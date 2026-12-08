@@ -1,0 +1,19 @@
+#g-navigation {
+    color: $navigation-text-color;
+    background: $navigation-background;
+    padding-top: $content-padding * 2;
+    @include media-breakpoint-only(md) {
+        padding-top: 0;
+    }
+    @include media-breakpoint-down(md) {
+        padding-top: 0;
+    }
+    @extend .section-paddings;
+}
+
+@media print {
+    #g-navigation, #g-navigation {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}

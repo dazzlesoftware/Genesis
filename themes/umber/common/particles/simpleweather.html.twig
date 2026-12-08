@@ -1,0 +1,9 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+    <div id="g-{{ id }}" data-simpleweather-id="g-{{ id }}" data-simpleweather-showlocation="{{ particle.show_location }}" class="g-simpleweather {{ particle.class }}" data-simpleweather-location="{{ particle.location }}" data-simpleweather-title="{{ particle.title }}" data-simpleweather-units="{{ particle.units }}" data-simpleweather-params="{% if particle.custom_data %}{% set weather_params = particle.custom_data|split(' ') %}{% for item in weather_params %}{{ item }}{% if not loop.last %},{% endif %}{% endfor %}{% endif %}"></div>
+{% endblock %}
+
+{% block javascript_footer %}
+{% do genesis.document.addScript(url('genesis-assets://js/simpleweather.js'), 11, 'footer') %}
+{% endblock %}

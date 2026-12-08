@@ -1,0 +1,46 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+@import "dependencies";
+
+// Load Third Party Libraries
+
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
+
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+// Load Theme Variable Driven Genesis Core Elements
+@import "joomla/theme/base";
+
+// Load Template Configuration
+@import "configuration/base";
+
+//-------------------------------------------
+
+// JOOMLA TEMPLATE SPECIFIC
+@import "gryphon-joomla/styles/core";
+@import "gryphon-joomla/styles/typography";
+@import "gryphon-joomla/styles/forms";
+@import "gryphon-joomla/styles/tabs";
+@import "gryphon-joomla/styles/utilities";
+@import "gryphon-joomla/particles/popupmodule";
+
+// JOOMLA TEMPLATE SPECIFIC SECTIONS STYLING
+
+// Showcase
+@import "gryphon-joomla/styles/showcase";
+// Main
+@import "gryphon-joomla/styles/main";
+
+//-------------------------------------------
+
+// THEME EXTENSIONS
+@import "gryphon-joomla/components/rokajaxsearch";
+
+//-------------------------------------------
+
+// BREAKPOINTS
+@import "joomla/theme/breakpoints/base";
+
+//-------------------------------------------

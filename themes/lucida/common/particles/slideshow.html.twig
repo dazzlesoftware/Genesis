@@ -1,0 +1,117 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
+{% block particle %}
+    <div class="g-slideshow-wrapper">
+        <style scoped>
+            #{{ id }} .g-slideshow-slider {
+                height: {{ particle.height|default('80vh')|css_value }};
+            }
+
+            {% if not genesis.content.isDynamic(particle_content) %}
+                {% for item in particle.items %}
+                    #{{ id }} .g-slideshow-slider .swiper-slide[data-swiper-slide-index="{{ loop.index0 }}"] {
+                        background-position: {{ item.bg_horizontal|default('center')|css_value }} {{ item.bg_vertical|default('center')|css_value }};
+                    }
+                {% endfor %}
+            {% endif %}
+
+            @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|default('51rem')|css_value }}) {
+                #{{ id }} .g-slideshow-slider {
+                    height: {{ particle.heightMobile|default('665px')|css_value }} !important;
+                }
+
+                {% if not genesis.content.isDynamic(particle_content) %}
+                    {% for item in particle.items %}
+                        #{{ id }} .g-slideshow-slider .swiper-slide[data-swiper-slide-index="{{ loop.index0 }}"] {
+                            background-position: {{ item.bg_horizontal_mobile|default('center')|css_value }} {{ item.bg_vertical_mobile|default('center')|css_value }};
+                        }
+                    {% endfor %}
+                {% endif %}
+            }
+        </style>
+
+        <div id="{{ id }}" class="g-slideshow swiper-container {{ particle.class|e }}" data-slideshow-id="{{ id }}" data-slideshow-effect="{{ particle.effect }}" data-slideshow-centered="{% if particle.centered == "enabled" %}true{% else %}false{% endif %}" data-slideshow-autoplay="{% if particle.autoplay == "enabled" %}true{% else %}false{% endif %}" data-slideshow-loop="{% if particle.loop == "enabled" %}true{% else %}false{% endif %}" data-direction="{{ particle.direction }}" data-slideshow-timeout="{{ particle.autoplayTimeout }}" data-slideshow-speed="{{ particle.speed }}" data-slideshow-touchmove="{% if particle.touchmove == "enabled" %}true{% else %}false{% endif %}" {% if genesis.page.direction == 'rtl' %} dir="rtl" {% endif %}>
+            <div class="g-slideshow-slider swiper-wrapper">
+                {% if not genesis.content.isDynamic(particle_content) %}
+                    {% for item in particle.items %}
+                        <div class="swiper-slide {{ item.class|e }}" style="background-image: url({{ url(item.image)|css_url|e }});">
+                            <div class="slide">
+                                <div class="slide-content">
+                                    {% if item.main_title %}
+                                        <h1 class="g-slideshow-main-title">
+                                            {% if item.link %}
+                                                <a href="{{ item.link }}" target="{{ item.linktarget|default('_self') }}">{{ item.main_title|raw }}</a>
+                                            {% else %}
+                                                {{ item.main_title|raw }}
+                                            {% endif %}
+                                        </h1>
+                                    {% endif %}
+
+                                    {% if item.top_title %}
+                                        <h3 class="g-slideshow-top-title ">
+                                            {{ item.top_title|raw }}
+                                        </h3>
+                                    {% endif %}
+
+                                    {% if item.author_image and item.author_link %}
+                                        <a class="g-slideshow-avatar" href="{{ item.author_link }}" target="{{ item.author_linktarget|default('_self') }}">
+                                            <img src="{{ url(item.author_image)|e }}" alt="{{ item.author_text }}" title="{{ item.author_text }}">
+                                        </a>
+                                    {% endif %}
+
+                                    {% if item.author_text %}
+                                        <a class="g-slideshow-author button link" href="{{ item.author_link }}" target="{{ item.author_linktarget|default('_self') }}">
+                                            {{ item.author_text }}
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    {% include '@particles/slideshow-joomla.html.twig' %}
+                {% endif %}
+            </div>
+
+            {% if particle.arrows == 'enabled' %}
+                {% if genesis.page.direction == 'rtl' %}
+                    <div class="navigation rtl">
+                        <div class="swiper-button-next">
+                            <i class="fa fa-angle-left"></i>
+                        </div>
+                        <div class="swiper-button-prev">
+                            <i class="fa fa-angle-right"></i>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="navigation">
+                        <div class="swiper-button-next">
+                            <i class="fa fa-angle-right"></i>
+                        </div>
+                        <div class="swiper-button-prev">
+                            <i class="fa fa-angle-left"></i>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            {#  pagination #}
+            {% if particle.bullets|default('enabled') == 'enabled' %}
+                <div class="swiper-pagination"></div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" type="text/css" href="genesis-theme://css/swiper.css" />
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-assets://js/swiper.js'), 10, 'footer') %}
+    {% do genesis.document.addScript(url('genesis-theme://js/slideshow.init.js'), 10, 'footer') %}
+{% endblock %}

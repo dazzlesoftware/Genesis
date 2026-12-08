@@ -1,0 +1,107 @@
+.g-carousel {
+    .swiper-slide {
+        position: relative;
+
+        &.g-carousel-image-wrapper {
+            width: 100%;
+            box-sizing: border-box;
+            background-size: cover;
+            position: relative;
+            display: block;
+            color: $white;
+            padding-top: 4vw;
+            padding-left: 4vw;
+
+            .dir-rtl & {
+                padding-left: 0;
+                padding-right: 4vw;
+            }
+
+            @include media-breakpoint-down(md) {
+                text-align: center;
+                padding: 4rem 2rem;
+            }
+
+            &:hover {
+                color: transparentize($white, 0.20);
+            }
+
+            // Title
+            .g-carousel-title {
+                width: 100%;
+                margin: auto;
+                transform: translateY(-50%);
+                font-weight: $font-weight-semibold;
+                @include responsive-font($responsive-font-size + 12, $core-font-size + 2, false, false);
+                & { line-height: $core-line-height - 0.5; }
+                & { color: $white; }
+            }
+        }
+
+        .g-carousel-description {
+            @include responsive-font($responsive-font-size + 0.2, $core-font-size + 0.1, false, false);
+            & { color: $black; }
+            & { text-shadow: 0 0 5px fade-out($white, 0.2); }
+            & { font-weight: $font-weight-regular; }
+            & { width: 30%; }
+
+            @include media-breakpoint-only(md) {
+                margin-top: 1rem;
+                width: 60%;
+            }
+
+            @include media-breakpoint-down(md) {
+                width: 100%;
+            }
+        }
+
+        .g-carousel-link {
+            @include responsive-font($responsive-font-size + 0.2, $core-font-size, false, false);
+            & { color: $black; }
+            & { font-weight: $font-weight-semibold; }
+            & { color: $black; }
+            & { text-decoration: underline; }
+        }
+    }
+
+    // Nav
+    .swiper-navigation {
+        button.swiper-button-prev,
+        button.swiper-button-next {
+            position: absolute;
+            top: auto;
+            bottom: 5%;
+            margin-top: 0;
+            color: $black;
+            text-align: center;
+            @include responsive-font($responsive-font-size + 1, $core-font-size + 0.5, false, false);
+            & { transition: all 0.3s; }
+
+            .fa {
+                position: relative;
+            }
+
+            &:hover {
+                color: $button-text-color;
+            }
+        }
+
+        .swiper-button-prev {
+            left: 5%;
+
+            .fa {
+                left: -1px;
+                top: 1px;
+            }
+        }
+
+        .swiper-button-next {
+            right: 5%;
+
+            .fa {
+                left: 1px;
+                top: 1px;
+            }
+        }
+    }
+}

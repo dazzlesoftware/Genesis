@@ -1,0 +1,19 @@
+# Framework particle style preset (docs/architecture/particle-design-system.md, "Presets").
+title: Light
+description: A white surface with dark text, in both colour modes.
+order: 60
+appearance: light
+requires: [surface]
+roles:
+  surface: 'var(--g-light-surface)'
+  surface-hover: 'var(--g-light-surface-hover)'
+  text: 'var(--g-light-text)'
+  heading: 'var(--g-light-heading)'
+  muted: 'var(--g-light-muted)'
+  accent-text: 'var(--g-light-accent-text)'
+  accent-text-hover: 'var(--g-light-heading)'
+  icon: 'var(--g-light-accent-text)'
+  icon-hover: 'var(--g-light-heading)'
+  border: 'var(--g-light-border)'
+  border-hover: 'var(--g-light-border)'
+  track: 'var(--g-light-surface-hover)'

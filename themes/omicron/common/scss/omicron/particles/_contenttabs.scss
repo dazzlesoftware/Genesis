@@ -1,0 +1,85 @@
+
+.g-contenttabs {
+    .g-contenttabs-tab-wrapper-container {
+        list-style: none;
+        margin: 0;
+    }
+
+    .g-contenttabs-tab {
+        outline: none;
+        color: inherit;
+
+        .fp-utility & {
+            color: $white;
+        }
+    }
+
+    .g-contenttabs-tab-wrapper-head {
+
+        .g-contenttabs-tab-title {
+            display: inline-block;
+            background: none;
+            padding: 8px 25px;
+            border: none;
+            border-radius: 0;
+            opacity: 1;
+            font-size: 1em;
+            line-height: 32px;
+
+            @include media-breakpoint-down(md) {
+                .fp-utility & {
+                    color: $accent-color-1;
+                    background: lighten($accent-color-1, 50%);
+                }
+            }
+
+            &:hover {
+                .fp-utility & {
+                    color: $utility-text-color;
+                    background: $utility-background;
+
+                    @include media-breakpoint-down(md) {
+                        color: $accent-color-1;
+                        background: lighten($accent-color-1, 50%);
+                    }
+                }
+            }
+        }
+    }
+
+    .g-contenttabs-content-wrapper-container {
+        list-style: none;
+        margin: 15px 0 0;
+
+        padding: $content-padding;
+
+        .g-contenttabs-tab-wrapper-body {
+            padding: 0;
+        }
+    }
+}
+
+.ui-tabs-active {
+    .g-contenttabs-tab-wrapper-head {
+        .g-contenttabs-tab-title {
+            .fp-utility & {
+                color: darken($utility-text-color, 25%);
+                background: $utility-background;
+
+                @include media-breakpoint-down(md) {
+                    color: $white;
+                    background: darken($utility-background, 10%) !important;
+                }
+
+                &:hover {
+                   color: darken($utility-text-color, 25%);
+                   background: $utility-background;
+
+                   @include media-breakpoint-down(md) {
+                        color: $white;
+                    }
+                }
+            }
+        }
+    }
+}

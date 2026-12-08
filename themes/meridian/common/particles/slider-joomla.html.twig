@@ -1,0 +1,47 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, true) %}
+
+{% for article in articles %}
+            {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+                {% if article.images.image_intro and display.image.enabled == 'intro' %}
+                    {% set article_image = article.images.image_intro %}
+                {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+                    {% set article_image = article.images.image_fulltext %}
+                {% endif %}
+            {% endif %}
+
+	<div class="swiper-slide">
+		<div class="slide">
+			<div class="g-slider-carousel-content-wrapper">
+				{% if display.image.enabled and article_image %}
+					<img src="{{ url(article_image)|e }}"/>
+				{% endif %}
+				<div class="g-slider-carousel-content">
+					<div class="g-slider-carousel-content-wrapper">
+						{% if display.title.enabled and article.title %}
+							<h1>
+								{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+							</h1>
+						{% endif %}
+						{% if display.text.type != '' %}
+							{% set article_text = display.text.type == 'intro' ? article.introtext: article.text %}
+							<p>
+								{% if display.text.formatting == 'text' %}
+									{{ article_text|truncate_text(display.text.limit)|raw }}
+								{% else %}
+									{{ article_text|truncate_html(display.text.limit)|raw }}
+								{% endif %}
+							</p>
+						{% endif %}
+						{% if display.link.enabled %}
+							<a href="{{ url(article.route)|e }}" target="{{ display.link.target|default('_self') }}">{{ display.link.label|default('Read More') }}</a>
+						{% endif %}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endfor %}
+

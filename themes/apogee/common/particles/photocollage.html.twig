@@ -1,0 +1,48 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+{% do genesis.load('lightcase.init') %}
+
+{% block particle %}
+    <div class="{{ particle.class|e }} g-photocollage">
+
+        {% if not genesis.content.isDynamic(particle_content) %}
+            {% if particle.title %}
+                <div class="g-photocollage-header">
+                    <h3 class="g-photocollage-title">{{ particle.title }}</h3>
+                </div>
+            {% endif %}
+
+            <div class="g-photocollage-grid grid" data-masonry='{"itemSelector": ".g-photocollage-grid-item","columnWidth": ".grid-sizer"}'>
+                <div class="grid-sizer"></div>
+
+                {% for item in particle.cases %}
+                    {% set case_index = loop.index %}
+
+                    <div class="g-photocollage-grid-item {{ item.width|default('') }} {{ item.height|default('') }}" data-groups='["{{ case_index }}"]' style="padding: {{ particle.spacing|default('0.8%')|css_value }};">
+                        {% if item.image %}
+                            <div class="image-wrapper">
+                                <a href="{{ url(item.image)|e }}" data-rel="lightcase:myCollection" title="{{ item.title }}"></a>
+                                <img src="{{ url(item.image)|e }}" alt="{{ item.title }}" />
+
+                                <div class="zoom">
+                                    <i class="{{ item.icon }}" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+            {% include '@particles/photocollage-joomla.html.twig' %}
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    <script src="{{ url('//unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,75 @@
+name: Account Menu
+description: 'Sign-in and registration links for guests; for signed-in users an avatar button with a menu (profile, edit profile, links of a site menu and sign out). It uses the accounts of the platform: Joomla''s users component (com_users), WordPress users, the Grav Login plugin or the phpBB user control panel, with their own registration setting and sign-out tokens.'
+type: particle
+category: pulse
+icon: fa-circle-user
+
+configuration:
+  caching:
+    type: none
+
+form:
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      default: true
+
+    loginlabel:
+      type: input.text
+      label: Sign In Label
+      default: 'Sign in'
+
+    registerlabel:
+      type: input.text
+      label: Register Label
+      description: "Shown only when the platform allows registration (Joomla: Users > Options > Allow User Registration; WordPress: Settings > General > Anyone can register; Grav: the Login plugin's registration; phpBB: ACP > User registration settings)."
+      default: 'Sign up'
+
+    loginlink:
+      type: input.text
+      label: Sign In Link (no account service)
+      description: Used only where the theme has no account service for the platform (for example Grav without the Login plugin). Empty hides the buttons.
+      default: ''
+
+    registerlink:
+      type: input.text
+      label: Register Link (no account service)
+      description: Used only where the theme has no account service for the platform.
+      default: ''
+
+    showregister:
+      type: input.checkbox
+      label: Show Register Button
+      default: 1
+
+    showprofile:
+      type: input.checkbox
+      label: Profile Links
+      description: '"Your profile" and "Edit profile" (com_users profile view).'
+      default: 1
+
+    menu:
+      type: menu.list
+      label: Extra Menu
+      description: Items of this menu are listed in the account menu (for example "Your channel", "Settings"). Their access levels apply.
+      default: '-none-'
+      selectize:
+          allowEmptyOption: true
+      options:
+        '-none-': None
+
+    showappearance:
+      type: input.checkbox
+      label: Appearance in the Menu
+      description: Adds the dark / light / automatic choice to the account menu.
+      default: 0
+
+    logoutlabel:
+      type: input.text
+      label: Sign Out Label
+      default: 'Sign out'
+
+    class:
+      type: input.selectize
+      label: CSS Classes

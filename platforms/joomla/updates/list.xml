@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<extensionset name="Genesis" description="Genesis Updates">
+    <extension name="Genesis"
+               description="Genesis Framework"
+               element="pkg_genesis"
+               type="package"
+               client="site"
+               version="@version@"
+               detailsurl="https://updates.dazzlecms.org/joomla/genesis/pkg_genesis.xml"/>
+    <extension name="Neon"
+               description="Neon Template"
+               element="tpl_neon"
+               type="template"
+               client="site"
+               version="@version@"
+               detailsurl="https://updates.dazzlecms.org/joomla/neon/tpl_neon.xml"/>
+    <extension name="Argon"
+               description="Argon Template"
+               element="tpl_argon"
+               type="template"
+               client="site"
+               version="@version@"
+               detailsurl="https://updates.dazzlecms.org/joomla/argon/tpl_argon.xml"/>
+</extensionset>

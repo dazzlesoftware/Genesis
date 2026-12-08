@@ -1,0 +1,93 @@
+#g-footer {
+    background: $footer-background;
+    color: $footer-text-color;
+    padding: $section-padding 0;
+
+    @include media-breakpoint-down(md) {
+        > .container > .row {
+            row-gap: 0.75rem;
+
+            > [class*="col-"] {
+                flex: 0 0 100%;
+                width: 100%;
+                max-width: 100%;
+                text-align: center;
+            }
+        }
+    }
+
+    .genesis-content {
+        margin: $content-margin 0;
+
+        @include media-breakpoint-down(md) {
+            margin: 0;
+        }
+    }
+
+    // Compact Argon identity for the narrow footer logo column.
+    .g-logo {
+        display: block;
+        width: 3rem;
+        height: 3rem;
+        margin: 0 auto;
+        background: url('../images/argon-mark.svg') center / contain no-repeat;
+
+        svg,
+        img {
+            display: none;
+        }
+    }
+
+    // Copyright
+    .g-copyright {
+        font-size: 0.8125rem;
+        line-height: 1.25rem;
+
+        @include media-breakpoint-down(md) {
+            text-align: center;
+        }
+    }
+
+    // Horizontal Menu
+    .g-horizontalmenu {
+        padding: 0.5rem 0;
+        text-align: right;
+
+        @include media-breakpoint-down(md) {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        a {
+            color: $footer-text-color;
+
+            &:hover {
+                color: fade-out($footer-text-color, 0.4);
+                box-shadow: 0 2px 0 fade-out($footer-text-color, 0.8);
+            }
+        }
+    }
+
+    // To Top
+    .g-totop {
+        padding: 0.5rem 0;
+
+        a {
+            color: $footer-text-color;
+
+            &:hover {
+                color: fade-out($footer-text-color, 0.4);
+            }
+        }
+    }
+}
+
+@media print {
+    #g-footer {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}

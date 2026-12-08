@@ -1,0 +1,4 @@
+# Presets that use a particle their theme does not have (they show "Missing content").
+# Empty: every preset's particles exist (horizontalmenu and iconmenu were added to the themes that
+# lacked them). ThemePageTest fails for new entries and for entries that are fixed.
+# <theme>/<preset>: <particle type>

@@ -1,0 +1,1303 @@
+// Block colours carry white text: each reaches 4.5:1 with white (WCAG AA). Former values:
+// particle #2A82B7, dynamic-content #D35454, media #D9822B, slider #2E9C76, position #359AD9, system #20A085.
+$particle: #2779AB;
+$particle-categories: (
+    dynamic-content: #CE4040,
+    general: #2779AB,
+    content: #8F4DAE,
+    media: #A4611D,
+    slider: #268061
+);
+$position: #2179B0;
+$spacer: #eee;
+$system: #1A826C;
+$atom: #9055AF;
+
+.lm-particle-template-registry {
+    display: none !important;
+}
+
+.lm-layout-workspace,
+.lm-layout-workspace > .main-block {
+    width: 100%;
+}
+
+[data-genesis-container] {
+    // wrapper
+
+    .layout-title {
+        margin-bottom: 0.5rem;
+    }
+
+    .title ~ .fa-pencil {
+        cursor: pointer;
+    }
+
+    .title[contenteditable] {
+        padding: 4px;
+    }
+
+    .lm-blocks {
+        &.empty {
+            min-height: 150px;
+            border: 2px dashed var(--g-admin-border);
+        }
+
+        .row, .col {
+            position: relative;
+        }
+
+        [data-lm-blocktype="container"] {
+            position: relative;
+            padding: 8px;
+            background: var(--g-admin-lm-canvas);
+
+            .container-wrapper {
+                padding: 0 4px 8px;
+                color: var(--g-admin-lm-canvas-text); // #888 was below 4.5:1 on #e0e0e0
+
+                .container-title {
+                    @extend .float-start;
+                    text-transform: capitalize;
+                    font-size: 0.95rem;
+
+                    .changes-indicator {
+                        margin-right: 5px;
+                    }
+                }
+
+                .container-actions {
+                    @extend .float-end;
+
+                    .g-tooltip {
+                        &:before {
+                            right: 0.1rem;
+                        }
+
+                        &:after {
+                            right: -0.2rem;
+                        }
+                    }
+
+                    .g-tooltip, i {
+                        cursor: pointer;
+                        transition: color 0.2s;
+                        &:hover {
+                            color: var(--g-admin-text);
+                        }
+                    }
+                }
+            }
+        }
+
+        .row .col {
+            .section:first-child {
+                margin-top: 0;
+            }
+
+            .section:last-child {
+                margin-bottom: 0;
+            }
+
+            > .section {
+                position: relative !important;
+            }
+        }
+
+        .section, .atoms-section, .offcanvas-section, .wrapper-section {
+            padding: 8px;
+        }
+
+        .section, .atoms-section, .offcanvas-section {
+            margin: 14px 0;
+            background: var(--g-admin-surface);
+
+            .section-header {
+                font-size: 22px;
+                line-height: 2em;
+                padding: 0 4px;
+
+                h4 {
+                    margin: 0;
+                    padding: 0;
+                    font-weight: $font-weight-regular;
+                    font-family: $font-family-default;
+                    font-size: 24px;
+                    display: inline-block;
+                    max-width: 100%;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    overflow-wrap: normal;
+                }
+
+                i {
+                    pointer-events: visible;
+                    color: var(--g-admin-text-subtle);
+                    margin: 0 4px;
+                }
+            }
+
+            .section-actions {
+                opacity: 0.5;
+                transition: opacity 0.2s ease-out;
+
+                i {
+                    cursor: pointer;
+                    transition: color 0.2s;
+                    &:hover {
+                        color: var(--g-admin-text);
+                    }
+                }
+            }
+
+            &:hover {
+                .section-actions {
+                    opacity: 1;
+                    transition: opacity 0.2s ease-in;
+                }
+            }
+
+            @mixin inheritance-actions() {
+                position: relative;
+                z-index: 6;
+                i {
+                    color: var(--g-admin-text-soft);
+
+                    &:hover {
+                        color: var(--g-admin-text);
+                    }
+                }
+            }
+
+            &.g-inheriting {
+                h4 {
+                    z-index: 6;
+                    position: relative;
+                }
+
+                .section-actions {
+                    opacity: 1;
+                    .section-settings {
+                        @include inheritance-actions();
+                    }
+                }
+
+                &:not(.g-inheriting-children) .section-addrow {
+                    @include inheritance-actions();
+                }
+
+                &:hover {
+                    .section-actions {
+                        opacity: 1;
+                    }
+                }
+
+                &.g-inheriting-children > .row:not(:empty) {
+                    &:before, &:after {
+                        display: none !important;
+                    }
+                }
+            }
+
+            .row {
+                margin: 8px 0;
+                padding: 4px;
+                border: 0;
+                box-shadow: none;
+                background-color: var(--g-admin-surface-muted);
+                min-height: 58px;
+
+                &:hover:not(:empty) {
+                    box-shadow: 0 0 0 1px #ddd;
+                }
+
+                &:first-child {
+                    margin-top: 0;
+                }
+
+                &:empty:after {
+                    content: "Empty row";
+                    display: block;
+                    text-align: center;
+                    margin: 0 auto;
+                    position: relative;
+                    vertical-align: middle;
+                    line-height: 47px;
+                    color: var(--g-admin-text-faint);
+                    display: inline-block;
+                    max-width: 100%;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                    overflow-wrap: normal;
+                }
+            }
+        }
+
+        .atoms-section, .offcanvas-section {
+            background-color: transparent;
+            margin-top: 28px;
+            border-top: 1px solid var(--g-admin-border);
+
+            .row {
+                background: var(--g-admin-surface);
+            }
+        }
+
+        .atoms-section {
+            &:empty:after {
+                content: "No atoms";
+            }
+
+            .row {
+                > .g-tooltip {
+                    display: none;
+                }
+            }
+
+            .col {
+                min-width: 20%;
+            }
+        }
+
+        .atoms-notice {
+            background-color: $atom;
+            border: 4px solid $white;
+            color: $white;
+            padding: $content-padding;
+            margin: $content-margin;
+            text-align: center;
+
+            a {
+                color: lighten($atom, 30);
+                border-bottom: 1px dotted lighten($atom, 30);
+                font-weight: bold;
+
+                &:hover {
+                    color: lighten($atom, 60);
+                }
+            }
+        }
+
+        .offcanvas-section, .wrapper-section {
+            .row:empty:after {
+                content: "Empty row";
+                display: inline-block;
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                overflow-wrap: normal;
+            }
+        }
+
+        > .row > .col, .g-lm-container > .row {
+            border-bottom: 8px solid var(--g-admin-border);
+
+            &:last-child {
+                border-bottom: 0;
+            }
+
+            > .col {
+                background: var(--g-admin-surface);
+                padding-bottom: 50px;
+
+                > .section {
+                    border-bottom: 14px solid var(--g-admin-border-subtle);
+                    margin-top: 0;
+                    margin-bottom: 0;
+
+                    &:last-child {
+                        border-bottom: 0;
+                    }
+                }
+
+            }
+        }
+
+        .section > .row > .col:last-child, .section > .g-lm-container > .row > .col:last-child, .offcanvas-section > .row > .col:last-child, .wrapper-section > .row > .col:last-child {
+            .particle, .position, .spacer, .system, .atom {
+                margin-right: 0;
+            }
+        }
+
+        .row > .col {
+            &:last-child {
+                margin-right: 0;
+            }
+        }
+
+        .particle, .position, .spacer, .system, .atom {
+            padding: 6px 13px;
+            color: $white;
+            background: $position;
+            margin-right: 6px;
+            position: relative;
+            white-space: nowrap;
+            // The text and the action icons share the row: the text shrinks (and
+            // ends with an ellipsis) instead of running under the icons of a
+            // narrow block. Flex order follows the writing direction (RTL).
+            display: flex;
+            align-items: flex-start;
+            min-height: 52px; // atoms (no icon) as tall as particles
+
+
+            &.g-inheriting {
+                @include stripes-background($position);
+            }
+
+            strong {
+                font-weight: bold;
+                color: $white;
+            }
+
+            > span {
+                position: relative;
+                z-index: 2;
+                display: block;
+                flex: 1 1 auto;
+                min-width: 0;
+
+                span {
+                    display: block;
+
+                    &:last-child {
+                        color: $white; // rgba($white, 0.7) was below 4.5:1 on the block colours
+                    }
+                }
+
+                .title {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                .icon {
+                    width: auto;
+                    float: inline-start;
+                    line-height: 2.5rem;
+                    margin-inline-end: 13px;
+                    opacity: 0.7;
+                }
+
+
+                .font-small {
+                    line-height: $core-line-height - 0.2;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    margin-top: -3px;
+                    margin-bottom: -3px;
+                }
+            }
+
+            // In the flow (not absolutely positioned over the text): it keeps its
+            // width and spans the block's full height, the padding cancelled.
+            .float-end {
+                position: relative;
+                flex: 0 0 auto;
+                align-self: stretch;
+                display: flex;
+                align-items: center;
+                margin-block: -6px;
+                margin-inline-start: 6px;
+                float: none;
+
+                i {
+                    line-height: 1;
+                    cursor: pointer;
+                    position: relative;
+                    z-index: 2;
+                }
+
+                .particle-actions {
+                    display: inline-flex;
+                    align-self: flex-start;
+                    align-items: center;
+                    gap: 9px;
+                    height: 30px;
+                    padding: 0 9px;
+                    border-end-start-radius: 5px;
+                    background: rgba($black, 0.16);
+
+                    i {
+                        line-height: 30px;
+                    }
+
+                    .particle-remove {
+                        opacity: 0.75;
+
+                        &:hover, &:focus {
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+
+            &.g-inheriting.particle-disabled {
+                @include stripes-background(#ccc, 50px, 45deg);
+            }
+        }
+
+        .atom {
+            margin: 0 6px 6px 0px;
+        }
+
+        .particle {
+            background-color: $particle;
+
+            &.g-inheriting {
+                @include stripes-background($particle);
+            }
+
+            @each $category, $color in $particle-categories {
+                &.particle-category-#{$category} {
+                    background-color: $color;
+
+                    &.g-inheriting {
+                        @include stripes-background($color);
+                    }
+                }
+            }
+        }
+
+        .spacer {
+            background-color: var(--g-admin-lm-spacer-bg);
+            color: var(--g-admin-lm-spacer-text);
+
+            &.g-inheriting {
+                @include stripes-background($spacer);
+            }
+
+            > span {
+                span {
+                    &:last-child {
+                        color: var(--g-admin-text-muted);
+                    }
+                }
+            }
+        }
+
+        .atom {
+            background-color: $atom;
+
+            &.g-inheriting {
+                @include stripes-background($atom);
+            }
+        }
+
+        .system {
+            background-color: $system;
+
+            &.g-inheriting {
+                @include stripes-background($system);
+            }
+        }
+
+        .particle-disabled, [data-lm-disabled], .g-inheriting .particle-disabled {
+            @include stripes-background(#ccc, 50px, 45deg);
+        }
+
+        .block-has-changes {
+            &:not(.section):not(.atoms-section):not(.offcanvas-section):not(.wrapper-section):not(.g-lm-container) {
+                box-shadow: inset 20px 0 rgba(0, 0, 0, 0.2);
+            }
+
+            &.g-lm-container {
+                box-shadow: inset 0 2px rgba(0, 0, 0, 0.2);
+            }
+
+            > span > .changes-indicator {
+                position: absolute;
+                left: -10px;
+                top: 12px;
+            }
+
+            > span .title, > span .font-small, > span .icon {
+                margin-inline-start: 15px;
+            }
+        }
+    }
+
+    /* history */
+    #history {
+        display: inline-block;
+        float: right;
+        span {
+            display: inline-block;
+            background: var(--g-admin-surface-subtle);
+            border-radius: 30px;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            margin-left: 5px;
+            font-size: 16px;
+            color: var(--g-admin-text-muted);
+            text-shadow: 0 1px $white;
+
+            &.disabled {
+                color: var(--g-admin-text-disabled);
+            }
+        }
+    }
+
+    .sidebar [data-lm-blocktype] {
+        position: relative;
+        z-index: 5;
+    }
+
+    /* new blocks */
+    .lm-newblocks {
+        padding-bottom: 8px;
+
+        .col {
+            display: inline-block;
+            text-align: center;
+            background: var(--g-admin-navbar-bg);
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin-right: 8px;
+        }
+
+        .button {
+            i {
+                line-height: $core-line-height + 0.1;
+            }
+        }
+    }
+
+    /* deletion */
+    #trash {
+        position: fixed;
+        top: 0; // 0 = flushed to the top of viewport, use + px for offset, ie. 30px
+        right: 0;
+        left: 0;
+        z-index: 1200;
+        text-align: center;
+        font-weight: bold;
+        color: $white;
+        padding: $content-padding;
+        background: var(--g-admin-lm-delete-overlay);
+        display: none;
+
+        .trash-zone {
+            background-color: $red;
+            font-size: $core-font-size * 2;
+            border-radius: 100px;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        span {
+            font-size: $navbar-font-size;
+            color: var(--g-admin-text-muted);
+            text-shadow: 0 0 1px $white;
+        }
+    }
+
+    .genesis-dialog > .g-tabs, .genesis-popover-content > .g-tabs,
+    .genesis-dialog form > .g-tabs, .genesis-popover-content form > .g-tabs,
+    .genesis-dialog .genesis-content > .g-tabs, .genesis-popover-content .genesis-content > .g-tabs {
+        @extend #navbar;
+
+        &, i {
+            margin-right: 0 !important;
+        }
+
+        ul {
+            background-color: var(--g-admin-navbar-bg);
+            margin: -1rem -1rem 1rem !important;
+            border-radius: $core-border-radius $core-border-radius 0 0;
+
+            li:first-child, li:first-child a {
+                border-radius: $core-border-radius 0 0 0;
+            }
+        }
+    }
+
+    .genesis-popover-content .g-tabs {
+        ul {
+            margin: -0.55rem -0.9rem 1rem !important;
+            background-color: var(--g-admin-surface-subtle);
+
+            li.active {
+                background-color: var(--g-admin-surface) !important;
+            }
+
+            li:hover:not(.active) {
+                background-color: var(--g-admin-surface-sunken) !important;
+            }
+        }
+    }
+
+    .genesis-dialog .g-pane, .genesis-popover-content .g-pane {
+        display: none;
+
+        &.active {
+            display: block;
+        }
+
+        li[data-switch] {
+            padding: 0.4rem;
+
+            i {
+                color: var(--g-admin-text-faint);
+            }
+
+            &:not(.g-switch-title) {
+                cursor: pointer;
+            }
+
+            &:hover:not(.g-switch-title) {
+                background-color: var(--g-admin-surface-subtle);
+                border-radius: $core-border-radius;
+            }
+        }
+
+        .settings-block {
+            position: relative;
+        }
+    }
+
+    .genesis-popover-content .g-pane {
+        .g-switch-title {
+            padding-bottom: 7px;
+            font-weight: bold;
+            font-size: 0.85em;
+            color: var(--g-admin-text-disabled);
+            text-transform: uppercase;
+        }
+
+        ul {
+            @extend %list-reset;
+            word-wrap: break-word;
+            width: 50%;
+        }
+    }
+
+    .g-preserve-particles {
+        padding-bottom: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--g-admin-text-muted);
+        border-bottom: 1px solid var(--g-admin-border-subtle);
+        margin-bottom: 0.5rem;
+
+        label {
+            user-select: none;
+            padding-left: 20px;
+        }
+
+        input {
+            margin-left: -20px !important;
+        }
+    }
+
+    .sidebar-block {
+        $negate: -($content-padding + $content-margin);
+        $compensate: $content-padding + $content-margin;
+        margin: $negate $compensate $negate $negate;
+        padding: $compensate $content-padding;
+        background-color: var(--g-admin-surface-subtle);
+        border-right: 1px solid var(--g-admin-border);
+        position: relative;
+    }
+
+    .genesis-lm-particles-picker, .genesis-mm-particles-picker, .genesis-mm-modules-picker, .genesis-mm-widgets-picker, #positions {
+
+        ul, li {
+            @extend %list-reset;
+        }
+
+        ul {
+            padding: 1px;
+            margin-bottom: 1em;
+        }
+
+        &:not(.menu-editor-particles) {
+            @extend .font-small;
+        }
+
+        &.menu-editor-particles {
+            li {
+                margin: 0.3rem 0.15rem;
+                cursor: pointer !important;
+            }
+        }
+
+        li {
+            padding: $content-padding / 2;
+            margin: ($content-padding / 2) 0;
+            text-align: left;
+            border-radius: $core-border-radius;
+            cursor: move;
+            position: relative;
+
+            &[data-mm-nodrag] {
+                cursor: default;
+            }
+
+            @include media-breakpoint-only(md) {
+                font-size: $core-font-size - 0.2;
+            }
+
+            &:first-child {
+                margin-top: 0;
+            }
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            &[data-lm-blocktype="spacer"], &[data-mm-blocktype="spacer"], &[data-pm-blocktype="spacer"] {
+                color: var(--g-admin-text-muted);
+                border: 2px solid var(--g-admin-border-strong);
+
+                &.original-placeholder {
+                    background-color: $spacer;
+                }
+
+                .particle-icon {
+                    background-color: var(--g-admin-surface-strong);
+                }
+            }
+
+            &.genesis-lm-particle-spacer[data-lm-disabled], &.genesis-mm-particle-spacer[data-mm-disabled] {
+                color: #fff;
+            }
+
+            .particle-icon {
+                float: left;
+                margin: (-$content-padding / 2) ($content-padding / 2) (-$content-padding / 2) (-$content-padding / 2);
+                display: inline-block;
+                height: 2.2rem;
+                vertical-align: middle;
+                width: 1.7em;
+                text-align: center;
+                line-height: 1.5rem;
+
+                i {
+                    position: relative;
+                    top: 50%;
+                    transform: translateY(-100%);
+                }
+            }
+
+            &.original-placeholder .particle-icon {
+                border-radius: 3px;
+            }
+
+            &[data-lm-blocktype="position"], &[data-mm-blocktype="position"], &[data-pm-blocktype="position"],
+            &[data-lm-blocktype="module"], &[data-mm-blocktype="module"], &[data-pm-blocktype="module"],
+            &[data-lm-blocktype="widget"], &[data-mm-blocktype="widget"], &[data-pm-blocktype="widget"] {
+                color: $position;
+                border: 2px solid $position;
+
+                &.original-placeholder, .particle-icon {
+                    border: 0;
+                    background-color: $position;
+                    color: #fff;
+                }
+            }
+
+            &[data-lm-blocktype="particle"], &[data-mm-blocktype="particle"], &[data-pm-blocktype="particle"] {
+                color: $particle;
+                border: 2px solid $particle;
+
+                &.original-placeholder, .particle-icon {
+                    border: 0;
+                    background-color: $particle;
+                    color: #fff;
+                }
+            }
+
+            @each $category, $color in $particle-categories {
+                &.particle-category-#{$category}[data-lm-blocktype="particle"], &.particle-category-#{$category}[data-mm-blocktype="particle"], &.particle-category-#{$category}[data-pm-blocktype="particle"] {
+                    color: $color;
+                    border-color: $color;
+
+                    &.original-placeholder, .particle-icon {
+                        background-color: $color;
+                    }
+                }
+            }
+
+            &[data-lm-blocktype="system"] {
+                color: $system;
+                border: 2px solid $system;
+
+                &.original-placeholder, .particle-icon {
+                    border: 0;
+                    background-color: $system;
+                    color: #fff;
+                }
+            }
+
+            &[data-lm-blocktype="atom"] {
+                color: #fff;
+                background-color: $atom;
+            }
+
+            &[data-lm-disabled] {
+                color: var(--g-admin-text-muted);
+                border: 2px solid var(--g-admin-border-emphasis);
+                @include stripes-background(#ccc, 50px, 45deg);
+
+                .particle-icon {
+                    border: 0;
+                    background-color: #aaa;
+                    color: #fff;
+                }
+            }
+        }
+
+        .settings-block {
+            width: 100% !important;
+        }
+
+        .search {
+            position: relative;
+            margin-bottom: 10px;
+        }
+    }
+
+    [data-lm-blocktype] {
+        position: relative;
+    }
+
+    .g-inherit {
+        //background: $section-stripes !important;
+        @include stripes-background(transparentize(#ccc, 0.4), 'auto' !important);
+        z-index: 5;
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        right: 5px;
+        bottom: 5px;
+
+        .g-inherit-content {
+            position: absolute;
+            text-align: center;
+            transform: translateX(-50%);
+            top: 0;
+            left: 50%;
+            background-color: var(--g-admin-surface);
+            padding: 0.5rem;
+            border-radius: 0 0 3px 3px;
+            opacity: 0.7;
+        }
+    }
+
+    [data-lm-blocktype="container"] .section .g-inherit .g-inherit-content {
+        top: auto;
+        bottom: 0;
+        border-radius: 3px 3px 0 0;
+        padding: 8px 16px;
+    }
+
+    .g-inheriting:not(.g-inheriting-children) .g-inherit {
+        z-index: 0;
+    }
+
+    .g-inheriting:not(.g-inheriting-children) .row {
+        z-index: inherit;
+    }
+
+    // Row/column layout picker - see docs/architecture/genesis-core.md M3.
+    // First-pass styling, not yet verified in a browser.
+    .grid-structure-menu {
+        position: absolute;
+        top: 5px;
+        right: 6px;
+        z-index: 8;
+        display: flex;
+        width: auto;
+        height: 26px;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 0;
+        padding-inline: 9px;
+        border: 1px solid var(--g-admin-border);
+        border-radius: 4px;
+        background: var(--g-admin-surface);
+        color: var(--g-admin-text-muted); // #777 at 0.9 opacity was below 4.5:1
+        cursor: pointer;
+
+        &:hover, &:focus {
+            border-color: var(--g-admin-border-strong);
+            background: var(--g-admin-surface-subtle);
+            color: var(--g-admin-text-muted);
+            opacity: 1;
+        }
+    }
+
+    .grid-row-title {
+        position: absolute;
+        top: 5px;
+        left: 7px;
+        z-index: 8;
+        display: inline-flex;
+        height: 26px;
+        align-items: center;
+        gap: 7px;
+        color: var(--g-admin-text-soft);
+        cursor: default;
+        user-select: none;
+    }
+
+    // A selected preset immediately renders its Bootstrap columns as empty
+    // columns with an add button, instead of showing an apparently empty grid.
+    .lm-blocks .row > .col:not(:has(> [data-lm-id])) {
+        min-height: 110px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+        border: 1px dashed var(--g-admin-border-emphasis);
+        background: var(--g-admin-lm-empty-bg);
+
+        > .lm-column-add {
+            display: block;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            padding: 1rem 2rem;
+            border: 0;
+            background: transparent;
+            color: var(--g-admin-text-soft);
+            font-size: 2rem;
+            font-weight: 300;
+            line-height: 1;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+        }
+    }
+
+    .lm-column-add {
+        display: none;
+    }
+
+    .g-lm-div {
+        position: relative;
+        width: 100%;
+        padding: 10px;
+        border: 1px dashed var(--g-admin-border-emphasis);
+        background: var(--g-admin-lm-div-bg);
+
+        .g-lm-div-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: var(--g-admin-text-soft);
+        }
+
+
+        .g-lm-div-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            button {
+                padding: 0;
+                border: 0;
+                background: transparent;
+                color: inherit;
+                cursor: pointer;
+            }
+
+            .fa-cog { cursor: pointer; }
+        }
+    }
+
+    .lm-particle-pick-active {
+        outline: 3px solid rgba($particle, 0.45);
+        outline-offset: 3px;
+    }
+}
+
+.lm-row-picker {
+    padding: $content-padding;
+    max-width: 640px;
+
+    .lm-row-picker-title {
+        margin: 0 0 $content-margin;
+        font-size: 1.1rem;
+    }
+
+    .lm-row-picker-presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $content-margin;
+        margin-bottom: $content-padding;
+    }
+
+    .lm-row-preset {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: 8px;
+        min-width: 84px;
+        border: 1px solid var(--g-admin-border);
+        border-radius: 4px;
+        background: var(--g-admin-surface);
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s;
+
+        &:hover, &:focus {
+            border-color: $particle;
+            background: lighten($particle, 45%);
+            outline: none;
+        }
+    }
+
+    .lm-row-preset-bars {
+        display: flex;
+        gap: 3px;
+        width: 100%;
+        height: 24px;
+    }
+
+    .lm-row-preset-bar {
+        display: block;
+        height: 100%;
+        background: var(--g-admin-surface-strong);
+        border-radius: 2px;
+    }
+
+    .lm-row-preset-label {
+        font-size: 0.8rem;
+        color: var(--g-admin-text);
+    }
+
+    .lm-row-picker-custom {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-top: $content-margin;
+        border-top: 1px solid var(--g-admin-border-subtle);
+    }
+
+    .lm-row-picker-custom-label {
+        flex: 0 0 auto;
+        color: var(--g-admin-text-soft);
+    }
+
+    .lm-row-picker-custom-input {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .lm-row-picker-error {
+        margin: $content-margin 0 0;
+        color: var(--g-admin-danger-text);
+    }
+
+    .lm-row-breakpoints {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 8px;
+
+        button {
+            min-width: 48px;
+            padding: 7px 10px;
+            border: 1px solid var(--g-admin-border);
+            border-radius: 4px;
+            background: var(--g-admin-surface);
+            color: var(--g-admin-text);
+            cursor: pointer;
+
+            &[aria-selected="true"] {
+                border-color: $particle;
+                background: $particle;
+                color: $white;
+            }
+        }
+    }
+
+    .lm-row-breakpoint-help {
+        margin: 0 0 $content-margin;
+        color: var(--g-admin-text-soft);
+        font-size: 0.85rem;
+    }
+}
+
+.lm-column-chooser {
+    padding: $content-padding;
+    min-width: 420px;
+
+    h3 { margin-top: 0; }
+
+    .lm-column-chooser-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $content-margin;
+    }
+
+    .lm-column-choice {
+        display: flex;
+        min-height: 110px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 1px solid var(--g-admin-border);
+        border-radius: 4px;
+        background: var(--g-admin-surface);
+        color: var(--g-admin-text);
+        cursor: pointer;
+
+        i { font-size: 1.5rem; }
+
+        &:hover, &:focus {
+            border-color: $particle;
+            background: lighten($particle, 45%);
+        }
+    }
+}
+
+.lm-particle-picker-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: $content-padding;
+
+    h3 { margin-top: 0; }
+
+    .lm-particle-picker-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: $content-margin;
+        padding: 0 12px;
+        border: 1px solid var(--g-admin-border);
+        border-radius: 4px;
+
+        input {
+            width: 100%;
+            padding: 12px 0;
+            border: 0;
+            box-shadow: none;
+        }
+    }
+
+    .lm-particle-picker-results {
+        max-height: 55vh;
+        overflow: auto;
+        padding-right: 4px;
+    }
+
+    .lm-particle-picker-group {
+        margin-bottom: $content-margin;
+
+        h4 {
+            margin: 0 0 8px;
+            color: var(--g-admin-text-soft);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+    }
+
+    .lm-particle-picker-group-items {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 8px;
+    }
+
+    .lm-particle-picker-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border: 2px solid $particle;
+        border-radius: 4px;
+        background: var(--g-admin-surface);
+        color: $particle;
+        text-align: left;
+        cursor: pointer;
+
+        .particle-icon {
+            display: inline-flex;
+            width: 2rem;
+            height: 2rem;
+            flex: 0 0 2rem;
+            align-items: center;
+            justify-content: center;
+            margin: -12px 2px -12px -12px;
+            align-self: stretch;
+            background: $particle;
+            color: $white;
+        }
+
+        &[data-lm-blocktype="position"],
+        &[data-lm-blocktype="module"],
+        &[data-lm-blocktype="widget"] {
+            border-color: $position;
+            color: $position;
+            .particle-icon { background: $position; }
+        }
+
+        &[data-lm-blocktype="spacer"] {
+            border-color: var(--g-admin-border-strong);
+            color: var(--g-admin-text-muted);
+            .particle-icon { background: var(--g-admin-surface-strong); color: var(--g-admin-text-muted); }
+        }
+
+        &[data-lm-blocktype="system"] {
+            border-color: $system;
+            color: $system;
+            .particle-icon { background: $system; }
+        }
+
+        @each $category, $color in $particle-categories {
+            &.particle-category-#{$category}[data-lm-blocktype="particle"] {
+                border-color: $color;
+                color: $color;
+                .particle-icon { background: $color; }
+            }
+        }
+
+        &:hover, &:focus {
+            background: var(--g-admin-surface-hover);
+            box-shadow: 0 0 0 1px currentColor;
+        }
+    }
+}
+
+.lm-structure-actions {
+    min-width: 280px;
+    padding: $content-padding;
+
+    h3 { margin-top: 0; }
+
+    button {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 8px;
+        border: 0;
+        border-bottom: 1px solid var(--g-admin-border-subtle);
+        background: var(--g-admin-surface);
+        color: var(--g-admin-text);
+        text-align: left;
+        cursor: pointer;
+
+        &:hover, &:focus { background: var(--g-admin-surface-hover); }
+        &.danger { color: var(--g-admin-danger-text); }
+    }
+}
+
+// Icon actions of the layout blocks (settings, remove, add row) are keyboard buttons.
+[data-lm-root] i[role="button"] {
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+}

@@ -1,0 +1,58 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, jcategories) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {categories: 'jcategories', limit: 'jarticles'}, {limit: 1, featured: 'exclude', orderby: 'published', ordering: 'ASC'}) %}
+
+{% block particle %}
+    {% if genesis.content.isDynamic(particle_content) %}
+        {# Items of the selected content source in the Joomla article shape: genesis.content.articles(). #}
+        {% set items = genesis.content.articles(particle_content, false) %}
+    {% else %}
+        {# Load Content From Particle #}
+        {% set items = particle.items %}
+    {% endif %}
+
+    <div class="{{ particle.class|e }}">
+        {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
+        <ul class="accordion" id="{{ id }}" data-accordion-id="{{ id }}">
+
+            {% for item in items %}
+                <li id="{{ id }}-accordion-id{{ loop.index }}">
+                    {% if genesis.content.isDynamic(particle_content) %}
+                        <div class="accordion-item-title">{{ item.title }}
+                            <div class="toggle"><i class="fa fa-plus"></i></div>
+                        </div>
+                        <div class="accordion-item-content">
+                            {{ item.introtext|raw }}
+                            {% if particle.jlink == 'enabled' and item.route %}
+                                <br /><br />
+                                <span class="accor-button">
+                                    <a target="_self" href="{{ item.route|e }}" title="{{ particle.jlinktext|e }}" class="button">{{ particle.jlinktext|e }}</a>
+                                </span>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <div class="accordion-item-title">{{ item.title }}
+                            <div class="toggle"><i class="fa fa-plus"></i></div>
+                        </div>
+                        <div class="accordion-item-content">
+                            {{ item.desc|raw }}
+                            {% if item.buttontext %}
+                                <br /><br />
+                                <span class="accor-button">
+                                    <a target="{{ item.buttontarget|default('_self')|e }}" href="{{ item.buttonlink|e }}" title="{{ item.buttontext|e }}" class="button {{ item.buttonclass|e }}">{{ item.buttontext|e }}</a>
+                                </span>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </li>
+            {% endfor %}
+
+        </ul>
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+<script src="{{ url('genesis-assets://js/accordion.js') }}"></script>
+{% endblock %}

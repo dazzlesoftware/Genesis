@@ -1,0 +1,26 @@
+body.genesis {
+    [data-genesis-container] {
+        .genesis-dialog {
+            @include media-breakpoint-up(lg) {
+                padding-left: 160px;
+            }
+            @include media-breakpoint-only(md) {
+                padding-left: 36px;
+            }
+        }
+
+        .genesis-dialog-loading-spinner.genesis-dialog-theme-default {
+            top: 3em;
+
+            @include media-breakpoint-up(lg) {
+                left: 160px;
+            }
+            @include media-breakpoint-only(md) {
+                left: 36px;
+            }
+            @include media-breakpoint-down(md) {
+                top: 4em;
+            }
+        }
+    }
+}

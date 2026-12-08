@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Creates the Linux visual baselines of the particle showcase (tests/e2e/specs/showcase/__screenshots__/linux) on a
+# non-Linux workstation: runs the @visual tests in Playwright's Linux image, the one CI compares in
+# (.github/workflows/tests-showcase.yaml). Build the showcase first (php bin/showcase build).
+#
+# The repository is mounted read-only; only the Linux baseline folder and the test artifacts are writable. The static
+# server (tests/showcase/router.php) runs on 127.0.0.1 inside the container; nothing is published on the host and the
+# container is removed when it ends (--rm). Only *missing* baselines are written (--update-snapshots=missing): review
+# the new images before committing them (docs/testing/PARTICLE_SHOWCASE.md, "Visual baselines").
+# Extra arguments go to Playwright, e.g. --update-snapshots=changed -g "pulse-engine-pricing" for one intended change.
+set -euo pipefail
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+image="mcr.microsoft.com/playwright:v1.65.1-noble"
+[ -f tests/.showcase/index.html ] || { echo "No showcase build: run php bin/showcase build first." >&2; exit 1; }
+mkdir -p tests/e2e/specs/showcase/__screenshots__/linux tests/e2e/artifacts
+
+repo="$(pwd -W 2>/dev/null || pwd)"
+MSYS_NO_PATHCONV=1 docker run --rm --ipc=host \
+  -e SHOWCASE_VISUAL_THEMES -e SHOWCASE_VISUAL_PROJECTS -e SHOWCASE_THEMES -e SHOWCASE_PARTICLES -e SHOWCASE_MATCH \
+  -e SHOWCASE_VIEWPORTS="${SHOWCASE_VIEWPORTS:-390,1440}" \
+  -v "$repo:/repo:ro" \
+  -v "$repo/tests/e2e/specs/showcase/__screenshots__/linux:/repo/tests/e2e/specs/showcase/__screenshots__/linux" \
+  -v "$repo/tests/e2e/artifacts:/repo/tests/e2e/artifacts" \
+  -w /repo/tests/e2e \
+  "$image" bash -euc '
+    apt-get update -qq >/dev/null && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq php-cli >/dev/null
+    args=("$@"); [ ${#args[@]} -gt 0 ] || args=(--update-snapshots=missing)
+    npx playwright test -c playwright.showcase.config.ts --grep @visual --reporter=line "${args[@]}" || true
+    echo "Linux showcase baselines: $(find specs/showcase/__screenshots__/linux -name "*.png" | wc -l) files"
+  ' bash "$@"

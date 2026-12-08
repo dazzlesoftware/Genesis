@@ -1,0 +1,60 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, true) %}
+
+
+<div class="g-latestnews-grid {{ particle.cols }}" style="margin-top:{{ particle.margin_top|css_value }};">
+    <div class="g-latestnews-grid-sizer"></div>
+    {% for article in articles %}
+        {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+            {% if article.images.image_intro and display.image.enabled == 'intro' %}
+                {% set article_image = article.images.image_intro %}
+                {% set article_image_alt = article.images.image_intro_alt %}
+            {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+                {% set article_image = article.images.image_fulltext %}
+                {% set article_image_alt = article.images.image_fulltext_alt %}
+            {% endif %}
+        {% endif %}
+        {% set cat = article.categories|last %}
+        <div class="g-latestnews-grid-item g-latestnews-platform-content {% if 'photo-large' in article_image_alt %}photo-large{% endif %}" data-groups='["{{ cat.id }}"]'>
+            <div class="g-latestnews-grid-item-wrapper g-latestnews-layout-{% if display.image.enabled %}photo{% else %}quote{% endif %}">
+
+                {% if display.image.enabled %}
+                <div class="g-latestnews-grid-item-image">
+                 <div class="g-latestnews-grid-item-overlay"></div>
+                    <img src="{{ url(article_image)|e }}" alt="{{ article.title }}"/>
+                </div>
+                {% endif %}
+
+                <div class="g-latestnews-grid-item-content {% if display.image.enabled %}image{% endif %}">
+
+                    {% if display.category.enabled %}
+                        <div class="g-latestnews-grid-item-case">
+                            {{ cat.title }}
+                        </div>
+                    {% endif %}
+
+                    {% if display.title.enabled and article.title %}
+                        {% if display.read_more.enabled %}<a href="{{ article.route|e }}" target="{{ display.read_more.target|default('_self')|e }}" class="g-latestnews-link">{% endif %}
+                        <div class="g-latestnews-grid-item-title"><span>{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}</span></div>
+                        {% if display.read_more.enabled %}</a>{% endif %}
+                    {% endif %}
+
+                    {% if display.text.type %}
+                        {% set article_text = display.text.type == 'intro' ? article.introtext: article.text %}
+                        <div class="g-latestnews-grid-item-description">
+                            {% if display.text.formatting == 'text' %}
+                                {{ article_text|truncate_text(display.text.limit)|raw }}
+                            {% else %}
+                                {{ article_text|truncate_html(display.text.limit)|raw }}
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+        </div>
+    {% endfor %}
+</div>

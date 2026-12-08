@@ -1,0 +1,48 @@
+#g-copyright {
+    background: $copyright-background;
+    color: $copyright-text-color;
+    border-top: 1px solid transparentize($white, 0.8);
+
+    @include media-breakpoint-down(md) {
+        text-align: center;
+    }
+
+    // Social
+    .g-social {
+        a {
+            padding: 0 10px;
+            font-size: 1rem;
+            color: $copyright-text-color;
+
+            &:first-child {
+                padding-left: 0;
+
+                .dir-rtl & {
+                    padding-left: 10px;
+                    padding-right: 0;
+                }
+            }
+
+            &:last-child {
+                padding-right: 0;
+
+                .dir-rtl & {
+                    padding-right: 10px;
+                    padding-left: 0;
+                }
+            }
+
+            &:hover {
+                // Dimmed, but not below 3:1 on the black copyright (#4d4d4d was 2.5:1).
+                color: readable-color(darken($copyright-text-color, 10%), $copyright-background, 3.2);
+            }
+        }
+    }
+}
+
+@media print {
+    #g-copyright {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}

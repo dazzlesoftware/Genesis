@@ -1,0 +1,57 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
+{% block particle %}
+    <div class="{{ particle.class|e }} g-testimonials">
+        {% if particle.title %}
+            <div class="g-testimonials-header">
+                {% if particle.title %}
+                    <div class="g-testimonials-title g-title">
+                        {{ particle.title|raw }}
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <!-- testimonials -->
+        <div class="g-testimonials-wrapper {{ particle.cols }}">
+            {% if not genesis.content.isDynamic(particle_content) %}
+
+                {% for testimonial in particle.testimonial %}
+                    <div class="g-testimonials-element">
+                        <div class="g-testimonials-wrapper">
+                            {% if testimonial.content %}
+                                <h5 class="g-testimonials-content">
+                                    {{ testimonial.content }}
+                                </h5>
+                            {% endif %}
+
+                            {% if testimonial.author %}
+                                <div class="g-testimonials-author-wrap">
+                                    <img class="g-testimonials-image" src="{{ url(testimonial.photo) }}" alt="{{ testimonial.alttext|default(testimonial.content|truncate_text(40)) }}" />
+
+                                    <p class="g-testimonials-author">{{ testimonial.author }}
+                                        {% if testimonial.position %}
+                                            <span>{{ testimonial.position }}</span>
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+
+            {% else %}
+                {% include '@particles/testimonials-joomla.html.twig' %}
+            {% endif %}
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-assets://js/testimonials.js'), 10, 'footer') %}
+{% endblock %}

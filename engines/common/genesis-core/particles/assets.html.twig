@@ -1,0 +1,41 @@
+{% apply spaceless %}
+{% if (particle.enabled) %}
+    {% for css in particle.css %}
+        {% set params = {} %}
+        {% if css.extra %}
+            {% for attributes in css.extra %}
+                {% for key, value in attributes %}
+                    {% set params = params|default({})|merge({(key): value}) %}
+                {% endfor %}
+            {% endfor %}
+        {% endif %}
+
+        {% if css.location %}
+            {% do genesis.document.addStyle(params|default({})|merge({href: css.location}), css.priority|default(0)) %}
+        {% endif %}
+
+        {% if css.inline %}
+            {% do genesis.document.addInlineStyle(params|default({})|merge({content: css.inline}), css.priority|default(0)) %}
+        {% endif %}
+    {% endfor %}
+
+    {% for script in particle.javascript %}
+        {% set params = {} %}
+        {% if script.extra %}
+            {% for attributes in script.extra %}
+                {% for key, value in attributes %}
+                    {% set params = params|default({})|merge({(key): value}) %}
+                {% endfor %}
+            {% endfor %}
+        {% endif %}
+
+        {% if script.location %}
+            {% do genesis.document.addScript(params|default({})|merge({src: script.location}), script.priority|default(0), script.in_footer == true ? 'footer' : 'head') %}
+        {% endif %}
+
+        {% if script.inline %}
+            {% do genesis.document.addInlineScript(params|default({})|merge({content: script.inline}), script.priority|default(0), script.in_footer == true ? 'footer' : 'head') %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+{% endapply %}

@@ -1,0 +1,9 @@
+.g-branding {
+    @include media-breakpoint-down(md) {
+      text-align: center;
+    }
+
+    .dir-rtl & {
+        direction: ltr;
+    }
+}

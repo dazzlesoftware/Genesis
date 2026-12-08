@@ -1,0 +1,105 @@
+#g-mainbottom {
+    color: $mainbottom-text-color;
+
+    > .row {
+        background-color: fade-out($mainbottom-background, 0.30);
+    }
+}
+
+.fp-mainbottom {
+	.g-swipercarousel-slider .g-swipercarousel {
+		.swiper-image-overlay {
+			background: fade-out($mainbottom-background, 0.30);
+		    bottom: 0;
+		    content: "";
+		    display: block;
+		    height: 100%;
+		    left: 0;
+		    position: absolute;
+		    right: 0;
+		    top: 0;
+		    width: 100%;
+		}
+		.g-swipercarousel-content {
+		    .g-swipercarousel-item-title {
+			font-size: 5em;
+			margin-bottom: 45px;
+
+			@include media-breakpoint-only(md) {
+				margin-bottom: 25px;
+			}
+
+				@include media-breakpoint-only(sm) {
+				margin-top: 12%;
+				margin-bottom: -10%;
+			}
+			@include media-breakpoint-down(sm) {
+				display: none;
+			}
+		    }
+		    .g-swipercarousel-item-desc {
+			font-family: get-font-family($font-family-promo);
+		        font-size: 1.3em;
+
+			@include media-breakpoint-down(md) {
+				font-size: 1em;
+				    line-height: 25px;
+				    margin-top: -8%;
+				    padding: 15% 15px;
+				    width: 75%;
+				    margin-left: auto;
+				    margin-right: auto;
+			}
+		}
+		}
+		.button {
+			@include media-breakpoint-down(md) {
+				display: none;
+			}
+		}
+		.swiper-pagination {
+			margin-left: 0;
+			bottom: inherit;
+		    left: 50%;
+		    opacity: 0;
+		    visibility: hidden;
+		    transform: translate(-50%, -80px);
+		    transition: all 0.2s ease-in;
+
+			@include media-breakpoint-only(md) {
+				transform: translate(-50%, -65px) scale(0.8);
+			}
+			@include media-breakpoint-only(sm) {
+				transform: translate(-50%, -65px) scale(0.8);
+			}
+			@include media-breakpoint-down(sm) {
+				transform: translate(-50%, -50px) scale(0.6);
+			}
+
+			.swiper-pagination-bullet {
+				border-radius: 100%;
+				background: none;
+				border: 2px solid $mainbottom-text-color;
+				width: 25px;
+				height: 25px;
+				&.active {
+					color: $mainbottom-text-color;
+					background: $mainbottom-text-color;
+				}
+			}
+		}
+		&:hover {
+			.swiper-pagination {
+				opacity: 1;
+				visibility: visible;
+			}
+		}
+	}
+}
+
+@media print {
+	#g-mainbottom {
+		background: #fff !important;
+		color: #000 !important;
+	}
+}

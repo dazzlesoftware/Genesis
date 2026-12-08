@@ -1,0 +1,33 @@
+#g-above {
+    background: $above-background;
+    color: $above-text-color;
+
+	// Home
+	.g-home &, .g-homepositions & {
+		text-align: center;
+	}
+
+	// Grid Content
+	.g-gridcontent {
+		.g-gridcontent-item-text2 {
+		    margin: 2rem auto;
+		    width: 60%;		
+			@include media-breakpoint-only(lg) {
+				width: 70%;
+			}
+			@include media-breakpoint-only(md) {
+				width: 80%;
+			}	
+			@include media-breakpoint-down(md) {
+				width: 90%;
+			}							    	
+		}
+	}       
+}
+
+@media print {
+	#g-above {
+		background: #fff !important;
+		color: #000 !important;
+	}
+}

@@ -1,0 +1,10 @@
+{
+  "_comment": "Budgets of specs/showcase/performance.spec.ts. Set from the Argon measurements of 2026-12-06 (SHOWCASE_MEASURE=1): largest scenario 298 elements (Tabbed Cards), JavaScript 434 KB and CSS 1.0 MB (Swiper Carousel, icon fonts included), 99 requests (Video). Raise a budget only with the reason in the commit.",
+  "domPerScenario": 800,
+  "_domPerPageSection": "Full pages (theme-page-*): a layout section holds many particles. Largest of the 49 themes on 2026-12-07: 1357 elements (Virelia home with particles), 1298 (Pulse demo home).",
+  "domPerPageSection": 1600,
+  "scriptBytes": 600000,
+  "styleBytes": 1300000,
+  "_requests": "Raised from 150 (Argon) on 2026-12-07 with every theme's particles: the theme Swiper pages (40+ scenarios with slide images) make 224 requests, Cognita's Video Carousel 251. A page loading an asset twice fails separately (duplicate-asset).",
+  "requests": 300
+}

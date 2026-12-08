@@ -1,0 +1,42 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
+{% block particle %}
+    <div class="{{ particle.class|e }} g-topiclist">
+        {% if not genesis.content.isDynamic(particle_content) %}
+            <div class="g-topiclist-featured">
+                {% for topic in particle.topics %}
+                    {% if topic.featured == "yes" %}
+                        <img src="{{ url(topic.image)|e }}" alt="{{ topic.title|e }}">
+                        <div class="g-topiclist-featured-content">
+                            {% if particle.title %}
+                                <h3>{{ particle.title }}</h3>
+                            {% endif %}
+                            <a href="{{ topic.url }}" target="{{ topic.target|default('_self')|e }}">
+                                {{ topic.title|e }}
+                            </a>
+                            <span>{{ topic.date|date(particle.date_format) }}</span>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <div class="g-topiclist-topics">
+                {% for topic in particle.topics %}
+                    {% if topic.featured == "no" %}
+                        <div class="g-topiclist-topic">
+                            <a href="{{ topic.url }}" target="{{ topic.target|default('_self')|e }}">
+                                {{ topic.title|e }}
+                            </a>
+                            <span>{{ topic.date|date(particle.date_format) }}</span>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% else %}
+            {% include '@particles/topiclist-joomla.html.twig' %}
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,58 @@
+// ---------------------------------------------------------------------------
+// Offcanvas layout section
+//
+// #g-offcanvas is now a real Bootstrap 5 Offcanvas component (see
+// templates/layout/offcanvas.html.twig) — Bootstrap's own CSS/JS drives
+// show/hide/backdrop/positioning entirely. This file only keeps the header
+// toggle button's own positioning and the "hide when empty" utility class
+// (toggled by assets/common/application/offcanvas/index.js), neither of
+// which Bootstrap provides.
+// ---------------------------------------------------------------------------
+
+.g-offcanvas-toggle {
+	display: block;
+	position: absolute;
+	top: 0.7rem;
+	left: 0.7rem;
+	z-index: 10;
+	line-height: 1;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	padding: 0;
+}
+
+body .g-offcanvas-hide {
+    @extend .d-none;
+}
+
+.g-offcanvas-toggle-end {
+	left: auto;
+	right: 0.7rem;
+}
+
+// The close button draws its cross in the panel's text colour: Bootstrap's
+// dark cross at 50% opacity is near invisible on the dark offcanvas panels of
+// many themes (and the white variant on the light ones). The cross is a mask
+// over a currentColor background, so it follows the colour each theme (or
+// outline) gives #g-offcanvas; opacity stays high enough for the 3:1 of
+// WCAG 1.4.11 (non-text contrast).
+#g-offcanvas .offcanvas-header .btn-close {
+	--#{$prefix}btn-close-opacity: 0.85;
+	--#{$prefix}btn-close-hover-opacity: 1;
+	color: inherit;
+	background: none;
+	filter: none;
+	position: relative;
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-color: currentColor;
+		-webkit-mask: var(--#{$prefix}btn-close-bg) center / 1em auto no-repeat;
+		mask: var(--#{$prefix}btn-close-bg) center / 1em auto no-repeat;
+	}
+	&:hover {
+		color: inherit;
+	}
+}

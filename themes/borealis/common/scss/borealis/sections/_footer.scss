@@ -1,0 +1,55 @@
+#g-container-footer {
+    background: $footer-background;
+    color: $footer-text-color;
+
+    a {
+        color: $footer-text-color;
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+    .g-simplecontent, .g-simplemenu-particle  {
+        @include media-breakpoint-down(md) {
+            text-align: center;
+        }
+        .g-simplecontent-item-content-title, .g-simplemenu-container h6 {
+            font-weight: $font-weight-black;
+            @include responsive-font($responsive-font-size + 0.1, $core-font-size, false, false);
+        }
+    }
+    .g-title {
+        font-weight: $font-weight-black;
+        padding-bottom: 0;
+        @include responsive-font($responsive-font-size, $core-font-size, false, false);
+    }
+    .g-simplecontent .g-simplecontent-item-leading-content {
+        @include responsive-font($responsive-font-size + 0.1, $core-font-size, false, false);
+    }
+
+    .g-social a {
+        display: flex;
+        margin-bottom: $content-margin;
+        @include responsive-font($responsive-font-size + 0.1, $core-font-size, false, false);
+        @include media-breakpoint-down(md) {
+        display: block;
+        text-align: center;
+        }
+
+        &:hover {
+            text-decoration: none;
+            // The accent, at least 3:1 on the light footer (#ff4b64 was 2.95:1).
+            color: readable-color($accent-color-1, $footer-background, 3.2);
+        }
+
+        .fa {
+            min-width: 3rem;
+        }
+    }
+}
+
+@media print {
+    #g-container-footer  {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}

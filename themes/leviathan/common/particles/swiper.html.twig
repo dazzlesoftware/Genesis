@@ -1,0 +1,96 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
+
+{% if particle.layout == "g-horizontal-slides" or particle.layout == "g-vertical-slides" %}
+<style media="screen">
+    #{{ id }} .swiper-container {
+        height: {{ particle.elementHeight|css_value|e }};
+    }
+
+    @media only all and (max-width: {{ genesis.config.get('styles.breakpoints.tablet-container')|css_value }}) {
+        #{{ id }} .swiper-container {
+            height: {{ particle.elementHeightMobile|css_value|e }};
+        }
+    }
+</style>
+{% endif %}
+
+{% endblock %}
+
+{% block javascript_footer %}
+    {# The bundled Swiper 14: the options were Swiper 3's (pagination as a selector, nextButton), with Swiper 3's CSS
+       from a CDN, so the pagination and the arrows did nothing. #}
+    {% do genesis.document.addScript(url('genesis-assets://js/swiper.js'), 11, 'footer') %}
+    <script>
+    (function () {
+        var start = function () {
+            var root = document.getElementById('{{ id|e('js') }}');
+            var container = root && root.querySelector('.swiper-container');
+            if (!container || !window.Swiper) {
+                return;
+            }
+            var loop = container.querySelectorAll('.swiper-slide').length > 1;
+            var layout = '{{ particle.layout|e('js') }}';
+            if (layout === 'g-horizontal-slides' || layout === 'g-vertical-slides') {
+                new Swiper(container, {
+                    direction: layout === 'g-vertical-slides' ? 'vertical' : 'horizontal',
+                    pagination: { el: root.querySelector('.swiper-pagination'), clickable: true },
+                    loop: loop
+                });
+            } else if (layout === 'g-carousel') {
+                new Swiper(container, {
+                    // Swiper 3 breakpoints were max-width: up to 768 px the mobile count, wider the desktop count.
+                    slidesPerView: {{ particle.slidesPerViewMobile|default(1)|js_value }},
+                    breakpoints: { 769: { slidesPerView: {{ particle.slidesPerView|default(2)|js_value }} } },
+                    spaceBetween: 30,
+                    navigation: { nextEl: root.querySelector('.swiper-button-next'), prevEl: root.querySelector('.swiper-button-prev') },
+                    loop: loop
+                });
+            }
+        };
+        if (document.readyState === 'complete') {
+            start();
+        } else {
+            window.addEventListener('load', start);
+        }
+    })();
+    </script>
+{% endblock %}
+
+{% block particle %}
+<div class="{{ particle.class|e }}">
+	{% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
+    <div class="g-swiper" id="{{ id }}">
+    	<div class="swiper swiper-container {{ particle.layout|e }} {{ particle.layout|e }}-{{ particle.elementID|e }}">
+    		<div class="swiper-wrapper">
+		        {% for item in particle.items|default([]) %}
+		            <div class="swiper-slide">
+						<div class="swiper-slide-content">
+			            	{% if item.image %}
+			            	<div class="swiper-slide-content-image">
+			            		<img src="{{ url(item.image)|e }}" alt="{{ item.title|striptags|e }}">
+			            	</div>
+			            	{% endif %}
+			            	<div class="swiper-slide-content-text">
+								{% if item.subtitle %}<div class="g-swiper-slide-content-subtitle">{{ item.subtitle|raw }}</div>{% endif %}
+			            		{% if item.title %}<div class="g-swiper-slide-content-title">{{ item.title|raw }}</div>{% endif %}
+								{% if item.desc %}<div class="g-swiper-slide-content-desc">{{ item.desc|raw }}</div>{% endif %}
+								{% if item.link %}<a class="g-swiper-slide-content-link button" href="{{ item.link|e }}">{{ item.linktext|raw }}</a>{% endif %}
+			            	</div>
+					</div>
+				</div>
+		        {% endfor %}
+		    </div>
+		    {% if particle.layout == "g-horizontal-slides" or particle.layout == "g-vertical-slides" %}
+		    <div class="swiper-pagination {{ particle.layout|e }}-pagination {{ particle.layout|e }}-pagination-{{ particle.elementID|e }}"></div>
+		    {% elseif particle.layout == "g-carousel" %}
+	        <div class="swiper-button-next {{ particle.layout|e }}-button-next {{ particle.layout|e }}-button-next-{{ particle.elementID|e }}"><i class="fa fa-2x fa-arrow-circle-right"></i></div>
+	        <div class="swiper-button-prev {{ particle.layout|e }}-button-prev {{ particle.layout|e }}-button-prev-{{ particle.elementID|e }}"><i class="fa fa-2x fa-arrow-circle-left"></i></div>
+	        {% endif %}
+		</div>
+	</div>
+</div>
+
+{% endblock %}

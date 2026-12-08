@@ -1,0 +1,20 @@
+.fp-slideshow {
+    opacity: 0.99;
+
+    .has-slideshow {
+        position: relative;
+        z-index: -1;
+
+        > .col {
+            margin-top: -7.35rem !important;
+
+            @include media-breakpoint-only(md) {
+                margin-top: -9.25rem !important;
+            }
+
+            @include media-breakpoint-down(md) {
+                margin-top: -12rem !important;
+            }
+        }
+    }
+}

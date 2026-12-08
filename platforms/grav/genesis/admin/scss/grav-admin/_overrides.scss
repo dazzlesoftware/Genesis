@@ -1,0 +1,50 @@
+.ga-theme-17x {
+
+  // Override Vars
+  $header-text-color: var(--g-admin-grav-header-text);
+  $footer-background-color: var(--g-admin-grav-footer-bg);
+
+  #admin-main {
+   .content-padding {
+     padding: 0;
+   }
+   .titlebar {
+     z-index: auto;
+   }
+  }
+
+  [data-genesis-container] {
+
+    #main-header{
+      z-index: 4;
+      color: $header-text-color;
+
+      .genesis-content {
+        padding: 0 30px !important;
+      }
+
+      .theme-title i {
+        margin-right: 0;
+      }
+
+      ul {
+        li {
+          a {
+            color: $header-text-color;
+          }
+        }
+        li a:focus, li:hover a, li.active a {
+          color: $white;
+        }
+      }
+    }
+
+    #footer {
+      background: $footer-background-color;
+      margin-top: 0;
+      border-top: 0;
+    }
+
+  }
+
+}

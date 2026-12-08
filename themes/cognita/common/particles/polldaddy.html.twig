@@ -1,0 +1,25 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+
+    <div id="g-{{ id }}" class="g-polldaddy {{ particle.class|e }}">
+        {% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
+
+        {% if particle.pollid %}
+            <script type="text/javascript" charset="utf-8" src="//static.polldaddy.com/p/{{ particle.pollid|e }}.js"></script>
+            <noscript><a href="//polldaddy.com/poll/{{ particle.pollid|e }}/">Your browser does not support JavaScript. Please click here to vote on Polldaddy website.</a></noscript>
+        {% endif %}
+    </div>
+
+{% endblock %}
+
+{% block javascript %}
+    <script type="text/javascript">
+        var pd_callback_{{ particle.pollid ? particle.pollid|int : '' }} = function(json){
+            const obj = typeof json === 'string' ? JSON.parse(json) : json;
+            if(obj.result == 'load') {
+                document.getElementById('poll_style{{ particle.pollid|e('js') }}')?.remove();
+            }
+        };
+    </script>
+{% endblock %}

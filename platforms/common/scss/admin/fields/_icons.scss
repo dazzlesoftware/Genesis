@@ -1,0 +1,170 @@
+[data-genesis-container] {
+    .g-icons {
+        > *:not(div), label {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        > .fa {
+            cursor: pointer;
+
+            &.picker {
+                color: var(--g-admin-link-alt);
+                opacity: 0.5;
+            }
+        }
+    }
+
+    .genesis-popover-icons-preview, [data-genesis-iconpicker] .fa {
+        width: auto !important;
+        font-size: 1rem !important;
+    }
+
+    .genesis-popover-icons-preview h3 {
+        text-align: center;
+        margin-bottom: 0;
+    }
+
+    @for $size from 1 through 5 {
+        .g-icon-preview-#{$size}x {
+            font-size: #{$size}em !important;
+        }
+    }
+
+    .genesis-dialog.genesis-dialog-theme-default.genesis-modal-icons .genesis-content {
+        width: min(1200px, calc(100vw - 48px));
+        max-width: none;
+
+        .g-icon-preview {
+            padding: 0 2px;
+            text-align: center;
+            transform: translateZ(0);
+
+            span {
+                color: var(--g-admin-text-faint);
+                display: block;
+            }
+
+            i {
+                width: auto !important;
+                vertical-align: middle;
+            }
+        }
+
+        .g-particles-header {
+            color: var(--g-admin-text-subtle);
+            display: flex;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+
+            label, select, input {
+                margin: 0 !important;
+                display: inline-block !important;
+                font-size: 0.8em;
+            }
+
+            label {
+                font-size: 0.75em;
+            }
+
+            .icon-option-wrapper input, select {
+                width: auto !important;
+            }
+
+            .particle-search-wrapper {
+                flex: 1 1 300px;
+
+                input {
+                    width: 100%;
+                    min-width: 240px;
+                }
+            }
+
+            .icon-filter-wrapper, .icon-option-wrapper {
+                display: flex;
+                align-items: flex-end;
+                gap: 8px;
+            }
+
+            .icon-option-wrapper.hide-options {
+                display: none;
+            }
+
+            .icon-filter-wrapper label {
+                display: flex !important;
+                flex-direction: column;
+                gap: 3px;
+                font-size: 0.72em;
+
+                select {
+                    min-width: 135px;
+                }
+            }
+        }
+
+        .icons-wrapper {
+            max-height: min(65vh, 720px);
+            overflow: auto;
+            ul {
+                @extend %list-reset;
+                background-color: var(--g-admin-surface);
+                border-radius: 3px;
+                padding: 10px;
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+                gap: 3px 8px;
+
+                li {
+                    min-width: 0;
+                    font-size: 0.9em;
+                    color: var(--g-admin-text-faint);
+                    cursor: pointer;
+                    padding: 4px;
+                    margin: 0;
+                    border-radius: 3px;
+                    display: flex;
+                    align-items: center;
+                    gap: 7px;
+
+                    span {
+                        overflow-wrap: anywhere;
+                    }
+
+                    i {
+                        color: var(--g-admin-text-soft);
+                    }
+
+                    &:hover {
+                        background-color: var(--g-admin-surface-subtle);
+                    }
+
+                    &.active {
+                        background-color: $core-accent;
+                        color: lighten($core-accent, 50);
+
+                        i {
+                            color: $white;
+                        }
+                    }
+
+                    &.hide-icon {
+                        display: none;
+                    }
+                }
+            }
+        }
+
+        @media only screen and (max-width: 700px) {
+            width: calc(100vw - 20px);
+
+            .g-particles-header .icon-option-wrapper {
+                flex-wrap: wrap;
+            }
+
+            .icons-wrapper ul {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+}

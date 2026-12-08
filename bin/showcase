@@ -1,0 +1,328 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Genesis Particle Showcase: catalogue, build, index and local preview (docs/testing/PARTICLE_SHOWCASE.md).
+ *
+ *   php bin/showcase catalogue                     tests/.showcase/catalogue.json: every particle, its schema,
+ *                                                  scenarios, exclusions and coverage
+ *   php bin/showcase build [--mode=standard]       render the showcase pages (tests/.showcase/<theme>/), then the index
+ *       --mode=quick       particles and themes changed since origin/master (shared code changed: standard)
+ *       --mode=standard    every engine particle and the theme particles of the representative themes (default)
+ *       --mode=full        every particle of every theme
+ *       --themes=a,b       only these themes      --particles=x,y   only these particles (names or ids)
+ *       --jobs=N           themes built in parallel (default 4)
+ *   php bin/showcase samples                       engines/common/genesis-core/particle-styles/samples.yaml: the sample
+ *                                                  content of the Styles page preview (populated scenario, no style values)
+ *   php bin/showcase index                         rebuild tests/.showcase/index.html and the theme indexes
+ *   php bin/showcase serve [--port=8090]           serve the repository at http://127.0.0.1:<port>/tests/.showcase/
+ *                                                  (127.0.0.1 only, until Ctrl+C; for local inspection)
+ *
+ * The browser tests (Playwright) and the report: tests/e2e, `npm run showcase` (docs/testing/PARTICLE_SHOWCASE.md).
+ *
+ * @package   Genesis
+ * @author    Dazzle Software https://dazzlesoftware.org
+ * @copyright Copyright (C) 2026 Dazzle Software, LLC
+ * @license   GNU/GPLv3 and later
+ */
+
+const REPRESENTATIVE_THEMES = ['argon', 'base', 'nocturne', 'omicron', 'pulse', 'relic'];
+const OPCACHE = ['-d', 'opcache.enable_cli=1', '-d', 'opcache.memory_consumption=512', '-d', 'opcache.interned_strings_buffer=64', '-d', 'opcache.max_accelerated_files=100000'];
+
+$root = dirname(__DIR__);
+chdir($root);
+
+$command = $argv[1] ?? 'help';
+$options = [];
+foreach (array_slice($argv, 2) as $arg) {
+    if (preg_match('/^--([a-z-]+)(?:=(.*))?$/', $arg, $m)) {
+        $options[$m[1]] = $m[2] ?? true;
+    }
+}
+$out = getenv('SHOWCASE_OUT') ?: $root . '/tests/.showcase';
+
+switch ($command) {
+    case 'catalogue':
+        exit(catalogue($root, $out));
+    case 'build':
+        $code = build($root, $out, $options);
+        index($root, $out);
+        exit($code);
+    case 'samples':
+        exit(samples($root));
+    case 'index':
+        index($root, $out);
+        exit(0);
+    case 'serve':
+        $port = (int) ($options['port'] ?? 8090);
+        echo "Showcase: http://127.0.0.1:{$port}/tests/.showcase/index.html (Ctrl+C to stop)\n";
+        passthru(escapeshellarg(PHP_BINARY) . ' -S 127.0.0.1:' . $port . ' ' . escapeshellarg($root . '/tests/showcase/router.php'), $code);
+        exit($code);
+    default:
+        fwrite(STDOUT, preg_replace('/^.*?\/\*\*\n|\n \*\/.*$/s', '', (string) file_get_contents(__FILE__)) . "\n");
+        exit($command === 'help' ? 0 : 1);
+}
+
+/**
+ * Loads the test classes (catalogue, scenario generator) with the integration bootstrap.
+ */
+function boot(string $root): void
+{
+    static $booted = false;
+    if (!$booted) {
+        require $root . '/tests/integration/bootstrap.php';
+        $booted = true;
+    }
+}
+
+/**
+ * The sample content of the live preview of the Styles page (Genesis\Admin\ParticlePreview): the populated
+ * scenario of every engine particle with Particle Styles, without its style values (the preview shows the
+ * Particle Styles and the preset, not values stored on a particle), with neutral links and the engine's sample
+ * images.
+ */
+function samples(string $root): int
+{
+    boot($root);
+    $schema = \Symfony\Component\Yaml\Yaml::parseFile("{$root}/engines/common/genesis-core/particle-styles/schema.yaml") ?: [];
+    $classifier = new \Genesis\Framework\ParticleStyle\FieldClassifier($schema);
+    $images = ['landscape' => 'landscape', 'wide' => 'landscape', 'portrait' => 'portrait', 'tall' => 'portrait', 'square' => 'square', 'small' => 'square', 'avatar' => 'avatar', 'logo' => 'logo', 'svg' => 'logo'];
+    // Text the generator puts in fields that expect something else.
+    $fixes = ['pricing' => ['symbol' => '$']];
+
+    $samples = [];
+    foreach (\Genesis\Tests\Integration\Showcase\ParticleCatalogue::all() as $entry) {
+        $name = $entry['name'];
+        if (($entry['origin'] ?? '') !== 'engine' || !is_file("{$root}/engines/common/genesis-core/blueprints/styles/particle-{$name}.yaml")) {
+            continue;
+        }
+        $populated = null;
+        foreach ((new \Genesis\Tests\Integration\Showcase\ScenarioGenerator($entry))->scenarios() as $scenario) {
+            if ($scenario['id'] === 'populated') {
+                $populated = $scenario['attributes'];
+                break;
+            }
+        }
+        if (!is_array($populated)) {
+            continue;
+        }
+        $top = array_filter($entry['fields'], static fn (array $field): bool => $field['collection'] === null && !str_contains($field['path'], '.'));
+        $classes = $classifier->classifyFields($name, $top);
+        $attributes = [];
+        foreach ($populated as $key => $value) {
+            $section = $classes[$key]['section'] ?? 'content';
+            if (in_array($section, ['style', 'appearance'], true) || in_array($key, ['enabled', 'class', 'stylesource', 'colorsource', 'stylepreset'], true)) {
+                continue;
+            }
+            $attributes[$key] = $value;
+        }
+        $attributes = array_replace($attributes, $fixes[$name] ?? []);
+        array_walk_recursive($attributes, static function (&$value) use ($images): void {
+            if (!is_string($value)) {
+                return;
+            }
+            $value = preg_replace_callback('#genesis-media://showcase/([a-z-]+)\.(jpg|png|svg)#', static fn (array $m): string => isset($images[$m[1]]) ? "genesis-engine://particle-styles/images/sample-{$images[$m[1]]}.svg" : '', $value);
+            $value = preg_replace('#genesis-media://showcase/\S*#', '', $value);
+            $value = preg_replace('#(https://example\.test/[^\s"\']*|\#showcase-anchor[\w-]*)#', '#', $value);
+            $value = strtr($value, ['Showcase heading' => 'Example heading', 'Showcase image' => 'Example image', 'written for the particle showcase' => 'shown in this preview', 'Showcase' => 'Example', 'showcase' => 'example']);
+        });
+        $samples[$name] = $attributes;
+    }
+    ksort($samples);
+
+    $file = "{$root}/engines/common/genesis-core/particle-styles/samples.yaml";
+    file_put_contents($file, "# Sample content of the Styles page live preview (Genesis\\Admin\\ParticlePreview), by particle type.\n# Generated by `php bin/showcase samples` from the showcase's populated scenario: content, layout and\n# behaviour settings only (no style values, so the preview shows the Particle Styles and the preset).\n# A theme can add or replace samples in its own particle-styles/samples.yaml.\n\n" . \Symfony\Component\Yaml\Yaml::dump(['particles' => $samples], 8, 2));
+    printf("%d samples: %s\n", count($samples), substr($file, strlen($root) + 1));
+
+    return 0;
+}
+
+function catalogue(string $root, string $out): int
+{
+    boot($root);
+    $particles = \Genesis\Tests\Integration\Showcase\ParticleCatalogue::all();
+    $report = \Genesis\Tests\Integration\Showcase\CatalogueReport::build($particles);
+    if (!is_dir($out)) {
+        mkdir($out, 0777, true);
+    }
+    file_put_contents("{$out}/catalogue.json", json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    $s = $report['summary'];
+    printf("%d particles (%d engine, %d platform, %d theme) in %d themes\n", $s['particles'], $s['byOrigin']['engine'] ?? 0, $s['byOrigin']['platform'] ?? 0, $s['byOrigin']['theme'] ?? 0, $s['themes']);
+    printf("%d configuration fields, %d enumerated options with %d values, %d layout options\n", $s['fields'], $s['enums'], $s['enumValues'], $s['layoutOptions']);
+    printf("%d scenarios; %d option values exercised of %d (%s%%)\n", $s['scenarios'], $s['enumValuesExercised'], $s['enumValues'], $s['enumValues'] ? number_format(100 * $s['enumValuesExercised'] / $s['enumValues'], 1) : '100');
+    echo "tests/.showcase/catalogue.json\n";
+
+    return 0;
+}
+
+/**
+ * @param array<string, string|bool> $options
+ */
+function build(string $root, string $out, array $options): int
+{
+    boot($root);
+    $catalogue = new \Genesis\Tests\Integration\Showcase\ParticleCatalogue();
+    $allThemes = array_keys($catalogue->themes());
+    $mode = (string) ($options['mode'] ?? 'standard');
+    $themes = isset($options['themes']) ? explode(',', (string) $options['themes']) : null;
+    $particles = isset($options['particles']) ? (string) $options['particles'] : '';
+
+    if ($themes === null) {
+        switch ($mode) {
+            case 'full':
+                $themes = $allThemes;
+                break;
+            case 'quick':
+                [$themes, $changedParticles] = changed($root, $allThemes);
+                if ($themes === null) {
+                    echo "Shared code changed: building the standard showcase.\n";
+                    $themes = REPRESENTATIVE_THEMES;
+                } elseif ($particles === '' && $changedParticles) {
+                    $particles = implode(',', $changedParticles);
+                }
+                if (!$themes) {
+                    echo "Nothing that the showcase renders changed since origin/master.\n";
+                    return 0;
+                }
+                break;
+            default:
+                $themes = REPRESENTATIVE_THEMES;
+        }
+    }
+    $themes = array_values(array_intersect($themes, $allThemes));
+    $jobs = max(1, (int) ($options['jobs'] ?? 4));
+    printf("Building the showcase of %d theme(s)%s, %d at a time\n", count($themes), $particles !== '' ? " ({$particles})" : '', $jobs);
+
+    $queue = $themes;
+    $running = [];
+    $failed = [];
+    $started = microtime(true);
+    while ($queue || $running) {
+        while ($queue && count($running) < $jobs) {
+            $theme = array_shift($queue);
+            $env = getenv() + ['SHOWCASE_THEMES' => $theme, 'SHOWCASE_PARTICLES' => $particles, 'SHOWCASE_OUT' => $out];
+            $env['SHOWCASE_THEMES'] = $theme;
+            $env['SHOWCASE_PARTICLES'] = $particles;
+            $env['SHOWCASE_OUT'] = $out;
+            $cmd = array_merge([PHP_BINARY], OPCACHE, ['tests/phpunit.phar', '-c', 'phpunit.integration.xml.dist', '--group', 'showcase', '--colors=never']);
+            $log = "{$out}/.logs/{$theme}.log";
+            if (!is_dir(dirname($log))) {
+                mkdir(dirname($log), 0777, true);
+            }
+            $process = proc_open($cmd, [0 => ['pipe', 'r'], 1 => ['file', $log, 'w'], 2 => ['file', $log, 'a']], $pipes, $root, $env);
+            fclose($pipes[0]);
+            $running[$theme] = [$process, microtime(true)];
+        }
+        foreach ($running as $theme => [$process, $since]) {
+            $status = proc_get_status($process);
+            if ($status['running']) {
+                continue;
+            }
+            proc_close($process);
+            unset($running[$theme]);
+            $ok = $status['exitcode'] === 0;
+            if (!$ok) {
+                $failed[] = $theme;
+            }
+            printf("  %-12s %s (%.0f s)%s\n", $theme, $ok ? 'ok' : 'FAILED', microtime(true) - $since, $ok ? '' : " - see tests/.showcase/.logs/{$theme}.log");
+        }
+        usleep(200000);
+    }
+    printf("%d theme(s) in %.0f s; %d with failures%s\n", count($themes), microtime(true) - $started, count($failed), $failed ? ': ' . implode(', ', $failed) : '');
+
+    return $failed ? 1 : 0;
+}
+
+/**
+ * Themes and particles changed since origin/master. Null themes: shared code changed (build the standard set).
+ *
+ * @param list<string> $allThemes
+ * @return array{0: list<string>|null, 1: list<string>}
+ */
+function changed(string $root, array $allThemes): array
+{
+    $base = trim((string) shell_exec('git merge-base HEAD origin/master 2>' . (PHP_OS_FAMILY === 'Windows' ? 'NUL' : '/dev/null')));
+    $files = array_filter(explode("\n", (string) shell_exec('git diff --name-only ' . escapeshellarg($base ?: 'HEAD') . ' --')));
+    $files = array_merge($files, array_filter(explode("\n", (string) shell_exec('git ls-files --others --exclude-standard'))));
+    $themes = [];
+    $particles = [];
+    foreach ($files as $file) {
+        if (preg_match('#^themes/([^/]+)/[^/]+/particles/([^/.]+)\.#', $file, $m) || preg_match('#^themes/([^/]+)/common/scss/[^/]+/particles/_([^/.]+)\.scss$#', $file, $m)) {
+            $themes[] = $m[1];
+            $particles[] = $m[2];
+        } elseif (preg_match('#^themes/([^/]+)/#', $file, $m)) {
+            $themes[] = $m[1];
+            $particles[] = '*';
+        } elseif (preg_match('#^engines/common/genesis-core/(particles/([^/.]+)\.|scss/genesis-core/particles/_([^/.]+)\.scss$)#', $file, $m)) {
+            $themes[] = 'argon';
+            $particles[] = ($m[2] ?? '') !== '' ? $m[2] : $m[3];
+        } elseif (preg_match('#^(src/classes|engines/|assets/common/(js|application)|tests/integration/Showcase|tests/showcase)#', $file)) {
+            return [null, []];
+        }
+    }
+    $themes = array_values(array_intersect(array_unique($themes), $allThemes));
+
+    return [$themes, in_array('*', $particles, true) ? [] : array_values(array_unique($particles))];
+}
+
+/**
+ * The showcase navigation: tests/.showcase/index.html (every theme and particle, searchable) and
+ * tests/.showcase/<theme>/index.html (the theme's pages, with a responsive preview).
+ */
+function index(string $root, string $out): void
+{
+    $manifests = [];
+    foreach (glob("{$out}/*/manifest.json") ?: [] as $file) {
+        $manifest = json_decode((string) file_get_contents($file), true);
+        if (is_array($manifest)) {
+            $manifests[$manifest['theme']] = $manifest;
+        }
+    }
+    ksort($manifests);
+    $e = static fn ($s): string => htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $template = (string) file_get_contents($root . '/tests/showcase/assets/index.html');
+
+    $rows = '';
+    $themeRows = '';
+    foreach ($manifests as $theme => $manifest) {
+        $pages = $manifest['pages'];
+        $failedPages = count(array_filter($pages, static fn (array $p): bool => !empty($p['failed'])));
+        $scenarios = array_sum(array_map(static fn (array $p): int => count($p['scenarios']), $pages));
+        $themeRows .= '<tr data-search="' . $e($theme) . '"><td><a href="' . $e($theme) . '/index.html">' . $e($theme) . '</a></td><td>' . count($pages) . '</td><td>' . $scenarios . '</td><td class="' . ($failedPages ? 'bad' : 'good') . '">' . $failedPages . '</td><td>' . count($manifest['skipped']) . '</td><td>' . $e($manifest['generated']) . '</td></tr>';
+
+        $themeList = '';
+        foreach ($pages as $slug => $page) {
+            foreach ($page['files'] as $i => $file) {
+                $status = !empty($page['failed']) ? 'failed' : 'rendered';
+                $search = strtolower("{$theme} {$page['name']} {$page['title']} {$page['origin']} {$page['type']} " . implode(' ', $page['interactive']) . " {$status}");
+                $label = count($page['files']) > 1 ? $page['title'] . ' — ' . ($page['scenarios'][$i]['id'] ?? $file) : $page['title'];
+                $cells = '<td><a href="' . $e($file) . '" data-preview>' . $e($label) . '</a></td><td><code>' . $e($page['particle']) . '</code></td><td>' . $e($page['origin']) . '</td><td>' . $e($page['type']) . '</td><td>' . count($page['scenarios']) . '</td><td>' . $e(implode(', ', $page['interactive'])) . '</td><td class="' . ($status === 'failed' ? 'bad' : 'good') . '">' . $e($status === 'failed' ? implode(', ', $page['failed']) : 'ok') . '</td>';
+                $themeList .= '<tr data-search="' . $e($search) . '" data-origin="' . $e($page['origin']) . '" data-status="' . $status . '">' . $cells . '</tr>';
+                $rows .= '<tr data-search="' . $e($search) . '" data-origin="' . $e($page['origin']) . '" data-status="' . $status . '"><td>' . $e($theme) . '</td>' . str_replace('href="', 'href="' . $e($theme) . '/', $cells) . '</tr>';
+            }
+        }
+        foreach ($manifest['skipped'] as $id => $reason) {
+            $themeList .= '<tr data-search="' . $e(strtolower("{$theme} {$id} skipped")) . '" data-status="skipped"><td>' . $e($id) . '</td><td><code>' . $e($id) . '</code></td><td colspan="4">' . $e($reason) . '</td><td>skipped</td></tr>';
+        }
+        $page = strtr($template, [
+            '{{title}}' => 'Genesis Particle Showcase — ' . $e($theme),
+            '{{heading}}' => $e($theme) . ' <small><a href="../index.html">all themes</a></small>',
+            '{{summary}}' => count($pages) . ' pages · ' . $scenarios . ' scenarios · ' . $failedPages . ' with failures · ' . count($manifest['skipped']) . ' skipped',
+            '{{head}}' => '<th>Particle</th><th>Identifier</th><th>Origin</th><th>Type</th><th>Scenarios</th><th>Interactive</th><th>Status</th>',
+            '{{rows}}' => $themeList,
+            '{{preview}}' => '1',
+        ]);
+        file_put_contents("{$out}/{$theme}/index.html", $page);
+    }
+
+    $global = strtr($template, [
+        '{{title}}' => 'Genesis Particle Showcase',
+        '{{heading}}' => 'Genesis Particle Showcase',
+        '{{summary}}' => count($manifests) . ' themes built · <a href="catalogue.json">catalogue.json</a> · <a href="report/index.html">test report</a>'
+            . '<table class="themes"><thead><tr><th>Theme</th><th>Pages</th><th>Scenarios</th><th>Failed pages</th><th>Skipped</th><th>Built</th></tr></thead><tbody>' . $themeRows . '</tbody></table>',
+        '{{head}}' => '<th>Theme</th><th>Particle</th><th>Identifier</th><th>Origin</th><th>Type</th><th>Scenarios</th><th>Interactive</th><th>Status</th>',
+        '{{rows}}' => $rows,
+        '{{preview}}' => '1',
+    ]);
+    file_put_contents("{$out}/index.html", $global);
+    echo "tests/.showcase/index.html (" . count($manifests) . " themes)\n";
+}

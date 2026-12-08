@@ -1,0 +1,62 @@
+{#
+  The form of one particle style preset (pages/configurations/styles/presets.html.twig).
+  Variables: preset_id ('' for a new preset), definition, new, roles, action_url.
+  Roles left empty are not part of the preset (the particle keeps its value).
+#}
+{% set form_id = 'g-preset-form-' ~ (preset_id ?: 'new') %}
+<form method="post" action="{{ action_url }}" class="g-preset-form" id="{{ form_id }}">
+    <input type="hidden" name="action" value="save">
+    {% if new %}
+        <div class="settings-param">
+            <label class="settings-param-title" for="{{ form_id }}-id">{{ 'GENESIS_PLATFORM_PRESET_ID'|trans }}</label>
+            <div class="settings-param-field"><input type="text" id="{{ form_id }}-id" name="id" pattern="[a-z0-9_-]+" required></div>
+        </div>
+    {% else %}
+        <input type="hidden" name="id" value="{{ preset_id }}">
+    {% endif %}
+    <div class="settings-param">
+        <label class="settings-param-title" for="{{ form_id }}-title">{{ 'GENESIS_PLATFORM_PRESET_TITLE'|trans }}</label>
+        <div class="settings-param-field"><input type="text" id="{{ form_id }}-title" name="preset[title]" value="{{ definition.title ?? '' }}"></div>
+    </div>
+    <div class="settings-param">
+        <label class="settings-param-title" for="{{ form_id }}-description">{{ 'GENESIS_PLATFORM_PRESET_DESCRIPTION'|trans }}</label>
+        <div class="settings-param-field"><input type="text" id="{{ form_id }}-description" name="preset[description]" value="{{ definition.description ?? '' }}"></div>
+    </div>
+    <div class="settings-param">
+        <label class="settings-param-title" for="{{ form_id }}-appearance">{{ 'GENESIS_PLATFORM_PRESET_APPEARANCE'|trans }}</label>
+        <div class="settings-param-field">
+            <select id="{{ form_id }}-appearance" name="preset[appearance]">
+                {% for option in ['any', 'light', 'dark', 'accent'] %}
+                    <option value="{{ option }}"{{ (definition.appearance ?? 'any') == option ? ' selected' }}>{{ option|capitalize }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="settings-param">
+        <label class="settings-param-title" for="{{ form_id }}-requires">{{ 'GENESIS_PLATFORM_PRESET_REQUIRES'|trans }}</label>
+        <div class="settings-param-field"><input type="text" id="{{ form_id }}-requires" name="preset[requires]" value="{{ (definition.requires ?? [])|join(', ') }}" placeholder="surface, fill"></div>
+    </div>
+    <div class="settings-param">
+        <label class="settings-param-title" for="{{ form_id }}-order">{{ 'GENESIS_PLATFORM_PRESET_ORDER'|trans }}</label>
+        <div class="settings-param-field"><input type="number" id="{{ form_id }}-order" name="preset[order]" value="{{ definition.order ?? 100 }}"></div>
+    </div>
+
+    <fieldset class="g-preset-role-fields">
+        <legend>{{ 'GENESIS_PLATFORM_PRESET_ROLES'|trans }}</legend>
+        {% for role in roles %}
+            {% if role not in ['brand', 'other'] %}
+            <div class="settings-param">
+                <label class="settings-param-title" for="{{ form_id }}-role-{{ role }}">{{ role }}</label>
+                <div class="settings-param-field"><input type="text" id="{{ form_id }}-role-{{ role }}" name="preset[roles][{{ role }}]" value="{{ definition.roles[role] ?? '' }}"></div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </fieldset>
+
+    <div class="settings-param">
+        <label class="settings-param-title" for="{{ form_id }}-particles">{{ 'GENESIS_PLATFORM_PRESET_PARTICLE_VALUES'|trans }}</label>
+        <div class="settings-param-field"><textarea id="{{ form_id }}-particles" name="preset[particles]" rows="4" class="g-preset-yaml" placeholder="button: {size: lg}">{{ definition.particles is defined and definition.particles ? definition.particles|json_encode : '' }}</textarea></div>
+    </div>
+
+    <button type="submit" class="button button-primary">{{ new ? 'GENESIS_PLATFORM_PRESET_CREATE'|trans : 'GENESIS_PLATFORM_PRESET_SAVE'|trans }}</button>
+</form>

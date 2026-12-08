@@ -1,0 +1,129 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
+{% block particle %}
+    {% styles %}
+        <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
+    {% endstyles %}
+    <div class="{{ particle.class|e }} g-swipercarousel-carousel" data-carousel-id="g-carousel-{{ id }}">
+
+        {% if particle.title or particle.description or particle.nav == 'enabled' %}
+        <div class="g-swipercarousel-carousel-header">
+            {% if particle.title or particle.nav == 'enabled' %}
+                <div class="g-swipercarousel-carousel-title-container">
+                    {% if particle.title %}
+                        <div class="g-swipercarousel-carousel-title">
+                            {{ particle.title|raw }}
+                        </div>
+                    {% endif %}
+
+                    {% if particle.nav == 'enabled' %}
+                        <div class="g-swipercarousel-carousel-controls custom-swiper-navigation" id="g-swipercarousel-carousel-controls-{{ id }}"></div>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            {% if particle.description %}
+                <div class="g-swipercarousel-carousel-description">
+                    {{ particle.description|raw }}
+                </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div id="g-carousel-{{ id }}" class="g-carousel swiper"
+        data-g-swiper
+        data-slides-per-view="{{ particle.displayitems|default(1)|e }}"
+        data-navigation="{{ particle.nav|default('disabled')|e }}"
+        data-pagination="{{ particle.dots|default('disabled')|e }}"
+        data-loop="{{ particle.loop|default('disabled')|e }}"
+        data-autoplay="{{ particle.autoplay|default('disabled')|e }}"
+        data-autoplay-delay="{{ particle.autoplaySpeed|default(particle.autoplayTimeout|default(5000))|e }}"
+        data-pause-on-hover="{{ particle.pauseOnHover|default('enabled')|e }}"
+        data-speed="{{ particle.scrollspeed|default(particle.transitionSpeed|default(particle.speed|default(500)))|e }}"
+        data-effect="{{ (particle.animateIn or particle.animateOut) ? 'fade' : 'slide' }}"
+        data-centered="{{ particle.center|default('disabled')|e }}">
+
+            {% if genesis.content.isDynamic(particle_content) %}
+
+                {# Load Content From Joomla #}
+                {% set article_settings = particle.article %}
+                {% set filter = article_settings.filter %}
+                {% set sort = article_settings.sort %}
+                {% set limit = article_settings.limit %}
+                {% set display = article_settings.display %}
+
+                {# Items of the selected content source in the Joomla article shape: genesis.content.articles(). #}
+                {% set articles = genesis.content.articles(particle_content, true) %}
+
+                {% for article in articles %}
+                    <div class="g-carousel-slide">
+                    <div class="g-carousel-item">
+                        <a class="g-carousel-link" href="{{ url(article.route)|e }}"></a>
+
+                        {% if display.title.enabled and article.title %}
+                            <span class="g-carousel-title">{{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}</span>
+                        {% endif %}
+
+                        {% if display.text.type %}
+                            {% set article_text = display.text.type == 'intro' ? article.introtext : article.text %}
+                            <span class="g-carousel-description">
+                                {% if display.text.formatting == 'text' %}
+                                    {{ article_text|truncate_text(display.text.limit)|raw }}
+                                {% else %}
+                                    {{ article_text|truncate_html(display.text.limit)|raw }}
+                                {% endif %}
+                            </span>
+                        {% endif %}
+
+                        {% if display.readmore %}
+                            <span class="g-carousel-readmore">{{ display.readmore }}</span>
+                        {% endif %}
+                    </div>
+                    </div>
+                {% endfor %}
+
+            {% else %}
+
+                {# Particle Content #}
+                {% for item in particle.items %}
+                    <div class="g-carousel-slide">
+                    <div class="g-carousel-item">
+                        {% if item.link is not empty %}
+                            <a class="g-carousel-link" href="{{ url(item.link)|e }}" target="{{ item.linktarget|default('_self')|e }}"></a>
+                        {% endif %}
+
+                        {% if item.icon %}
+                            <span class="g-carousel-image-icon">
+                                <i class="{{ item.icon|e }}"></i>
+                            </span>
+                        {% endif %}
+
+                        {% if item.title %}
+                            <span class="g-carousel-title">{{ item.title|raw }}</span>
+                        {% endif %}
+
+                        {% if item.description %}
+                            <span class="g-carousel-description">{{ item.description|raw }}</span>
+                        {% endif %}
+
+                        {% if item.readmore %}
+                            <span class="g-carousel-readmore">{{ item.readmore }}</span>
+                        {% endif %}
+                    </div>
+                    </div>
+                {% endfor %}
+
+            {% endif %}
+
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-assets://js/swiper.js'), 11, 'footer') %}
+{% endblock %}

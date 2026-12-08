@@ -1,0 +1,19 @@
+.g-social {
+	a {
+		display: inline-block;
+		// The text grey, deepened where the page colour on it would be below 3:1 (white on #a8a8a8: 2.4:1).
+		background: readable-background($base-text-color, $base-background, 3.2);
+        color: $base-background;
+		border-radius: $core-border-radius;
+        text-align: center;
+        vertical-align: middle;
+        padding: 0.1rem 0.25rem;
+        span {
+            vertical-align: middle;
+        }
+        &:hover {
+            color: $white;
+            background: $accent-color-1;
+        }
+	}
+}

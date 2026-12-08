@@ -1,0 +1,51 @@
+.g-error {
+    #g-header {
+        .genesis-content {
+            padding: 3.5rem $content-padding;
+            text-align: center;
+
+            h2.g-title {
+                font-size: 3.5rem;
+            }
+
+            p {
+                font-size: 1.5rem;
+            }
+
+            @include media-breakpoint-only(md) {
+                h2.g-title {
+                    font-size: 3rem;
+                }
+
+                p {
+                    font-size: 1rem;
+                }
+            }
+
+            @include media-breakpoint-down(md) {
+                padding: 1rem $content-padding;
+
+                h2.g-title {
+                    font-size: 2rem;
+                }
+
+                p {
+                    font-size: 1rem;
+                }
+            }
+        }
+    }
+
+    #g-mainbar {
+        text-align: center;
+    }
+
+    #g-footer {
+        .genesis-content {
+            // To Top
+            .g-totop {
+                text-align: center;
+            }
+        }
+    }
+}

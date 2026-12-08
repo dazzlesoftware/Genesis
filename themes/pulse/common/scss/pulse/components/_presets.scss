@@ -1,0 +1,32 @@
+// Particle style presets (Light, Dark, Accent: genesis-core/_presets.scss) on Pulse components.
+// Pulse colours its sections, cards and buttons through its own tokens, so the preset's text
+// colour never reached them: muted subtitles stayed grey on the Accent surface (1.3:1). Inside a
+// preset surface the tokens follow the preset; card and panel fills become a tint of the surface,
+// so the preset's text colour stays on that surface.
+.g-style-appearance-light,
+.g-style-appearance-dark,
+.g-style-appearance-accent {
+    --pulse-text: var(--g-preset-text);
+    --pulse-border: var(--g-preset-rule);
+    --pulse-hover-bg: var(--g-preset-row-hover);
+    --pulse-surface-bg: var(--g-preset-stripe);
+    --pulse-card-bg: var(--g-preset-stripe);
+    --pulse-chip-bg: var(--g-preset-row-hover);
+    --pulse-link: var(--g-preset-link);
+    --pulse-link-hover: var(--g-preset-link-hover);
+    --pulse-focus: var(--g-preset-link);
+    --pulse-accent: var(--g-preset-link);
+}
+
+.g-style-appearance-light {
+    --pulse-muted: var(--g-light-muted);
+}
+
+.g-style-appearance-dark {
+    --pulse-muted: var(--g-dark-muted);
+}
+
+// No muted shade keeps 4.5:1 on every accent: the text colour.
+.g-style-appearance-accent {
+    --pulse-muted: var(--g-preset-text);
+}

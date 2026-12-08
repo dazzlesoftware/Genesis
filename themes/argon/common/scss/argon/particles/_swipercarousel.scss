@@ -1,0 +1,237 @@
+.g-swipercarousel {
+    color: #eceeef;
+
+    // The original Argon hero is a shallow, cropped stage. Do not allow the
+    // intrinsic 16:9 header artwork (or its lazy-load timing) to set the
+    // carousel height.
+    .swiper-wrapper,
+    .swiper-slide,
+    .g-swipercarousel-item,
+    .g-swipercarousel-item-wrapper {
+        height: clamp(34rem, 27vw, 64rem);
+    }
+
+    .g-swipercarousel-item-wrapper,
+    .g-swipercarousel-item-img {
+        position: relative;
+    }
+
+    .g-swipercarousel-item-img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        &::after {
+            position: absolute;
+            content: "";
+            inset: 0;
+        }
+    }
+
+    .g-swipercarousel-item-content-container {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        transform-style: preserve-3d;
+
+
+        @include media-breakpoint-up(xl) {
+            width: $breakpoints-large-desktop-container;
+        }
+
+        @include media-breakpoint-only(lg) {
+            width: $breakpoints-desktop-container;
+        }
+
+        @include media-breakpoint-only(md) {
+            width: ($breakpoints-tablet-container - 8rem);
+        }
+
+        @include media-breakpoint-only(sm) {
+            width: $breakpoints-large-mobile-container;
+        }
+
+        @include media-breakpoint-down(sm) {
+            width: 100%;
+        }
+    }
+
+    .g-swipercarousel-item-content-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+
+        @include media-breakpoint-only(lg) {
+            padding-top: 2.5rem;
+        }
+    }
+
+    .g-swipercarousel-item-content {
+        margin: ($content-margin * 2) $content-margin $content-margin;
+        padding: $content-padding;
+        text-align: center;
+
+        @include media-breakpoint-only(md) {
+            padding-top: 2.5rem;
+        }
+    }
+
+    .g-swipercarousel-item-title {
+        font-family: get-font-family($font-family-default);
+        font-size: 3.5rem;
+        line-height: 4rem;
+        font-weight: $font-weight-medium;
+        margin: ($content-margin * 2) ($content-margin * 2) $content-margin;
+
+        @include media-breakpoint-only(lg) {
+            font-size: 3rem;
+            line-height: 3.875rem;
+        }
+
+        @include media-breakpoint-only(md) {
+            margin-top: ($content-margin * 5);
+            font-size: 2rem;
+            line-height: 2.875rem;
+        }
+
+        @include media-breakpoint-down(md) {
+            margin-top: 0;
+            font-size: 1.5rem;
+            line-height: 2rem;
+        }
+    }
+
+    .g-swipercarousel-item-desc {
+        margin: 0 0 $content-margin;
+        padding-bottom: $content-padding * 1.5;
+        font-size: 1.5rem;
+        line-height: $core-line-height - 0.5;
+        font-weight: $font-weight-light;
+
+        @include media-breakpoint-only(lg) {
+            font-size: 1rem;
+            line-height: 1.875rem;
+        }
+
+        @include media-breakpoint-only(md) {
+            padding-bottom: 0;
+        }
+
+        @include media-breakpoint-down(md) {
+            display: none;
+        }
+    }
+
+    .g-swipercarousel-item-button {
+        @include media-breakpoint-only(md) {
+            padding: 1rem 2.625rem;
+            font-size: $core-font-size - 0.4;
+        }
+
+        @include media-breakpoint-down(md) {
+            display: none;
+        }
+    }
+
+    .swiper-navigation {
+        .swiper-button-prev,
+        .swiper-button-next {
+            top: 50%;
+            width: 42px;
+            height: 42px;
+            color: $white;
+            border: 1px solid $white;
+            border-radius: 50%;
+            transition: all 0.3s;
+
+            &:hover {
+                background: rgba($white, 0.2);
+                border-color: transparent;
+            }
+        }
+
+        .swiper-button-prev {
+            left: 3rem;
+        }
+
+        .swiper-button-next {
+            right: 3rem;
+        }
+    }
+
+    .swiper-pagination {
+        bottom: 1.25rem;
+
+        @include media-breakpoint-only(lg) {
+            bottom: 1.25rem;
+        }
+
+        @include media-breakpoint-only(md) {
+            bottom: 1rem;
+        }
+
+        @include media-breakpoint-down(md) {
+            bottom: 0.5rem;
+        }
+    }
+
+    // A 24px target (WCAG 2.2, 2.5.8) around the 10px dot: the transparent border is part of the button,
+    // the colour stays in the padding box.
+    .swiper-pagination-bullet {
+        box-sizing: border-box;
+        width: 1.5rem;
+        height: 1.5rem;
+        border: 0.4375rem solid transparent;
+        background-clip: padding-box;
+        // The transparent borders space the dots now (14px apart).
+        margin: 0 !important;
+        background-color: $base-text-color;
+        opacity: 0.75;
+        transition: all 0.2s;
+
+        &.swiper-pagination-bullet-active,
+        &:hover {
+            background-color: $white;
+            opacity: 1;
+        }
+    }
+
+    @include media-breakpoint-only(md) {
+        .swiper-wrapper,
+        .swiper-slide,
+        .g-swipercarousel-item,
+        .g-swipercarousel-item-wrapper {
+            height: 30rem;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        .swiper-wrapper,
+        .swiper-slide,
+        .g-swipercarousel-item,
+        .g-swipercarousel-item-wrapper {
+            height: 24rem;
+        }
+    }
+
+    &.has-color-overlay {
+        .swiper-slide:nth-child(even) .g-swipercarousel-item-img::after {
+            background: linear-gradient(40deg, $accent-color-1, $accent-color-2);
+            opacity: 0.9;
+        }
+
+        .swiper-slide:nth-child(odd) .g-swipercarousel-item-img::after {
+            background: linear-gradient(140deg, $accent-color-2, $accent-color-1);
+            opacity: 0.9;
+        }
+    }
+}

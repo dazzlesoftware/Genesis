@@ -1,0 +1,261 @@
+#g-mainbar {
+    a {
+        color: $black;
+        &:hover {
+            color: $accent-color-1;
+        }
+    }
+	.fp-mainbar-tab {
+		position: relative;
+		.g-title {
+			position: absolute;
+			z-index: 11;
+			margin: 1rem;
+			@include media-breakpoint-down(sm) {
+				font-size: 0.7rem;
+				margin: 1.25rem 1rem;
+			}
+			.g-style-preset2 &, .g-style-preset4 &, .g-style-preset6 & {
+				@include media-breakpoint-down(sm) {
+					display: none;
+				}
+			}
+		}
+	}
+	.fp-mainright-tab, .fp-promoted-news {
+		.g-small {
+			display: block;
+			margin: 0.75rem 0;
+		}
+		hr {
+			margin: 0.5rem 0;
+		}
+	}
+	.g-roksprocket-headlines-style-2, .fp-side-notes {
+		.g-infolist .g-infolist-item-title {
+			.g-style-preset2 &, .g-style-preset4 &, .g-style-preset6 & {
+				@include media-breakpoint-only(md) {
+					font-size: 0.85rem;
+				}
+			}
+		}
+	}
+}
+
+.fp-mainbar-tab {
+    .g-contenttabs-container {
+	border: 1px solid rgba(136, 136, 136, 0.25);
+	overflow: hidden;
+    }
+    .g-contenttabs-content-wrapper-container {
+	padding: 0;
+		.g-contenttabs-content {
+			display: block;
+		}
+    }
+    ul.g-contenttabs-tab-wrapper-container {
+	padding: 1rem !important;
+	text-align: right;
+	display: block;
+	border-bottom: 1px solid #ddd;
+	background: #f5f5f5;
+	margin: 0;
+
+	> li {
+		float: none;
+		display: inline-block;
+		a {
+			color: #888888
+		}
+	}
+	.g-contenttabs-tab-title {
+		padding: 0 0.5rem;
+		font-family: get-font-family($font-family-title);
+		font-weight: $font-weight-bold;
+		font-size: 0.85rem;
+		line-height: 1.5;
+		&:hover {
+			background: transparent;
+		}
+	    }
+
+        .ui-tabs-active.ui-state-active {
+            .g-contenttabs-tab-title {
+			background: transparent;
+			border: none;
+			color: #000;
+			cursor: pointer;
+		}
+	}
+	}
+}
+
+.fp-promoted-news {
+	ul.g-contenttabs-tab-wrapper-container {
+		> li {
+			margin-right: 5px;
+		}
+		.g-contenttabs-tab-title {
+			background: #eee;
+			color: #888888;
+		    padding: 0.25rem 0.5rem;
+		    font-weight: 700;
+		    font-size: 0.75rem;
+		    line-height: 1.5;
+		}
+	.ui-tabs-active.ui-state-active {
+           .g-contenttabs-tab-title {
+			    background: $accent-color-1;
+			    border: none;
+			    color: #fff;
+			    cursor: pointer;
+			}
+		}
+	}
+}
+
+.fp-side-notes {
+    // Make the complete black block the positioning context. This keeps the
+    // stacked controls corner-to-corner at every viewport width.
+    position: relative;
+
+    > .genesis-content {
+        // The black box is the particle content, not the surrounding grid
+        // block. Anchor to its visible top-right corner.
+        position: relative;
+    }
+
+    .g-swipercarousel-headlines {
+	position: static;
+	.headlines-badge {
+		span {
+			margin: 0.6rem;
+			padding: 0 !important;
+			border-bottom: 2px solid;
+			font-size: 0.85rem;
+		}
+	}
+		.headlines-container {
+			.g-swipercarousel {
+				&.swiper,
+				.swiper {
+					width: 100%;
+					position: static;
+					overflow: hidden;
+
+				.swiper-slide {
+                        line-height: 1.2em;
+                        font-size: 1.2em;
+                        padding: 10px 25px 10px 10px;
+                        @include media-breakpoint-only(lg) {
+                            padding: 10px 15px 10px 10px;
+                        }
+                        @include media-breakpoint-only(md) {
+                            padding: 10px 15px 10px 10px;
+                        }
+				}
+			}
+			.g-headlines-desc {
+				font-size: 0.875rem;
+			}
+                .swiper-navigation {
+                    // The Swiper is below the badge; return its controls to the
+                    // top-right corner of the complete Side Notes panel.
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    width: 30px;
+                    height: 60px;
+                    transform: none;
+
+                    div, button {
+                        top: auto;
+                        display: block;
+                        font-weight: bold;
+                        position: absolute;
+                        right: 0;
+                        left: auto;
+                        bottom: auto;
+                        margin: 0;
+                        padding: 0;
+                        border-radius: 0;
+                        color: #fff;
+                        background: $accent-color-1;
+                        opacity: 1;
+                        box-shadow: none;
+                        width: 30px;
+                        height: 30px;
+                        line-height: 30px;
+                        font-size: 1.75rem;
+                        -webkit-transition: background 0.25s ease;
+                        -moz-transition: background 0.25s ease;
+                        transition: background 0.25s ease;
+                        &:before {
+                            font-family: FontAwesome;
+                            position: static;
+                            line-height: 30px;
+                        }
+                        &:hover {
+	background: lighten($accent-color-1, 15%);
+                        }
+                        &.swiper-button-next {
+                            top: 0;
+                            &:before {
+                                content: "\f106";
+                            }
+                        }
+                        &.swiper-button-prev {
+                            top: 30px;
+                            margin-right: 0;
+                            &:before {
+                                content: "\f107";
+                            }
+                        }
+                        span, .fa {
+                            display: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media print {
+	#g-main {
+		background: #fff !important;
+		color: #000 !important;
+	}
+}
+
+@media all and (max-width: #{$breakpoints-mobile-menu-breakpoint - 0.062}) {
+    .fp-home-content > .container > .row > [class*="col-"] {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .fp-mainbar-tab .g-infolist-item,
+    .fp-promoted-news .g-infolist-item {
+        display: block;
+    }
+    .fp-mainbar-tab .g-infolist-item-img,
+    .fp-promoted-news .g-infolist-item-img {
+        float: none;
+        width: 100% !important;
+        max-width: none;
+        min-height: 12rem;
+        margin: 0 0 1rem 0;
+    }
+    .fp-mainbar-tab .g-infolist-item-text,
+    .fp-promoted-news .g-infolist-item-text { width: 100%; padding: 0; }
+
+    .fp-side-notes,
+    .fp-promoted-news { flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important; }
+
+    .fp-standard-content > .container > .row > [class*="col-"] {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}

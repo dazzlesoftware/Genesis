@@ -1,0 +1,2 @@
+# Shared blueprints that use platform field types (known issue, see docs/testing/KNOWN_ISSUES.md).
+# This list may only shrink.

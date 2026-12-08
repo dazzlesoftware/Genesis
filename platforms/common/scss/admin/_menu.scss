@@ -1,0 +1,695 @@
+// Submenu Ratio Height
+$submenu-ratio:                 60px;
+
+[data-genesis-container] { //wrapper
+
+#menu-editor {
+    .parent-indicator {
+        &:before {
+            font-family: "Font Awesome 7 Free", "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Free";
+            font-weight: 900;
+            vertical-align: middle;
+            display: inline-block;
+        }
+    }
+
+    .config-cog {
+        opacity: 0;
+        position: absolute;
+        transition: opacity 0.2s;
+        @include media-breakpoint-down(lg) {
+            opacity: 1;
+        }
+    }
+
+    li {
+        &:hover {
+            .config-cog {
+                opacity: 1;
+            }
+        }
+
+        .menu-item {
+            display: inline-block;
+            // The title is an inline-block, so a link underline only shows under the
+            // whitespace before the parent indicator (a stray "_").
+            text-decoration: none;
+
+            &.menu-item-back {
+                display: block;
+            }
+
+            .title {
+                font-size: 1rem;
+            }
+
+            .badge {
+                background-color: #aaa;
+                color: $white;
+                margin-left: 0.5em;
+                font-size: 0.6rem;
+            }
+
+            .menu-item-content {
+                display: inline-block;
+                vertical-align: top;
+
+                .menu-item-subtitle {
+                    @extend .font-small;
+                    display: block;
+                    opacity: 0.8;
+                }
+            }
+        }
+
+        &[data-mm-original-type] .fa-hand-stop-o {
+            display: none;
+        }
+    }
+
+    .card.full-width {
+        margin: $content-margin 0;
+    }
+
+    .g-menu-item-disabled {
+        @include stripes-background(#ccc);
+
+        &:hover, &.active {
+            @include stripes-background($tertiary-accent);
+        }
+    }
+}
+
+.menu-header {
+    h2 {
+        display: inline-block;
+        margin-right: 1rem;
+    }
+
+    .menu-select-wrap {
+        width: auto;
+        display: inline-block;
+        vertical-align: middle;
+        margin-bottom: 0.5rem;
+    }
+
+    .menu-select-wrap select {
+        padding: 6px 2rem 6px 12px;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        background-image: none;
+        -webkit-appearance: none;
+        position: relative;
+        z-index: 2;
+        -moz-appearance: none;
+        margin-bottom: 0;
+        font-weight: 500;
+    }
+
+    .menu-select-wrap select:focus {
+        outline: none;
+    }
+
+}
+
+.genesis-mm-particles-picker {
+    // Kept as the item-template registry; additions now start from the
+    // compact + slot in the menu itself instead of drag handles.
+    display: none;
+
+    ul {
+        margin-bottom: 0;
+
+        li {
+            display: inline-block;
+            margin: 0;
+
+            i {
+                opacity: 0.5;
+            }
+
+            .config-cog {
+                display: none;
+            }
+        }
+    }
+}
+
+.menu-selector-bar {
+    margin: $content-margin 0;
+    padding: 4px 28px 4px 4px;
+    background: var(--g-admin-surface);
+    border: 1px solid var(--g-admin-border);
+    border-radius: $core-border-radius;
+    position: relative;
+}
+
+.global-menu-settings {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--g-admin-text);
+}
+
+.menu-selector {
+    min-height: 3.25rem;
+    align-items: stretch;
+
+    li {
+        position: relative;
+        margin: 3px;
+        background: var(--g-admin-surface-subtle);
+        border: 1px solid var(--g-admin-border);
+        color: var(--g-admin-text);
+        display: flex;
+        align-items: center;
+        cursor: move;
+        transition: background-color 0.1s ease-out;
+
+        .parent-indicator {
+            &:before {
+                content: $fa-chevron-down;
+            }
+        }
+
+        a {
+            display: inline-block;
+            color: var(--g-admin-text);
+        }
+
+        .menu-item {
+            margin: 0;
+            padding: $content-padding;
+            font-size: $core-font-size + 0.1;
+            @include media-breakpoint-down(md) {
+                font-size: $core-font-size;
+                padding: $content-padding $content-padding - 0.2;
+            }
+        }
+
+        .config-cog {
+            top: 4px;
+            right: $content-padding - 0.2;
+        }
+
+        &:hover, &.active {
+            background: $tertiary-accent;
+            border-color: transparent;
+            a, span {
+                color: $white;
+            }
+        }
+
+        &.placeholder {
+            margin: 3px -1px;
+            border-color: var(--g-admin-text);
+        }
+    }
+
+    > .placeholder.in-between {
+        min-width: 3rem;
+    }
+
+    .menu-root-dropzone {
+        width: 3rem;
+        min-width: 3rem;
+        min-height: 2.75rem;
+        margin: 3px;
+        padding: 0;
+        border: 1px dashed var(--g-admin-border-emphasis);
+        background: transparent;
+        color: var(--g-admin-text-subtle);
+        cursor: default;
+
+        > button {
+            appearance: none;
+            width: 100%;
+            height: 100%;
+            min-height: 2.65rem;
+            padding: 0.35rem;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        span {
+            font-size: 1.4rem;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        &:hover {
+            border-color: $tertiary-accent;
+            background: rgba($tertiary-accent, 0.08);
+            color: var(--g-admin-link-alt);
+        }
+    }
+
+    .menu-item-remove {
+        appearance: none;
+        position: absolute;
+        top: 4px;
+        right: 2.25rem;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        padding: 0 0.25rem;
+        opacity: 0.7;
+        cursor: pointer;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    .parent-indicator {
+        font-size: $core-font-size - 0.4;
+        margin-left: 0.2rem;
+        display: inline-block;
+        vertical-align: middle;
+    }
+}
+
+.menu-add-dialog {
+    min-width: 20rem;
+
+    h2 {
+        margin: 0 0 1rem;
+    }
+}
+
+.menu-add-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(8rem, 1fr));
+    gap: 0.75rem;
+}
+
+.menu-add-choice {
+    min-height: 6rem;
+    border: 1px solid var(--g-admin-border);
+    border-radius: $core-border-radius;
+    background: var(--g-admin-surface);
+    color: var(--g-admin-text);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    i {
+        font-size: 1.4rem;
+    }
+
+    &:hover {
+        border-color: $tertiary-accent;
+        color: var(--g-admin-link-alt);
+    }
+}
+
+.column-container {
+    position: relative;
+    .add-column {
+        position: absolute;
+        right: 5px;
+        bottom: 18px;
+        cursor: pointer;
+        padding: 5px;
+        font-size: $core-font-size + 0.2;
+        color: var(--g-admin-text-soft);
+        transition: color 0.2s;
+        &:hover {
+            color: var(--g-admin-text);
+        }
+    }
+}
+
+.submenu-selector {
+    border: 6px solid var(--g-admin-surface);
+    box-shadow: 0 0 0 1px var(--g-admin-border);
+    border-radius: $core-border-radius;
+    color: var(--g-admin-text);
+    background-color: var(--g-admin-surface);
+
+    &.moving .col .submenu-reorder {
+        display: none;
+    }
+
+    .col {
+        position: relative;
+        padding-bottom: $submenu-ratio;
+        background: var(--g-admin-navbar-bg);
+        .submenu-reorder {
+            position: absolute;
+            background: var(--g-admin-navbar-bg);
+            bottom: $submenu-ratio - 20;
+            width: 50px;
+            vertical-align: middle;
+            line-height: 22px;
+            text-align: center;
+            z-index: 5;
+            color: var(--g-admin-text);
+            font-family: "Font Awesome 7 Free", "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Free";
+            font-weight: 900;
+            border-radius: 0 0 $core-border-radius $core-border-radius;
+            left: 50%;
+            margin-left: -25px;
+            cursor: ew-resize;
+            opacity: 0;
+
+            @include media-breakpoint-down(lg) {
+                opacity: 1;
+            }
+        }
+
+        .submenu-level {
+            position: absolute;
+            font-size: 0.8rem;
+            font-weight: bold;
+            bottom: 60px;
+            z-index: 5;
+            right: 6px;
+            text-align: center;
+            background-color: $tertiary-accent;
+            color: $white;
+            padding: 2px 6px;
+            border-radius: 3px 0 0 0;
+        }
+
+        &:hover {
+            .submenu-reorder {
+                opacity: 1;
+            }
+        }
+
+        &:last-child {
+            .submenu-column {
+                margin-right: 0;
+                min-height: 55px;
+                &:after {
+                    display: none;
+                }
+
+                .submenu-items:after {
+                    right: 0;
+                }
+            }
+
+            .submenu-level {
+                right: 0;
+            }
+        }
+
+        &:only-child {
+            &:hover &:before, .submenu-ratio .percentage, .submenu-reorder {
+                display: none;
+            }
+        }
+    }
+    .submenu-column {
+        margin-right: 6px;
+        background: var(--g-admin-navbar-bg);
+        &:after {
+            content: "";
+            top: -1px;
+            bottom: $submenu-ratio - 1;
+            width: 6px;
+            background: var(--g-admin-surface);
+            position: absolute;
+            right: 1px;
+            cursor: col-resize;
+            z-index: 10;
+            border: 1px solid var(--g-admin-surface);
+        }
+    }
+    &:hover .submenu-column:after {
+        background: #00baaa;
+    }
+    .submenu-items {
+        list-style: none;
+        margin: 0;
+        padding: $content-padding 0 ($content-padding + 0.6rem);
+        position: relative;
+
+        .submenu-add-slot {
+            background: transparent;
+            cursor: default;
+            padding: 0.3rem $content-padding;
+
+            button {
+                align-items: center;
+                background: transparent;
+                border: 1px dashed var(--g-admin-border-emphasis);
+                color: var(--g-admin-text-muted);
+                cursor: pointer;
+                display: flex;
+                justify-content: center;
+                min-height: 2rem;
+                width: 100%;
+            }
+
+            &:hover {
+                background: transparent;
+
+                button {
+                    border-color: $tertiary-accent;
+                    color: var(--g-admin-link-alt);
+                }
+            }
+        }
+        &:after {
+            margin-right: 6px;
+        }
+        li {
+            color: var(--g-admin-text);
+            cursor: pointer;
+            position: relative;
+            a {
+                display: block;
+                color: var(--g-admin-text);
+            }
+            .menu-item {
+                padding: $content-padding / 2 $content-padding;
+                display: block;
+                .fa-chevron-left {
+                    font-size: $core-font-size - 0.2;
+                }
+            }
+            .config-cog {
+                right: $content-padding - 0.2;
+                top: 50%;
+                margin-top: -12px;
+            }
+            .parent-indicator {
+                &:before {
+                    content: $fa-chevron-right;
+                    font-size: $core-font-size - 0.2;
+                    line-height: $core-line-height + 0.5;
+                    margin-right: 10px;
+                }
+            }
+            &:hover, &.active, .active {
+                background: $tertiary-accent;
+                cursor: move;
+                a, span {
+                    color: $white;
+                }
+
+                &:not([data-mm-id]) {
+                    cursor: pointer;
+                }
+            }
+
+            &.placeholder {
+                margin: -1px 0;
+                border: 1px solid var(--g-admin-text);
+            }
+        }
+
+        &:empty {
+            position: absolute !important;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            display: block;
+            background: var(--g-admin-surface-subtle);
+
+            + .submenu-reorder {
+                background: var(--g-admin-surface-subtle);
+            }
+
+            &:before {
+                content: "Drop menu items here";
+                position: absolute;
+                top: 50%;
+                margin-top: -40px;
+                line-height: 1rem;
+                text-align: center;
+                color: var(--g-admin-text-faint);
+                width: 100%;
+            }
+
+            &:after {
+                content: $fa-times-circle;
+                font-family: "Font Awesome 7 Free", "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 5 Free";
+                font-weight: 900;
+                font-size: 1.5rem;
+                position: absolute;
+                top: 0;
+                right: 6px;
+                opacity: 0.5;
+                width: 36px;
+                height: 36px;
+                transition: opacity 0.2s ease-in-out;
+                margin: 0 !important;
+                text-align: center;
+                cursor: pointer;
+            }
+
+            &:hover:after {
+                opacity: 1;
+            }
+        }
+
+        &:has(> .submenu-add-slot:only-child) {
+            min-height: 3.2rem;
+        }
+    }
+
+    &.moving {
+        .submenu-column:after {
+            background-color: var(--g-admin-surface);
+        }
+    }
+
+    > .placeholder {
+        border: 1px solid var(--g-admin-text);
+        margin: 0 3px 0 -5px;
+        z-index: 10;
+    }
+}
+
+.submenu-ratio {
+    background: var(--g-admin-surface);
+    text-align: center;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: $submenu-ratio;
+
+    .percentage {
+        font-size: 20px;
+        font-weight: 400;
+        line-height: $submenu-ratio;
+        display: inline-block;
+        margin-top: 5px;
+
+        input {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            text-align: right;
+            width: 40px;
+            display: inline-block;
+            font-size: 20px;
+            height: inherit;
+            background: none;
+        }
+    }
+    i {
+        position: absolute;
+        @extend %vertical-align;
+        right: 1rem;
+        font-size: $core-font-size + 0.5;
+        cursor: pointer;
+    }
+}
+
+// Modal style for Module / Particles
+.menu-editor-particles, .menu-editor-modules {
+    ul:last-child {
+        margin: 0;
+    }
+
+    .module-infos {
+        position: absolute;
+        top: 0;
+        right: 7px;
+        color: var(--g-admin-text-faint);
+
+        .g-tooltip-right:before {
+            right: 0.1rem;
+        }
+    }
+
+    [data-lm-blocktype], [data-mm-module] {
+        display: inline-block;
+        margin: 0.3em;
+        cursor: pointer;
+
+        &.hidden {
+            display: none;
+        }
+
+        &.selected {
+            box-shadow: 0 0 0 2px var(--g-admin-surface), 0 0 0 4px var(--g-admin-text);
+        }
+    }
+
+    [data-lm-blocktype] {
+        color: $white;
+    }
+
+    .modules-wrapper {
+        max-height: 400px;
+        overflow: auto;
+    }
+
+    [data-mm-module] {
+        text-align: left;
+        color: var(--g-admin-text);
+        background-color: var(--g-admin-surface-subtle);
+        padding: $content-padding / 2;
+        width: 47%;
+        min-height: 100px;
+        vertical-align: middle;
+        position: relative;
+
+        .module-wrapper {
+            top: 50%;
+            left: $content-padding / 2;
+            position: absolute;
+            transform: translate(0, -50%);
+        }
+    }
+
+    [data-lm-blocktype="spacer"] {
+        color: var(--g-admin-text-muted);
+    }
+
+    .search input {
+        width: 100% !important;
+    }
+}
+
+.menu-editor-modules {
+    ul {
+        display: table;
+        width: 100%;
+    }
+    .sub-title {
+        margin: 0;
+        display: block;
+        color: var(--g-admin-text-soft);
+    }
+}
+
+}// end wrapper

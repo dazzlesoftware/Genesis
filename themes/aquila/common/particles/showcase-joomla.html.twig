@@ -1,0 +1,46 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, true) %}
+{% set categories = genesis.content.categories(articles) %}
+
+{% for article in articles %}
+    {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+        {% if article.images.image_intro and display.image.enabled == 'intro' %}
+            {% set article_image = article.images.image_intro %}
+        {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+            {% set article_image = article.images.image_fulltext %}
+        {% endif %}
+    {% endif %}
+        <div class="swiper-slide">
+            <div class="slide">
+                <div class="g-showcase-content">
+                    {% if display.category.enabled %}
+                        <span class="g-showcase-title">
+                        {% for item in categories %}
+                            {{ item.title }}
+                            {% if not loop.last %},
+                            {% endif %}
+                        {% endfor %}
+                        </span>
+                    {% endif %}
+                    {% if display.title.enabled and article.title %}
+                        <h1 class="g-showcase-main-title">
+                             {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+                        </h1>
+                    {% endif %}
+                    {% if display.text.type != '' %}
+                        <p class="g-showcase-description">
+                            {% set article_text = display.text.type == 'intro' ? article.introtext: article.text %}
+                            {{ article_text|truncate_text(display.text.limit)|raw }}
+                        </p>
+                    {% endif %}
+                </div>
+                {% if display.image.enabled and article_image %}
+                    <div class="g-showcase-image">
+                        <img src="{{ url(article_image)|e }}" alt="{{ article.title }}">
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+{% endfor %}

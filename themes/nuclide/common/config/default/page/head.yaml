@@ -1,0 +1,18 @@
+meta: {  }
+head_bottom: ''
+atoms:
+  -
+    type: assets
+    title: 'Custom CSS / JS'
+    attributes:
+      enabled: '1'
+      css: {  }
+      javascript: {  }
+  -
+    type: frameworks
+    title: 'JavaScript Frameworks'
+    attributes:
+      enabled: '1'
+      bootstrap5:
+        enabled: '1'
+    id: frameworks-bootstrap5

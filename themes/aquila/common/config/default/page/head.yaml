@@ -1,0 +1,14 @@
+meta: {  }
+head_bottom: ''
+atoms:
+  -
+    type: frameworks
+    title: 'JavaScript Frameworks'
+    attributes:
+      enabled: '1'
+      bootstrap5:
+        enabled: '1'
+      mootools:
+        enabled: '0'
+        more: '0'
+    id: frameworks-1582

@@ -1,0 +1,21 @@
+#g-header {
+    position: relative;
+    color: $header-text-color;
+    background: $header-background;
+    overflow: hidden;
+    .row {
+        align-items: center;
+    }
+    .g-simplecontent-item-content-title {
+        color: $black;
+        line-height: $core-line-height - 0.3;
+        @include responsive-font($responsive-font-size + 1.8, $core-font-size, false, false);
+    }
+}
+
+@media print {
+    #g-header, #g-header {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}

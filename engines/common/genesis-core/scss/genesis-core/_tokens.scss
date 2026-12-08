@@ -1,0 +1,245 @@
+// Genesis design tokens: the CSS custom properties particle styles and presets refer to.
+//
+// See docs/architecture/particle-design-system.md ("Design tokens"). Compiled per outline (through
+// genesis-core-responsive.scss), so the tokens follow the outline's Styles: the accent is
+// `accent.color-1` (or `accent.primary`, Pulse), the text colour `base.text-color`. Themes
+// without those settings fall back to Bootstrap's own variables.
+//
+// Most tokens point at Bootstrap 5.3 variables (--bs-body-bg, --bs-border-color...), which
+// Bootstrap switches for [data-bs-theme="dark"]: tokens follow the colour mode without
+// component-specific colours. The fixed palettes (--g-light-*, --g-dark-*) are for the Light
+// and Dark presets, which keep their look in either mode.
+//
+// Nothing here has a selector more specific than :root / [data-bs-theme], and no !important:
+// a theme overrides any token by redefining it.
+
+// The first colour variable that exists and is a colour.
+@function genesis-token-color($names, $fallback: null, $opaque: false) {
+    $globals: get-genesis-token-globals();
+    @each $name in $names {
+        $value: map-get($globals, $name);
+        @if type-of($value) == color and (not $opaque or alpha($value) == 1) {
+            @return $value;
+        }
+    }
+    @return $fallback;
+}
+
+// scssphp cannot read a global by a computed name: the candidates are listed here.
+@function get-genesis-token-globals() {
+    $map: ();
+    @if global-variable-exists(accent-color-1) { $map: map-merge($map, (accent-color-1: $accent-color-1)); }
+    @if global-variable-exists(accent-primary) { $map: map-merge($map, (accent-primary: $accent-primary)); }
+    @if global-variable-exists(accent-color-2) { $map: map-merge($map, (accent-color-2: $accent-color-2)); }
+    @if global-variable-exists(accent-secondary) { $map: map-merge($map, (accent-secondary: $accent-secondary)); }
+    @if global-variable-exists(base-text-color) { $map: map-merge($map, (base-text-color: $base-text-color)); }
+    @if global-variable-exists(light-text-color) { $map: map-merge($map, (light-text-color: $light-text-color)); }
+    @if global-variable-exists(base-background) { $map: map-merge($map, (base-background: $base-background)); }
+    @if global-variable-exists(main-background) { $map: map-merge($map, (main-background: $main-background)); }
+    @if global-variable-exists(body-background) { $map: map-merge($map, (body-background: $body-background)); }
+    @return $map;
+}
+
+// $color darkened (or lightened) in 5 % steps until it has $ratio contrast on $background.
+@function genesis-token-readable($color, $background, $ratio: 4.5) {
+    $step: if(luminance($background) > .5, #000000, #ffffff);
+    $result: genesis-token-toward($color, $background, $step, $ratio);
+    // A mid-tone background (#6c9ec6) may never reach the ratio in that direction: try the other.
+    @if contrast-ratio($background, $result) < $ratio {
+        $other: genesis-token-toward($color, $background, if($step == #000000, #ffffff, #000000), $ratio);
+        @if contrast-ratio($background, $other) > contrast-ratio($background, $result) {
+            $result: $other;
+        }
+    }
+    @return $result;
+}
+
+// $color mixed with $step in 5 % steps until it has $ratio contrast on $background (or is $step).
+@function genesis-token-toward($color, $background, $step, $ratio) {
+    $result: $color;
+    $i: 0;
+    @while contrast-ratio($background, $result) < $ratio and $i < 20 {
+        $i: $i + 1;
+        $result: mix($step, $color, $i * 5%);
+    }
+    @return $result;
+}
+
+// The text colour on a fill: white when it has 4.5:1, otherwise a dark grey.
+@function genesis-token-on($fill) {
+    @return if(contrast-ratio($fill, #ffffff) >= 4.5, #ffffff, #212529);
+}
+
+$genesis-token-accent: genesis-token-color((accent-color-1, accent-primary));
+$genesis-token-secondary: genesis-token-color((accent-color-2, accent-secondary));
+$genesis-token-text: genesis-token-color((base-text-color, light-text-color));
+
+$genesis-token-dark-surface: #1c1f24 !default;
+$genesis-token-dark-surface-hover: #262a31 !default;
+$genesis-token-dark-text: #e6e8eb !default;
+$genesis-token-dark-heading: #ffffff !default;
+$genesis-token-dark-muted: #aeb4bd !default;
+$genesis-token-dark-border: #3a3f47 !default;
+$genesis-token-light-surface: #ffffff !default;
+$genesis-token-light-surface-hover: #f3f4f6 !default;
+$genesis-token-light-text: #33373d !default;
+$genesis-token-light-heading: #16181b !default;
+$genesis-token-light-muted: #5f6670 !default;
+$genesis-token-light-border: #dee2e6 !default;
+// The backgrounds accent text is measured against: theme pages and sections are often a light
+// grey (#e8e8e8) or a dark grey lighter than the dark surface (#272a2f), not white or #1c1f24.
+$genesis-token-light-reference: #e4e6e9 !default;
+$genesis-token-dark-reference: #2e3238 !default;
+// The theme's own page background, when its configuration has one: the base (body) background
+// first, the one behind every section without a background of its own (Apex: white main, black
+// base). A transparent setting is not a background (Firecrest main: rgba(255,255,255,0)).
+$genesis-token-page: genesis-token-color((base-background, body-background, main-background), null, true);
+// Accent text on the page (--g-page-accent-text) is measured against the page: a dark-looking theme
+// without the dark colour mode (Quark, #27292b) needs light accent text, a light grey page a
+// darker one. Against the stricter of the page and the reference of its lightness.
+@function genesis-token-page-reference() {
+    $page: $genesis-token-page;
+    @if not $page {
+        @return $genesis-token-light-reference;
+    }
+    @if luminance($page) < .5 {
+        @return if(luminance($page) > luminance($genesis-token-dark-reference), $page, $genesis-token-dark-reference);
+    }
+    @return if(luminance($page) < luminance($genesis-token-light-reference), $page, $genesis-token-light-reference);
+}
+
+:root,
+[data-bs-theme="light"] {
+    // Brand
+    @if $genesis-token-accent {
+        $hover: mix(#000000, $genesis-token-accent, 15%);
+        --g-color-accent: #{$genesis-token-accent};
+        --g-color-accent-hover: #{$hover};
+        // Readable on white and on light grey pages, raised surfaces and table rows: measured
+        // against white only, it fell to ~4.2:1 on a Card preset and on #e8e8e8 pages.
+        --g-color-accent-text: #{genesis-token-readable($genesis-token-accent, $genesis-token-light-reference)};
+        // Accent text straight on the theme's page (Minimal and Outlined presets: no surface of
+        // their own). Not --g-color-accent-text: raised surfaces stay white in dark-looking themes.
+        // Measured on the page under the accent tint (--g-color-accent-subtle), the Minimal preset's
+        // hover background: on the bare page alone it fell to ~3.9:1 on hover (Valora).
+        --g-page-accent-text: #{genesis-token-readable($genesis-token-accent, mix($genesis-token-accent, genesis-token-page-reference(), 12%))};
+        --g-color-accent-subtle: #{rgba($genesis-token-accent, .12)};
+        --g-color-on-accent: #{genesis-token-on($genesis-token-accent)};
+        --g-color-on-accent-hover: #{genesis-token-on($hover)};
+        --g-dark-accent-text: #{genesis-token-readable($genesis-token-accent, $genesis-token-dark-reference)};
+        --g-light-accent-text: #{genesis-token-readable($genesis-token-accent, $genesis-token-light-reference)};
+        // The accent as a surface under white text (4.5:1 whatever the accent; Accent preset).
+        $solid: genesis-token-readable($genesis-token-accent, #ffffff);
+        --g-color-accent-solid: #{$solid};
+        --g-color-accent-solid-hover: #{mix(#000000, $solid, 15%)};
+    } @else {
+        --g-color-accent: var(--bs-primary);
+        --g-color-accent-hover: var(--bs-primary-text-emphasis);
+        --g-color-accent-text: var(--bs-primary-text-emphasis);
+        --g-page-accent-text: var(--bs-primary-text-emphasis);
+        --g-color-accent-subtle: var(--bs-primary-bg-subtle);
+        --g-color-on-accent: #ffffff;
+        --g-color-on-accent-hover: #ffffff;
+        --g-dark-accent-text: #8fb3ff;
+        --g-light-accent-text: #0a58ca;
+        --g-color-accent-solid: #0a58ca;
+        --g-color-accent-solid-hover: #084298;
+    }
+    --g-color-on-accent-solid: #ffffff;
+    --g-color-secondary: #{if($genesis-token-secondary, $genesis-token-secondary, var(--bs-secondary))};
+    --g-color-success: var(--bs-success);
+    --g-color-info: var(--bs-info);
+    --g-color-warning: var(--bs-warning);
+    --g-color-danger: var(--bs-danger);
+
+    // Surfaces and text (follow the colour mode through Bootstrap)
+    --g-surface: var(--bs-body-bg);
+    --g-surface-raised: var(--bs-body-bg);
+    --g-surface-sunken: var(--bs-tertiary-bg);
+    --g-surface-hover: var(--bs-secondary-bg);
+    --g-text: #{if($genesis-token-text and contrast-ratio(#ffffff, $genesis-token-text) >= 4.5, $genesis-token-text, var(--bs-body-color))};
+    --g-text-heading: var(--bs-heading-color, var(--g-text));
+    --g-text-muted: var(--bs-secondary-color);
+    --g-border-color: var(--bs-border-color);
+    --g-border-color-strong: var(--bs-emphasis-color);
+
+    // Fixed light and dark palettes (Light and Dark presets)
+    --g-light-surface: #{$genesis-token-light-surface};
+    --g-light-surface-hover: #{$genesis-token-light-surface-hover};
+    --g-light-text: #{$genesis-token-light-text};
+    --g-light-heading: #{$genesis-token-light-heading};
+    --g-light-muted: #{$genesis-token-light-muted};
+    --g-light-border: #{$genesis-token-light-border};
+    --g-dark-surface: #{$genesis-token-dark-surface};
+    --g-dark-surface-hover: #{$genesis-token-dark-surface-hover};
+    --g-dark-text: #{$genesis-token-dark-text};
+    --g-dark-heading: #{$genesis-token-dark-heading};
+    --g-dark-muted: #{$genesis-token-dark-muted};
+    --g-dark-border: #{$genesis-token-dark-border};
+
+    // Typography
+    --g-font-body: var(--bs-body-font-family, inherit);
+    --g-font-heading: inherit;
+    --g-font-size-xs: .75rem;
+    --g-font-size-sm: .875rem;
+    --g-font-size-md: 1rem;
+    --g-font-size-lg: 1.25rem;
+    --g-font-size-xl: 1.5rem;
+    --g-font-size-2xl: 2rem;
+    --g-font-weight-light: 300;
+    --g-font-weight-normal: 400;
+    --g-font-weight-medium: 500;
+    --g-font-weight-semibold: 600;
+    --g-font-weight-bold: 700;
+    --g-line-height: var(--bs-body-line-height, 1.5);
+
+    // Spacing (Bootstrap's spacer scale)
+    --g-space-0: 0;
+    --g-space-1: .25rem;
+    --g-space-2: .5rem;
+    --g-space-3: 1rem;
+    --g-space-4: 1.5rem;
+    --g-space-5: 3rem;
+
+    // Shape and depth
+    --g-radius-0: 0;
+    --g-radius-sm: var(--bs-border-radius-sm, .25rem);
+    --g-radius-md: var(--bs-border-radius, .375rem);
+    --g-radius-lg: var(--bs-border-radius-lg, .5rem);
+    --g-radius-xl: var(--bs-border-radius-xl, 1rem);
+    --g-radius-pill: var(--bs-border-radius-pill, 50rem);
+    --g-shadow-none: none;
+    --g-shadow-sm: var(--bs-box-shadow-sm, 0 .125rem .25rem rgba(0, 0, 0, .075));
+    --g-shadow-md: var(--bs-box-shadow, 0 .5rem 1rem rgba(0, 0, 0, .15));
+    --g-shadow-lg: var(--bs-box-shadow-lg, 0 1rem 3rem rgba(0, 0, 0, .175));
+
+    // Motion
+    --g-duration-fast: 150ms;
+    --g-duration-base: 250ms;
+    --g-duration-slow: 400ms;
+    --g-easing: ease-in-out;
+
+    // Breakpoints (for reference in custom CSS; media queries cannot use variables)
+    @if global-variable-exists(grid-breakpoints) {
+        @each $name, $value in $grid-breakpoints {
+            --g-breakpoint-#{$name}: #{$value};
+        }
+    }
+}
+
+// Dark colour mode: the accent text must stay readable on dark surfaces; the raised surface
+// is lighter than the page.
+[data-bs-theme="dark"] {
+    --g-color-accent-text: var(--g-dark-accent-text);
+    --g-page-accent-text: var(--g-dark-accent-text);
+    --g-surface-raised: var(--bs-tertiary-bg);
+    --g-text: var(--bs-body-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --g-duration-fast: 0ms;
+        --g-duration-base: 0ms;
+        --g-duration-slow: 0ms;
+    }
+}

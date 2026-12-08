@@ -1,0 +1,78 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, false) %}
+
+<div class="g-slideshow-slider swiper-wrapper" style="height: {{ particle.height|default('60vh')|css_value }};">
+    {% for article in articles %}
+        {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+            {% if article.images.image_intro and display.image.enabled == 'intro' %}
+                {% set article_image = article.images.image_intro %}
+            {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+                {% set article_image = article.images.image_fulltext %}
+            {% endif %}
+        {% endif %}
+        {% if display.author_image.enabled and article.images.image_intro or article.images.image_fulltext %}
+            {% if article.images.image_intro and display.author_image.enabled == 'intro' %}
+                {% set article_author_image = article.images.image_intro %}
+            {% elseif article.images.image_fulltext and display.author_image.enabled == 'full' %}
+                {% set article_author_image = article.images.image_fulltext %}
+            {% endif %}
+        {% endif %}
+        <div class="swiper-slide {% if particle.overlay == 'enabled' %}overlay{% endif %}" style="background-image: url({{ url(article_image)|css_url|e }}); background-position: center center;">
+            <div class="slide">
+                <h3 class="g-slideshow-top-title ">
+                    {% set cat = article.categories|last %}
+                    {{ cat.title }}
+                </h3>
+                {% if display.title.enabled and article.title %}
+                    <h1 class="g-slideshow-main-title">
+                        {% if display.link.enabled == "enabled" %}
+                        <a href="{{ url(article.route)|e }}" target="{{ display.link.target|default('_self') }}">
+                            {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+                        </a>
+                        {% else %}
+                            {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+                        {% endif %}        
+                    </h1>
+                {% endif %}
+                {% if display.author_image.enabled %}
+                    <span class="g-slideshow-avatar">
+                        <img src="{{ url(article_author_image)|e }}" alt="{{article.created_by_alias}}" title="{{article.created_by_alias}}">
+                    </span>
+                {% endif %}
+          
+                {% if article.created_by_alias %}
+                    <span class="g-slideshow-author">
+                        {{article.created_by_alias}}
+                    </span>
+                {% endif %}
+            </div>
+             
+        </div>
+        
+    {% endfor %}
+</div>
+{# thumbs #}
+{% if particle.thumbs == 'enabled' %}
+    <div class="g-slideshow-thumbs swiper-container gallery-thumbs">
+        <div class="swiper-wrapper">
+            {% for article in articles %}
+                {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+                    {% if article.images.image_intro and display.image.enabled == 'intro' %}
+                        {% set article_image = article.images.image_intro %}
+                    {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+                        {% set article_image = article.images.image_fulltext %}
+                    {% endif %}
+                {% endif %}
+                <div class="swiper-slide" style="background-image: url({{ url(article_image)|css_url|e }});">
+                    <div class="g-slideshow-thumbs-title">
+                        <span>
+                            {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+

@@ -1,0 +1,66 @@
+# OS Generated
+.DS_Store
+ehthumbs.db
+Thumbs.db
+.phpunit.result.cache
+
+# Claude Code (local settings, tasks and worktrees)
+CLAUDE.md
+/.claude/
+
+# Local AI-assisted plans, audits, and working notes
+/local-notes/
+
+# PhpStorm
+.idea
+
+# Composer
+**/vendor/**
+!**/scss/vendor/**
+# OS files inside the SCSS vendor folders too
+**/.DS_Store
+**/Thumbs.db
+
+# Builds
+bin/build/tmp
+bin/build/package
+bin/builder/tmp
+bin/builder/package
+dist
+
+# Tester
+bin/tester/cache
+bin/tester/tests
+
+# Generated platform links
+platforms/*/*/src
+platforms/*/*/assets
+platforms/*/*/engines
+
+# Symbolic links in themes
+themes/*/*/common
+themes/*/*/custom
+
+# Compiled
+**/.sass-cache
+**/*.map
+**/node_modules/*
+platforms/**/cache
+themes/**/cache
+npm-debug.log
+.vscode/launch.json
+sass-convert.sh
+.vscode/settings.json
+.claude/settings.local.json
+
+# Temporary sites of the integration tests
+/tests/.sites/
+/tests/integration/.sites/
+
+# Particle showcase build output (bin/showcase build)
+/tests/.showcase/
+/tests/.showcase-next/
+
+# JavaScript unit test coverage (npm run test:js:coverage)
+/coverage/
+

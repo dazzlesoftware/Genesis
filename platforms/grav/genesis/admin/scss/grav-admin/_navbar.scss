@@ -1,0 +1,19 @@
+[data-genesis-container] {
+    .navbar-block {
+		#navbar {
+			ul {
+			    li:not(.config-select-wrap) {
+			        a {
+			        	@include media-breakpoint-only(lg) {
+			                padding: $content-padding $content-padding - 0.4;
+			                i {
+			            		margin-right: 0.3rem;
+			            	}
+			            }
+			        }
+			    }
+			}
+		}            
+    }
+}
+

@@ -1,0 +1,72 @@
+[data-genesis-container] {
+
+	[data-mode-indicator="production"] {
+		background-color: transparent;
+	}
+
+	#main-header {
+
+		.genesis-content {
+			padding: 0 1.563rem;
+		}
+
+		.dev-mode-toggle {
+			background: darken($grav-accent, 10%);
+
+			a {
+				background: lighten($grav-accent, 15%);
+			}
+		}
+
+		.button-save {
+			@include button-color(darken($grav-accent, 10%), $white); // darker than the accent: white text on a lighter one was below 4.5:1
+		}
+
+		ul {
+			li {
+				a {
+					&:focus {
+						background: darken($grav-accent, 8%);
+					}
+				}
+				&:hover {
+					a {
+						background: darken($grav-accent, 8%);
+					}
+				}
+				&.active {
+					a {
+						background: darken($grav-accent, 15%);
+					}
+				}
+			}
+		}
+
+	}
+
+	#navbar {
+		padding: 0 0.625rem;
+	}
+
+	.inner-header {
+		background-color: $inner-header-bg;
+		color: $inner-header-text;
+	}
+
+	.settings-state {
+		background: $grav-accent;
+		color: $main-header-text;
+	}
+
+	.button.button-update {
+		@include button-color(darken($update-header-bg, 15%), $white);
+	}
+
+	.tooltip {
+		position: static;
+		opacity: 1;
+		line-height: inherit;
+		font-size: inherit;
+	}
+
+}

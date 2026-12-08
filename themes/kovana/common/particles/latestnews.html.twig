@@ -1,0 +1,65 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
+{% block particle %}
+    <div class="{{ particle.class|e }} g-latestnews" data-latestnews-id="{{ id }}">
+
+        {% if not genesis.content.isDynamic(particle_content) %}
+
+            <div class="g-latestnews-grid {{ particle.cols }}" style="margin-top:{{particle.margin_top|css_value}};">
+                <div class="g-latestnews-grid-sizer"></div>
+                {% for item in particle.cases %}
+                    {% set case_index = loop.index %}
+
+                        <div class="g-latestnews-grid-item {{ item.layout }}" data-groups='["{{ case_index }}"]'>
+                            <div class="g-latestnews-grid-item-wrapper g-latestnews-layout-{{ item.layout }}">
+                                {% if item.image and item.layout != 'quote' %}
+                                    <div class="g-latestnews-grid-item-image">
+                                        <div class="g-latestnews-grid-item-overlay"></div>
+                                        <img src="{{ url(item.image)|e }}" alt="{{ item.title }}" />
+                                    </div>
+                                {% endif %}
+
+                                <div class="g-latestnews-grid-item-content">
+                                    {% if item.title %}
+                                        <div class="g-latestnews-grid-item-title">
+                                            <a href="{{ item.url }}" target="{{ item.target|default('_blank') }}">{{ item.title }}
+                                                {% if item.layout == 'quote' and item.description %}
+                                                    <span class="g-latestnews-grid-item-description quote-author">
+                                                        {{ item.description|raw }}
+                                                    </span>
+                                                {% endif %}
+                                            </a>
+                                        </div>
+                                    {% endif %}
+
+                                    {% if item.layout == 'text' %}
+                                        {% if item.description %}
+                                            <div class="g-latestnews-grid-item-description">
+                                                {{ item.description|raw }}
+                                            </div>
+                                        {% endif %}
+
+                                        {% if item.url %}
+                                            <a href="{{ item.url }}" target="{{ item.target|default('_blank') }}" class="g-latestnews-link">{{ item.linklabel|default('Read More') }}</a>
+                                         {% endif %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                {% endfor %}
+            </div>
+
+        {% else %}
+            {% include '@particles/latestnews-joomla.html.twig' %}
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    <script src="{{ url('genesis-assets://js/native-grid.js') }}"></script>
+    <script src="{{ url('genesis-assets://js/latest-news.js') }}"></script>
+{% endblock %}

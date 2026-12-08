@@ -1,0 +1,107 @@
+#g-header {
+	background: $header-background;
+	color: $header-text-color;
+	position: relative;
+	z-index: 1001;
+	// Home
+	&.g-home {
+		background: transparent;
+		color: $header-text-color;
+	    .container {
+			@include media-breakpoint-down(md) {
+				border-bottom: 2px solid $white;
+			}    	
+	    }			
+	}
+
+    // Container
+	.container {
+		border-bottom: 2px solid $white;
+		@include media-breakpoint-down(md) {
+			border-bottom: 0;
+
+			> .row > [class*="col-"] {
+				flex: 0 0 100%;
+				width: 100%;
+				max-width: 100%;
+			}
+		}    	
+	}
+	// genesis-content
+	.genesis-content {
+		padding: 0;
+	}    
+	a {
+		color: $header-text-color;
+		&:hover {
+			color: darken($header-text-color, 15%);
+		}
+	}	
+	.g-logo-block {
+		@include media-breakpoint-down(md) {
+			text-align: center;
+		}	
+		.genesis-content {
+			@include media-breakpoint-down(md) {
+				margin: 0;
+				padding: 0;
+			}			
+		}	
+	}
+	.g-logo {
+		display: block;
+		font-family: get-font-family($font-family-promo);
+		text-transform: uppercase;
+		font-weight: bold;
+		@include media-breakpoint-down(md) {
+			margin: 0.5rem auto 0 auto;
+			text-align: center;
+		}		
+		img {
+		    @include media-breakpoint-down(md) {
+		        width: 100%;
+		        text-align: center;
+		    }
+		}		
+	}
+	// Horizontal Menu
+	.g-menu-block {
+		> .genesis-content {
+			@include media-breakpoint-down(md) {
+				margin-bottom: 0;
+			}
+		}		
+	}
+	.g-horizontalmenu {
+		text-align: right;
+		font-family: get-font-family($font-family-promo);
+		text-transform: uppercase;
+		font-weight: bold;
+		@include media-breakpoint-down(md) {
+			text-align: center;
+		}		
+		li {
+			font-size: 0.8rem;
+			@include media-breakpoint-down(sm) {
+				font-size: 0.7rem;
+				margin: 0 0.25rem;
+			}		
+			.g-style-preset2 &, .g-style-preset4 &, .g-style-preset6 & {
+				@include media-breakpoint-down(sm) {
+					font-size: 0.6rem;
+					margin: 0 0.05rem;
+				}
+			}		
+		}
+		.dir-rtl & {
+			text-align: left;
+		}
+	}
+}
+
+@media print {
+	#g-header {
+		background: #fff !important;
+		color: #000 !important;
+	}
+}

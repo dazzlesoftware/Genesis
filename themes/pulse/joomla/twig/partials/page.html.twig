@@ -1,0 +1,21 @@
+{#
+    Pulse page shell (Joomla). Extends the Genesis Core page and adds the shell of every platform
+    (@particles/pulse/shell-top.html.twig: appearance and sidebar state before the first paint, skip
+    link; shell-bottom.html.twig: toast region). The Joomla engine's own partials/page.html.twig is
+    replaced, so its debug module position is kept below.
+#}
+{% extends "@genesis-core/page.html.twig" %}
+
+{% block body_top %}
+    {% include '@particles/pulse/shell-top.html.twig' %}
+{% endblock %}
+
+{% block body_bottom %}
+    {{ parent() }}
+    {% include '@particles/pulse/shell-bottom.html.twig' %}
+{% endblock %}
+
+{% block page_footer %}
+    {{ parent() }}
+    <jdoc:include type="modules" name="debug" />
+{% endblock %}

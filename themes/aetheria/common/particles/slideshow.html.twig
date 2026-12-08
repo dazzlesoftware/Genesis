@@ -1,0 +1,65 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
+{% endblock %}
+
+{% block javascript_footer %}
+    {# The bundled Swiper (it was Swiper 3 from a CDN, with selectors shared by every instance on the page). #}
+    {% do genesis.document.addScript(url('genesis-assets://js/swiper.js'), 11, 'footer') %}
+    <script>
+    (function () {
+        var start = function () {
+            var root = document.getElementById('{{ id|e('js') }}-slideshow');
+            if (!root || !window.Swiper) {
+                return;
+            }
+            var next = root.querySelector('.g-swiper-button-next');
+            var prev = root.querySelector('.g-swiper-button-prev');
+            // The arrows' accessible names are their visible text (WCAG 2.5.3); Swiper's own words when they have none.
+            var label = function (button, fallback) {
+                var text = button ? button.textContent.replace(/[←→]/g, '').trim() : '';
+                return text || fallback;
+            };
+            new Swiper(root.querySelector('.g-swiper-slideshow-container'), {
+                navigation: { nextEl: next, prevEl: prev },
+                a11y: { nextSlideMessage: label(next, 'Next slide'), prevSlideMessage: label(prev, 'Previous slide') },
+                spaceBetween: 30,
+                effect: 'fade',
+                fadeEffect: { crossFade: true },
+                loop: root.querySelectorAll('.swiper-slide').length > 1
+            });
+        };
+        if (document.readyState === 'complete') {
+            start();
+        } else {
+            window.addEventListener('load', start);
+        }
+    })();
+    </script>
+{% endblock %}
+
+{% block particle %}
+	{% if particle.title %}<h2 class="g-title">{{ particle.title|raw }}</h2>{% endif %}
+
+    <div class="g-swiper g-swiper-slideshow {{ particle.class|e }}" id="{{ id }}-slideshow">
+    	<div class="swiper swiper-container g-swiper-slideshow-container">
+    		<div class="swiper-wrapper">
+		        {% for item in particle.items|default([]) %}
+		            <div class="swiper-slide" style="background-image: url('{{ url(item.image)|css_url|e }}')">
+		            	<div class="g-slideshow-title">{{ item.title|raw }}</div>
+						<div class="g-swiper-slideshow-desc">{% if item.desc %}{{ item.desc|raw }}{% endif %}</div>
+						<div class="g-swiper-slideshow-button">{% if item.link %}<a href="{{ item.link|e }}" class="button button-2">{{ item.linktext|raw }}</a>{% endif %}</div>
+                        <div class="row g-slideshow-overlay">
+                            <div class="col g-slideshow-overlay-left"></div>
+                            <div class="col g-slideshow-overlay-right"></div>
+                        </div>
+		            </div>	            
+		        {% endfor %}
+		    </div>
+	        <!-- Arrows -->
+	        <div class="g-swiper-button-next"><span class="g-swiper-button-text">{{ particle.nextbuttontext|raw }}</span> &rarr;</div>
+	        <div class="g-swiper-button-prev">&larr; <span class="g-swiper-button-text">{{ particle.prevbuttontext|raw }}</span></div>	        
+	    </div>
+    </div>   
+{% endblock %}

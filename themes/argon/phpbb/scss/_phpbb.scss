@@ -1,0 +1,701 @@
+// Argon-native styling for phpBB's own (prosilver-derived) markup.
+//
+// phpBB's captured page body isn't rendered through Genesis particles (see
+// platforms/phpbb/genesis/event/listener.php): it is phpBB's own template output, with phpBB's own class names
+// (.forabg, .forumbg, .postbody, ...), inside #phpbb (overall_header.html). This file maps those class names
+// onto Argon's design tokens (colours, radius, type, buttons, form controls). prosilver's stylesheets (the
+// style's theme/*.css) are still loaded and provide layout and structure; _phpbb-compat.scss first reconciles
+// them with Bootstrap's and Argon's base styles.
+//
+// Cascade: this compiled file is linked BEFORE phpBB's own stylesheet.css (and its colours.css), so at equal
+// specificity prosilver wins from source order. The selectors below start with #phpbb (phpBB's page) and so are
+// more specific than prosilver's class selectors, without !important.
+
+// A control height shared by phpBB's toolbar buttons, the search boxes and the text fields next to them.
+$phpbb-control-font-size: 0.8125rem;
+$phpbb-control-line-height: 1.4;
+$phpbb-control-padding-y: 0.3rem;
+$phpbb-control-padding-x: 0.75rem;
+
+// White button text needs a background darker than the accent colour itself: white on Argon's
+// default accent (#4db2b3) is 2.5:1, darkened by 16% it is 5:1 (WCAG 2.1 AA: 4.5:1 for normal text).
+// The accent is an outline setting: a lighter one is darkened further until white reaches 4.5:1
+// (Bootstrap's WCAG contrast-ratio(); 4.6 leaves room for the rounding of the colour channels).
+@function phpbb-readable-background($color, $darken, $minimum: 4.6) {
+    $result: darken($color, $darken);
+    @while contrast-ratio($result, #fff) < $minimum and lightness($result) > 0% {
+        $result: darken($result, 1%);
+    }
+    @return $result;
+}
+
+$phpbb-button-background: phpbb-readable-background($accent-color-1, 16%);
+$phpbb-button-background-hover: phpbb-readable-background($accent-color-1, 24%);
+
+// ---------------------------------------------------------------------------
+// Genesis navigation row of Argon's phpBB layout (layouts/default.yaml)
+// ---------------------------------------------------------------------------
+//
+// Logo, main menu and tagline. Below the mobile menu breakpoint the main menu moves into the offcanvas (its
+// toggle is at the top left of the row): the logo takes the room of the menu, next to the toggle.
+
+#g-navigation {
+    .g-phpbb-tagline {
+        text-align: right;
+
+        .dir-rtl & {
+            text-align: left;
+        }
+    }
+
+    // The offcanvas toggle's own media query (Argon's _offcanvas.scss, Genesis' menu script).
+    @media only all and (max-width: $breakpoints-mobile-menu-breakpoint) {
+        .g-phpbb-menu {
+            display: none;
+        }
+
+        .g-phpbb-logo {
+            flex: 1 1 auto;
+            width: auto;
+            max-width: 100%;
+            padding-left: 3rem;
+
+            .dir-rtl & {
+                padding-left: 0;
+                padding-right: 3rem;
+            }
+
+            .g-logo {
+                max-width: 9rem;
+            }
+        }
+
+        .g-phpbb-tagline {
+            flex: 0 0 auto;
+            width: auto;
+            white-space: nowrap;
+        }
+    }
+}
+
+.g-phpbb-genesis-tagline {
+    opacity: 0.8;
+    font-size: $core-font-size - 0.1;
+}
+
+.g-phpbb-genesis-footer-note {
+    font-size: $core-font-size - 0.15;
+    opacity: 0.7;
+}
+
+// ---------------------------------------------------------------------------
+// phpBB's page: type and links
+// ---------------------------------------------------------------------------
+
+// The style's stylesheets set their fonts through these properties (prosilver's font stacks are the fallbacks).
+#phpbb {
+    --phpbb-font-family: #{get-font-family($font-family-default)};
+    --phpbb-font-family-title: #{get-font-family($font-family-title)};
+    color: $base-text-color;
+
+    h1, h2, h3, h4, h5, h6,
+    .forumtitle, .topictitle, .panel h2, .panel h3 {
+        font-family: get-font-family($font-family-title);
+        font-weight: $font-weight-semibold;
+    }
+
+    a {
+        color: $link-regular;
+        transition: color 0.2s;
+
+        &:hover {
+            color: $link-hover;
+        }
+    }
+
+    .forumtitle, .topictitle {
+        color: $base-text-color;
+
+        &:hover {
+            color: $link-regular;
+        }
+    }
+
+    .postlink {
+        color: $link-regular;
+        border-bottom-color: $link-regular;
+
+        &:hover {
+            background: $off-white;
+            color: $link-hover;
+        }
+    }
+
+    input[type=checkbox], input[type=radio] {
+        accent-color: $phpbb-button-background;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// phpBB's navigation bars (navbar_header.html, navbar_footer.html)
+// ---------------------------------------------------------------------------
+
+#phpbb {
+    .phpbb-navbar {
+        background: $off-white;
+        background-image: none;
+        border: 0;
+        border-radius: $core-border-radius;
+        box-shadow: none;
+        margin-bottom: 0.75rem;
+        padding: 0.25rem 0.75rem;
+
+        ul.linklist {
+            padding: 0;
+        }
+
+        ul.navlinks {
+            border-top: 1px solid $base-border-color;
+        }
+    }
+
+    .page-footer .phpbb-navbar {
+        margin-top: 0.75rem;
+    }
+
+    // Breadcrumbs and search box share the second line of the bar; on narrow screens the search box gets a line
+    // of its own.
+    .navbar-secondary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 1rem;
+        border-top: 1px solid $base-border-color;
+
+        .nav-breadcrumbs-container {
+            flex: 1 1 15rem;
+            min-width: 0;
+        }
+
+        ul.navlinks {
+            border-top: 0;
+        }
+
+        .search-header {
+            flex: 0 1 auto;
+            float: none;
+            margin: 0.375rem 0;
+        }
+
+        @include media-breakpoint-down(sm) {
+            .search-header {
+                flex: 1 1 100%;
+
+                fieldset {
+                    display: flex;
+                }
+
+                .inputbox {
+                    flex: 1 1 auto;
+                    width: auto;
+                }
+            }
+        }
+    }
+
+    // The search box of the bar: a field with its two buttons attached, in the bar's colours.
+    .search-header {
+        border-radius: $core-border-radius;
+        box-shadow: none;
+
+        .inputbox {
+            border: 1px solid $base-border-color;
+        }
+    }
+
+    .breadcrumbs .crumb {
+        font-weight: $font-weight-semibold;
+    }
+
+    .dropdown-trigger:focus-visible,
+    .phpbb-navbar a:focus-visible {
+        outline: 2px solid $link-regular;
+        outline-offset: 2px;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Panels & boxes (forum list, topic list, login box, generic content panels)
+// ---------------------------------------------------------------------------
+
+#phpbb {
+    .panel {
+        background: $base-background;
+        border: 1px solid $base-border-color;
+        border-radius: $core-border-radius;
+        box-shadow: 0 1px 3px rgba($black, 0.06);
+    }
+
+    .panel.bg2, .panel.bg3 {
+        background: $off-white;
+    }
+
+    // The card is the list itself: phpBB's outer wrapper gets no padding of its own (prosilver's 5px inset the
+    // lists from every other block of the page).
+    .forabg, .forumbg {
+        border: 1px solid $base-border-color;
+        border-radius: $core-border-radius;
+        box-shadow: 0 1px 3px rgba($black, 0.06);
+        background: $base-background;
+        background-image: none;
+        padding: 0;
+        overflow: hidden;
+        margin-bottom: 0.75rem;
+    }
+
+    .forabg .header, .forumbg .header {
+        background: $navigation-background;
+        background-image: none;
+        color: $navigation-text-color;
+        border: 0;
+
+        a, li, .responsive-show {
+            color: $navigation-text-color;
+        }
+
+        a:hover {
+            color: $accent-color-1;
+        }
+
+        dt, dd {
+            padding-top: 0.375rem;
+            padding-bottom: 0.375rem;
+        }
+
+        dt .list-inner {
+            padding-left: 0.625rem;
+        }
+    }
+
+    // The header row of the tables in these cards (member list, team page, member search): the card's header bar,
+    // like the lists'. prosilver's header text is white for its coloured .forumbg; on Argon's light table
+    // header (styles/_tables.scss: th on $off-white) it was 1.15:1.
+    .forumbg table.table1 thead th {
+        background: $navigation-background;
+        color: $navigation-text-color;
+        padding-top: 0.375rem;
+        padding-bottom: 0.375rem;
+
+        a {
+            color: $navigation-text-color;
+
+            &:hover {
+                color: $accent-color-1;
+            }
+        }
+    }
+
+    ul.forums, ul.topics {
+        background: transparent;
+        background-image: none;
+    }
+
+    li.row {
+        background: transparent;
+        border-top-color: transparent;
+        border-bottom: 1px solid $base-border-color;
+        transition: background 0.15s;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        &:hover {
+            background: $off-white;
+        }
+    }
+
+    ul.topiclist li {
+        color: $base-text-color;
+    }
+
+    ul.topiclist dd, ul.topiclist li.row dd {
+        border-left-color: $base-border-color;
+    }
+
+    // Jumpbox (forum-select dropdown)
+    .jumpbox-cat-link {
+        background: $navigation-background;
+        border-top-color: $navigation-background;
+        color: $navigation-text-color;
+
+        &:hover {
+            background-color: $phpbb-button-background;
+            border-top-color: $phpbb-button-background;
+            color: $white;
+        }
+    }
+
+    .jumpbox-forum-link, .jumpbox-sub-link {
+        background: $off-white;
+
+        &:hover {
+            background: rgba($accent-color-1, 0.15);
+        }
+    }
+
+    // UCP/MCP tabs
+    .tabs .tab > a {
+        background: $off-white;
+        color: $base-text-color;
+
+        &:hover {
+            background: darken($off-white, 5%);
+            // The link colour is 4.0:1 on this darker background: 8% darker (5.3:1).
+            color: darken($link-regular, 8%);
+        }
+    }
+
+    .tabs .activetab > a,
+    .tabs .activetab > a:hover {
+        background: $base-background;
+        background-image: none;
+        border-color: $base-border-color;
+        box-shadow: none;
+        color: $base-text-color;
+    }
+
+    .minitabs .tab > a {
+        background: $off-white;
+    }
+
+    .minitabs .activetab > a,
+    .minitabs .activetab > a:hover {
+        background: $base-background;
+        color: $base-text-color;
+    }
+
+    .navigation a {
+        background: $off-white;
+        color: $base-text-color;
+
+        &:hover {
+            background: darken($off-white, 5%);
+            // The link colour is 4.0:1 on this darker background: 8% darker (5.3:1).
+            color: darken($link-regular, 8%);
+        }
+    }
+
+    .navigation .active-subsection a {
+        background: $base-background;
+        color: $link-regular;
+
+        &:hover {
+            color: $link-regular;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Buttons
+// ---------------------------------------------------------------------------
+//
+// Form buttons (Login, Register, Submit, ...): Argon's buttons. Toolbar buttons (.button: Post reply, the topic
+// tools and sort dropdowns, Jump to, the search buttons): one control height with the fields next to them; the
+// main action in Argon's accent, the others outlined.
+
+#phpbb {
+    a.button1, input.button1,
+    a.button2, input.button2,
+    input.button3,
+    input[type="submit"], input[type="button"], input[type="reset"] {
+        display: inline-block;
+        font-family: get-font-family($font-family-title);
+        font-weight: $font-weight-semibold;
+        font-size: $phpbb-control-font-size;
+        line-height: $phpbb-control-line-height;
+        letter-spacing: 0.05rem;
+        text-transform: uppercase;
+        background: $phpbb-button-background;
+        background-image: none;
+        color: $white;
+        border: 1px solid transparent;
+        border-radius: 2.5rem;
+        padding: 0.45rem 1.5rem;
+        text-shadow: none;
+        transition: background 0.2s;
+
+        &:hover, &:focus, &:active {
+            background: $phpbb-button-background-hover;
+            background-image: none;
+            border-color: transparent;
+            color: $white;
+        }
+    }
+
+    a.button2, input.button2 {
+        background: $accent-color-2;
+
+        &:hover, &:focus, &:active {
+            background: darken($accent-color-2, 10%);
+        }
+    }
+
+    .button {
+        font-family: get-font-family($font-family-title);
+        font-size: $phpbb-control-font-size;
+        font-weight: $font-weight-semibold;
+        line-height: $phpbb-control-line-height;
+        padding: $phpbb-control-padding-y $phpbb-control-padding-x;
+        background: $base-background;
+        background-image: none;
+        border: 1px solid $base-border-color;
+        border-radius: 2.5rem;
+        box-shadow: none;
+        color: $base-text-color;
+        text-shadow: none;
+
+        .icon {
+            color: inherit;
+        }
+
+        &:hover, &:focus {
+            background: $base-background;
+            border-color: $link-regular;
+            color: $link-regular;
+            text-shadow: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $link-regular;
+            outline-offset: 2px;
+        }
+    }
+
+    .button-icon-only {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    // phpBB's own caret, after the icon of a dropdown button.
+    .caret {
+        border-left-color: $base-border-color;
+    }
+
+    // The main action of a toolbar (Post reply, New topic): a link button with text (the dropdown buttons are
+    // spans, the search buttons have their own shape).
+    .action-bar a.button:not(.button-icon-only):not(.button-search-end) {
+        text-transform: uppercase;
+        letter-spacing: 0.05rem;
+        background: $phpbb-button-background;
+        border-color: transparent;
+        color: $white;
+
+        &:hover, &:focus {
+            background: $phpbb-button-background-hover;
+            border-color: transparent;
+            color: $white;
+        }
+    }
+
+    // Search fields with their search and advanced search buttons attached (header bar, forum and topic search).
+    .search-box {
+        .inputbox {
+            height: auto;
+            border-radius: 2.5rem 0 0 2.5rem;
+        }
+
+        .button-search, .button-search-end {
+            border-radius: 0;
+            padding-left: 0.625rem;
+            padding-right: 0.625rem;
+        }
+
+        .button-search {
+            border-left-width: 0;
+        }
+
+        .button-search-end {
+            border-left-width: 0;
+            border-radius: 0 2.5rem 2.5rem 0;
+        }
+    }
+
+    // On phones the forum and topic search box gets a line of its own, as wide as the page (prosilver shrinks
+    // its field to 120px next to the buttons).
+    @include media-breakpoint-down(sm) {
+        .action-bar .search-box {
+            float: none;
+            clear: both;
+            margin: 0.375rem 0;
+
+            fieldset {
+                display: flex;
+            }
+
+            .inputbox {
+                flex: 1 1 auto;
+                width: auto;
+            }
+        }
+    }
+
+    .pagination {
+        li a, li span {
+            background: transparent;
+            border-color: $base-border-color;
+            box-shadow: none;
+            color: $base-text-color;
+        }
+
+        .button {
+            padding: 0.125rem 0.5rem;
+            font-size: 1em;
+        }
+
+        li.active span {
+            background: $phpbb-button-background;
+            border-color: $phpbb-button-background;
+            color: $white;
+        }
+
+        li a:hover, li a:hover .icon {
+            background: $phpbb-button-background-hover;
+            border-color: $phpbb-button-background-hover;
+            color: $white;
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Forms
+// ---------------------------------------------------------------------------
+//
+// Argon's text fields (Genesis Core and argon.css style every input[type=text], ...: 1rem text on two lines of
+// height, made for Genesis' forms) at the size of phpBB's forms; prosilver keeps their widths.
+
+#phpbb {
+    input[type="text"], input[type="password"], input[type="email"],
+    input[type="number"], input[type="search"], input[type="url"],
+    textarea, select, .inputbox {
+        background-color: $base-background;
+        border: 1px solid $base-border-color;
+        border-radius: $core-border-radius;
+        color: $base-text-color;
+        font-size: $phpbb-control-font-size;
+        line-height: $phpbb-control-line-height;
+        padding: $phpbb-control-padding-y 0.625rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+
+        &:hover {
+            border-color: $border-color-hover;
+            box-shadow: none;
+        }
+
+        &:focus {
+            border-color: $border-color-focus;
+            box-shadow: $base-box-shadow;
+            outline: none;
+        }
+    }
+
+    select[multiple], select[size] {
+        padding: 0.25rem;
+    }
+
+    textarea {
+        line-height: 1.5;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Post content
+// ---------------------------------------------------------------------------
+
+#phpbb {
+    .post {
+        border-color: $base-border-color;
+        background: $base-background;
+    }
+
+    // Alternating post backgrounds (also used for zebra-striped tables/lists elsewhere) --
+    // prosilver tints these light blue by default; flatten to a barely-there neutral tint so
+    // posts read as plain white cards rather than carrying prosilver's own color identity.
+    .bg1,
+    table.zebra-list tr:nth-child(odd) td, ul.zebra-list li:nth-child(odd),
+    table.zebra-list tr:nth-child(even) td, ul.zebra-list li:nth-child(even) {
+        background: $base-background;
+    }
+
+    .bg2 {
+        background: $off-white;
+    }
+
+    // Table rows set apart with prosilver's .bg3 tint (the groups of UCP > Edit notification options): Argon's
+    // text colour (prosilver's table text, #536482, is 4.25:1 on that tint).
+    table.table1 tr.bg3 td {
+        color: $base-text-color;
+    }
+
+    .postprofile {
+        border-color: $base-border-color;
+    }
+
+    .avatar, .no-avatar .avatar-container {
+        border-radius: 50%;
+    }
+
+    .codebox {
+        background: $pre-bg;
+        border: 1px solid $base-border-color;
+        border-radius: $core-border-radius;
+
+        code {
+            color: $pre-text;
+        }
+    }
+
+    blockquote {
+        border-left: 3px solid $accent-color-1;
+        background: $off-white;
+        border-radius: 0 $core-border-radius $core-border-radius 0;
+    }
+
+    .signature {
+        border-top: 1px solid $base-border-color;
+    }
+
+    .dropdown-extended .header {
+        background: $off-white;
+        background-image: none;
+    }
+
+    .dropdown-extended a.mark_read,
+    .dropdown-extended ul li:hover,
+    .search-results li:hover, .search-results li.active {
+        background: rgba($accent-color-1, 0.1);
+    }
+
+    .icon.icon-blue, a:hover .icon.icon-blue {
+        color: $link-regular;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Alerts / notices
+// ---------------------------------------------------------------------------
+
+#phpbb {
+    .error, p.error {
+        color: $error-color;
+    }
+
+    .confirmbox, .successbox {
+        border-radius: $core-border-radius;
+        border: 1px solid $base-border-color;
+    }
+
+    .badge {
+        background-color: $phpbb-button-background;
+    }
+}

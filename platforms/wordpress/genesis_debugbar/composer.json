@@ -1,0 +1,17 @@
+{
+    "name": "dazzlesoftware/genesis-wordpress-debugbar",
+    "description": "Genesis DebugBar for WordPress",
+    "license": "GPL-3.0-or-later",
+
+    "require": {
+        "php": ">=8.3.0",
+        "php-debugbar/php-debugbar": "^3.8",
+        "symfony/polyfill-iconv": "~1.0",
+        "symfony/var-dumper": "^7.3"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        }
+    }
+}

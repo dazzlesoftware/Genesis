@@ -1,0 +1,151 @@
+# Particle styles schema: explicit classifications of particle fields.
+#
+# Genesis\Framework\ParticleStyle\FieldClassifier classifies every field of every particle by its
+# name and type (section, style category, preset role). This file corrects the rules where a
+# name does not say what a field does, e.g. the "background" of a Button is an accent fill, while
+# the "background" of a Pricing table is a surface. A theme can add or change entries in its own
+# particle-styles/schema.yaml (merged over this one); a particle can also declare `section:`,
+# `style_category:` and `style_role:` on a field of its blueprint.
+#
+#   particles.<type>.<field>: <role>                       short form: the preset role
+#   particles.<type>.<field>: {section, category, role}    any of the three
+#
+# Sections: content, layout, behavior, appearance, style. Roles: see
+# docs/architecture/particle-design-system.md ("Roles").
+
+particles:
+  accordion:
+    iconrotate: {section: style, category: icons}
+    activetitlecolor: on-fill
+    activebackground: fill
+  advancedprogressbar:
+    type: {section: style, category: colors, role: color-mode}
+    customcolor: fill
+    textcolor: on-fill
+  animatedheading:
+    accentcolor: accent-text
+    shapecolor: fill
+    markercolor: fill
+    wordspacebefore: {section: style, category: spacing}
+    wordspaceafter: {section: style, category: spacing}
+  animatednumber:
+    numbercolor: accent-text
+  articlesscroller:
+    accentcolor: accent-text
+  blocknumber:
+    numbercolor: on-fill
+    numberbackground: fill
+    numberbordercolor: fill-border
+  button:
+    color: on-fill
+    background: fill
+    bordercolor: fill-border
+    hovercolor: on-fill-hover
+    hoverbackground: fill-hover
+    hoverbordercolor: fill-border-hover
+  clients:
+    arrowcolor: on-fill
+    arrowbackground: fill
+    bulletactivecolor: fill
+  contentcarouselpro:
+    arrowcolor: on-fill
+    arrowbackground: fill
+  dynamictabs:
+    navcolor: text
+    activecolor: on-fill
+    activebackground: fill
+  feature:
+    # No heading-hover / text-hover role: a preset gives the hovered item its title and text
+    # colours, which suit its surface. As "other" they kept the defaults' hover colour (#0b3d91)
+    # under a preset, unreadable on a dark-looking theme's page (Minimal on Apex, Quark).
+    titlehovercolor: heading
+    texthovercolor: text
+    button1color: on-fill
+    button1background: fill
+    button1border: fill-border
+    button1hovercolor: on-fill-hover
+    button1hoverbackground: fill-hover
+    button1hoverborder: fill-border-hover
+    button2color: accent-text
+    button2border: fill-border
+    button2hovercolor: on-fill-hover
+    button2hoverbackground: fill-hover
+    button2hoverborder: fill-border-hover
+  flipbox:
+    frontbackground: fill
+    frontcolor: on-fill
+    backbackground: surface
+    backcolor: text
+  flipboxpro:
+    frontbackground: fill
+    frontcolor: on-fill
+    backbackground: surface
+    backcolor: text
+  heading:
+    colortype: {section: style, category: colors}
+    color: heading
+  icon:
+    color: icon
+    background: icon-surface
+    hovercolor: icon-hover
+    hoverbackground: icon-surface-hover
+  imagelayouts:
+    preset: {section: layout}
+  imageoverlay:
+    tagcolor: on-fill
+    tagbackground: fill
+  imagepopover:
+    markercolor: fill
+    markertextcolor: on-fill
+  modal:
+    buttoncolor: on-fill
+    buttonbackground: fill
+    buttonbordercolor: fill-border
+    buttonhovercolor: on-fill-hover
+    buttonhoverbackground: fill-hover
+    buttonhoverbordercolor: fill-border-hover
+    triggericoncolor: on-fill
+    triggericonbackground: fill
+    triggericonbordercolor: fill-border
+    triggertextcolor: accent-text
+  openstreetmap:
+    markercolor: fill
+  person:
+    preset: {section: layout}
+    accent: accent-text
+  pieprogress:
+    activecolor: fill
+    percentagecolor: heading
+  pricelist:
+    tagbackground: fill
+    pricecolor: accent-text
+  pricing:
+    pricecolor: accent-text
+    custombuttoncolor: on-fill
+    custombuttonbackground: fill
+  simplecounter:
+    numbertextcolor: on-fill
+    customcolor: fill
+    gradientcolor: fill-hover
+  socialshare:
+    customcolormode: {section: style, category: colors}
+    iconcolor: on-fill
+    background: fill
+    hovercolor: on-fill-hover
+    hoverbackground: fill-hover
+  teamcarousel:
+    socialcolor: text
+    socialhovercolor: accent-text-hover
+    arrowcolor: on-fill
+    arrowbackground: fill
+    bulletactivecolor: fill
+  testimonialcard:
+    ratingenabled: {section: layout}
+  testimonialcarousel:
+    accent: accent-text
+  textblock:
+    dropcapcolor: accent-text
+    actioncolor: accent-text
+  timeline:
+    markercolor: fill
+    datecolor: accent-text

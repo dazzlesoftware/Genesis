@@ -1,0 +1,40 @@
+{
+    "name": "dazzlesoftware/genesis-builder",
+    "description": "Genesis Framework builder (formerly Genesis 5)",
+    "type": "metapackage",
+    "license": "GPL-3.0-or-later",
+    "minimum-stability": "dev",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
+            "no-api": true
+        }
+    ],
+    "require": {
+        "php": ">=8.3.0",
+        "ext-zip": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "squizlabs/php_codesniffer": "4.0.4",
+        "phpstan/phpstan": "^2.1@stable"
+    },
+    "scripts": {
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf",
+        "install-deps": "@php bin/composer-install",
+        "update-deps": "@php bin/composer-update",
+        "build-dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php bin/composer-install",
+            "@php bin/build dev"
+        ],
+        "build-prod": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php bin/composer-install",
+            "@php bin/build prod"
+        ]
+    }
+}

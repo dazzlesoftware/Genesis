@@ -1,0 +1,240 @@
+.g-swipercarousel-slideshow {
+	.g-swipercarousel {
+		position: relative;
+
+		.active .bg-image-container .g-swipercarousel-content {
+			animation-duration: 800ms;
+			animation-fill-mode: both;
+			transform: translateZ(0);
+			backface-visibility: hidden;
+		}
+
+		.bg-image-container {
+			min-height: 680px;
+
+			@include media-breakpoint-only(lg) {
+				min-height: 630px;
+			}
+
+			@include media-breakpoint-down(md) {
+				min-height: 630px;
+			}
+
+			.container {
+				position: relative;
+				width: $breakpoints-large-desktop-container;
+				@include media-breakpoint-only(lg) {
+					width: $breakpoints-desktop-container;
+				}
+				@include media-breakpoint-only(md) {
+					width: $breakpoints-tablet-container;
+				}
+				@include media-breakpoint-only(sm) {
+					width: $breakpoints-large-mobile-container;
+				}
+				@include media-breakpoint-down(sm) {
+					width: $breakpoints-mobile-container;
+				}
+			}
+
+			.g-swipercarousel-content {
+				position: absolute;
+				top: 150px;
+			left: 20px;
+			width: 100%;
+
+			@include media-breakpoint-down(md) {
+				position: relative;
+				left: 0;
+				top: 25px;
+				width: 80%;
+				margin: 0 auto;
+				overflow: hidden;
+			}
+		}
+	    }
+
+		.g-swipercarousel-image-container {
+			&.bottom, &.top {
+				width: 96%;
+
+				@include media-breakpoint-down(md) {
+					width: 100%;
+				}
+			}
+			&.left, &.right {
+				width: 47%;
+				float: left;
+
+				@include media-breakpoint-down(md) {
+					width: 100%;
+					float: none;
+					text-align: center;
+					margin: 0 auto;
+				}
+			}
+
+		img {
+			width: auto;
+			display: inline-block;
+
+			@include media-breakpoint-down(md) {
+				display: block;
+			}
+
+			.fp-showcase & {
+				margin: 25px 0;
+
+				@include media-breakpoint-down(md) {
+					margin: 0;
+				}
+			}
+		}
+	}
+
+		.g-swipercarousel-text {
+			&.bottom, &.top {
+				width: 96%;
+
+				@include media-breakpoint-down(md) {
+					width: 100%;
+				}
+			}
+			&.left, &.right {
+			    width: 47%;
+			    float: left;
+
+			    @include media-breakpoint-down(md) {
+					width: 100%;
+					float: none;
+					text-align: center !important;
+				}
+			}
+
+		    .g-swipercarousel-item-title {
+				font-family: get-font-family($font-family-bold);
+				text-transform: uppercase;
+				font-size: 2.8em;
+				letter-spacing: -1px;
+				line-height: 1.1em;
+			    margin-bottom: 25px;
+
+			    @include media-breakpoint-only(lg) {
+				font-size: 2em;
+				line-height: 135%;
+			    }
+
+			    @include media-breakpoint-only(md) {
+					font-size: 125%;
+				line-height: 125%;
+			    }
+
+			    @include media-breakpoint-only(sm) {
+				font-size: 120%;
+				line-height: 120%;
+			    }
+
+			    @include media-breakpoint-down(sm) {
+				font-size: 110%;
+				line-height: 110%;
+			    }
+		    }
+
+		    .g-swipercarousel-item-desc {
+			margin-top: 20px;
+			line-height: 27px;
+		    }
+
+		    .g-swipercarousel-item-button {
+			margin: 15px 0;
+		    }
+		}
+
+		.swiper-pagination {
+			bottom: 15px;
+			left: 50%;
+			text-align: left;
+			margin-left: -40px;
+
+			button {
+				opacity: 1;
+				padding: 0;
+				transition: opacity 0.2s ease-in;
+
+				.hexagon & {
+					border-radius: 0;
+					@include hexagon(16px, 10px, $dark-grey);
+
+					&.active {
+						@include hexagon(16px, 10px, $accent-color-1);
+					}
+
+					&.swiper-pagination-bullet {
+						margin: 0 6px;
+					}
+				}
+
+				background-color: $dark-grey;
+
+				&.active {
+					background-color: $accent-color-1;
+
+					&:hover {
+						background-color: $accent-color-1;
+					}
+				}
+
+				&:hover {
+					background-color: $dark-grey;
+				}
+			}
+		}
+
+	    .swiper-navigation {
+	      button.swiper-button-prev, button.swiper-button-next {
+		background: $dark-grey;
+		line-height: 38px;
+			color: $accent-color-1;
+			margin-top: -12px !important;
+			opacity: 0.7;
+			position: absolute !important;
+			border: 0;
+			transition: all 0.2s ease-in-out;
+
+			.hexagon & {
+				border-radius: 0;
+				@include hexagon(48px, 30px, $dark-grey);
+				line-height: $base-line-height + 1 !important;
+			}
+
+			@include media-breakpoint-down(sm) {
+				display: none;
+			}
+
+			&:hover {
+				opacity: 1;
+			}
+
+	        &:focus {
+	          outline: none;
+	        }
+
+	        span {
+		font-size: 2.5rem;
+	        }
+	      }
+
+	      .swiper-button-next {
+	        .fp-showcase & {
+		right: 15px;
+	        }
+	      }
+
+	      .swiper-button-prev {
+	        .fp-showcase & {
+		left: 15px;
+	        }
+	      }
+	    }
+	}
+}

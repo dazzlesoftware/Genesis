@@ -1,0 +1,77 @@
+// Long words and URLs in particle content wrap instead of widening the page (particle showcase, long content).
+// "anywhere" also lets flex and inline-flex boxes (buttons, tabs, headings) shrink below their longest word;
+// tables and code keep their words whole (a table column would shrink to one letter).
+.g-particle {
+	overflow-wrap: anywhere;
+
+	table, pre, code, kbd, samp {
+		overflow-wrap: normal;
+	}
+}
+
+// The Newsletter submit of the themes takes their .button style, which keeps the label on one line: a long label
+// (or a narrow column) widened the page. Two classes: wins over the themes' one-class button rules.
+.g-particle .g-newsletter-button-submit {
+	max-width: 100%;
+	white-space: normal;
+}
+
+// Headings
+h1, h2, h3, h4, h5, h6 {
+	margin: $leading-margin / 2 0 $leading-margin 0;
+	text-rendering: optimizeLegibility;
+}
+
+// Paragraph
+p {
+	margin: $leading-margin 0;
+}
+
+// Lists
+ul, ol, dl {
+	margin-top: $leading-margin;
+	margin-bottom: $leading-margin;
+	ul, ol, dl {
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+}
+
+ul {
+	margin-left: $leading-margin;
+	padding: 0;
+}
+
+dl {
+    padding: 0;
+}
+
+ol {
+	padding-left: $leading-margin;
+}
+
+// Blockquote
+blockquote {
+	margin: $leading-margin 0;
+	padding-left: $leading-margin / 2;
+}
+
+cite {
+	display: block;
+	&:before {
+      content: "\2014 \0020";
+    }
+}
+
+// Inline and Code
+pre {
+	margin: $leading-margin 0;
+ 	padding: $content-padding;
+}
+
+hr {
+	border-left: none;
+	border-right: none;
+	border-top: none;
+	margin: $leading-margin 0;
+}

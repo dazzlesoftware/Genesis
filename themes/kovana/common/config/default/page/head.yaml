@@ -1,0 +1,29 @@
+meta: {  }
+head_bottom: ''
+atoms:
+  -
+    type: frameworks
+    title: 'JavaScript Frameworks'
+    attributes:
+      enabled: '1'
+      bootstrap5:
+        enabled: '1'
+      mootools:
+        enabled: '0'
+        more: '0'
+    id: frameworks-1582
+  -
+    title: 'Fixed Header'
+    type: fixedheader
+    attributes:
+      caching:
+        type: static
+      enabled: true
+      section: '#g-navigation'
+      pinnedbg: section
+      custombg: '#ffffff'
+      autohide: enabled
+      mobile: disabled
+      padding: 50
+      offset: 100
+    id: fixedheader-8082

@@ -1,0 +1,168 @@
+[
+  {
+    "check": "duplicate-id",
+    "particle": "mobile-menu",
+    "pattern": "g-mobilemenu-container",
+    "reason": "Single mount point of the offcanvas mobile menu by design (offcanvas/index.js, menu/index.js look it up by id; the layout adds it when the particle is absent). The showcase places the particle many times on one page; a real layout has it once."
+  },
+  {
+    "check": "console-error",
+    "pattern": "A Google Maps API key is required|Google Maps API failed to load|\\[Google Map particle\\] Error",
+    "reason": "Deliberate message for site managers: the Google Map particle needs an API key and the Google Maps service, which the showcase blocks (no remote resources): without a key or without the service the particle says so in the console. Not limited to the particle: full pages hold it among others."
+  },
+  {
+    "check": "a11y:target-size",
+    "scenario": "invalid",
+    "reason": "The invalid scenario sets every size out of range on purpose (negative or ten times the maximum); undersized targets are the expected result."
+  },
+  {
+    "check": "a11y:target-size",
+    "scenario": "bounds-min",
+    "reason": "The bounds-min scenario sets every size to its blueprint minimum (1px fonts); undersized targets are the expected result."
+  },
+  {
+    "check": "a11y:color-contrast",
+    "scenario": "invalid",
+    "reason": "The invalid scenario sets colours that are not colours; the browser drops them and text can end up on a background of a similar colour. Contrast with valid colours is checked in every other scenario."
+  },
+  {
+    "check": "horizontal-overflow",
+    "scenario": "invalid",
+    "reason": "The invalid scenario sets every size out of range on purpose (negative or ten times the maximum: fonts, widths, gaps); content wider than the viewport is the expected result. Overflow with valid values is checked in every other scenario."
+  },
+  {
+    "check": "a11y:color-contrast",
+    "theme": "argon",
+    "pattern": "#4db2b3",
+    "status": "open",
+    "reason": "Argon's accent colour #4db2b3 with white text is 2.51:1 (AA needs 4.5:1): buttons and badges of the audio player, Swiper carousel and content cubes. A theme palette decision for the maintainer (docs/testing/PARTICLE_SHOWCASE.md, open findings)."
+  },
+  {
+    "check": "a11y:color-contrast",
+    "theme": "argon",
+    "pattern": "#6f788c|background color: #222222",
+    "status": "open",
+    "reason": "Argon colours below AA: testimonial card text (#6f788c, 4.42:1), and Argon's .btn-primary without a background on Flip Box Pro's dark back face. Theme palette decisions (docs/testing/PARTICLE_SHOWCASE.md, open findings)."
+  },
+  {
+    "check": "a11y:color-contrast",
+    "scenario": "placement-footer",
+    "status": "open",
+    "reason": "Particles placed in a dark footer section: the particle colour defaults of the theme (title, heading and link colours, set inline from the particle style defaults) are tuned for the content sections, so a particle moved into a dark footer keeps dark text until the site builder changes its colours; content links in the footer keep the theme link colour. Tracked per theme in docs/testing/PARTICLE_SHOWCASE.md, open findings."
+  },
+  {
+    "check": "horizontal-overflow",
+    "particle": "imagepopover",
+    "status": "open",
+    "reason": "Image Popover markers are centred on their position (left/top in % of the image, inline): at the boundary positions 0% and 100% half the marker is outside the image, and off the page where the image spans the viewport (390 px). Clamping needs the template to pass the position as a custom property: a decision on the particle's markup (docs/testing/PARTICLE_SHOWCASE.md, open findings)."
+  },
+  {
+    "check": "duplicate-id",
+    "particle": "mailchimp",
+    "pattern": "mc_embed_signup|mc-embedded-subscribe|mce-",
+    "status": "open",
+    "reason": "The Mailchimp particle of 35 themes (and the Newsletter particle of the themes that embed the same form, next entry) keeps Mailchimp's embed ids (mc_embed_signup, mce-EMAIL, mce-responses, ...), which 11 themes style by id: two signup forms on one page share them. Unique ids need the theme CSS moved to classes and a visual review per theme (docs/testing/PARTICLE_SHOWCASE.md, open findings)."
+  },
+  {
+    "check": "horizontal-overflow",
+    "particle": "pricelist",
+    "scenario": "security-attributes",
+    "reason": "A price is kept on one line by design (white-space: nowrap). The security scenario writes a 22-character attribute payload into every text field, the price included; at 390 px some themes' columns are narrower than that. Real prices fit; long names and descriptions wrap (checked in the content scenarios)."
+  },
+  {
+    "check": "horizontal-overflow",
+    "scenario": "placement-fluid",
+    "status": "open",
+    "reason": "Full-width section with flushed content (boxed 2): the content padding is removed by definition, and theme grids built on negative gutters (Bootstrap row pattern: Block Content, Grid Content, Image Grid, Info List, Content List, Mosaic, ...) bleed one gutter (4-25 px) past the viewport edge, clipped by the page wrapper. The engine particles handle flushed sections; for the theme grids it is a per-theme decision (drop the outer gutters in .g-flushed). Every other placement (boxed, narrow, halves, header, footer) is checked."
+  },
+  {
+    "check": "dom-size",
+    "theme": "virelia",
+    "particle": "productlist",
+    "scenario": "items-12",
+    "reason": "Twelve products, each with image, ratings, prices, badges and buttons: 921 elements in one instance. The budget (800) is for one particle with typical content; twelve full product cards are the scenario's maximum on purpose."
+  },
+  {
+    "check": "duplicate-asset",
+    "theme": "cognita",
+    "particle": "polldaddy",
+    "reason": "The Polldaddy embed loads the poll's own script (static.polldaddy.com/p/<poll id>.js) where the poll is shown, by design. The showcase gives several instances the same poll id; on a site one poll is embedded once. The request leaves 127.0.0.1 and is blocked in the showcase."
+  },
+  {
+    "check": "duplicate-id",
+    "particle": "contenttabs",
+    "reason": "A tab's panel id is its \"Tab Name (ID)\", chosen by the site manager (deep links to #name). The showcase repeats the same items in every scenario of the page, so the names repeat; on a site each tab name is set once."
+  },
+  {
+    "check": "javascript-exception",
+    "theme": "krypton",
+    "particle": "chartist",
+    "pattern": "SyntaxError: Unexpected token '<'",
+    "reason": "Chartist's labels and series are JavaScript literals typed by the site manager (the blueprint asks for a JavaScript array), printed into the chart's script by design. The showcase's html and security text profiles put markup into them, which is not JavaScript: that chart does not draw, the page and the other charts (each in its own script) are unaffected. A closing </script> in the data is neutralised (ThemeParticleInvalidInputTest)."
+  },
+  {
+    "check": "duplicate-id",
+    "particle": "newsletter",
+    "pattern": "mc_embed_signup|mc-embedded-subscribe|mce-",
+    "status": "open",
+    "reason": "Theme Newsletter particles that embed Mailchimp's signup form keep its ids, as the Mailchimp particle does (previous entry): two forms on one page share them. Same fix: theme CSS moved from ids to classes, with a visual review per theme."
+  },
+  {
+    "check": "a11y:target-size",
+    "theme": "leviathan",
+    "particle": "swiper",
+    "status": "open",
+    "reason": "Leviathan's Swiper pagination: the 15px rings are 25px apart (theme SCSS), but in some layouts (vertical slides, slides without an image) another target lies under the pagination, so axe finds less than a 24px circle around them. Moving the pagination off the slide content is a theme layout decision (docs/testing/PARTICLE_SHOWCASE.md, open findings)."
+  },
+  {
+    "check": "duplicate-id",
+    "theme": "neon",
+    "particle": "sample",
+    "pattern": "data-xss",
+    "reason": "Neon's Sample particle (demo content, not a theme) takes its column ids from a text field; the security-attributes scenario puts the same escaped payload in three of them, so the ids repeat. The payload stays inside the attribute (no attribute-injection finding)."
+  },
+  {
+    "check": "console-error",
+    "particle": "video",
+    "pattern": "(postMessage|post message).*(player\\.vimeo\\.com|www\\.youtube(-nocookie)?\\.com)",
+    "reason": "Firefox and WebKit: the Vimeo and YouTube player scripts post to their iframe, which the showcase blocks (no remote resources), so the origins differ. Not seen with the real players."
+  },
+  {
+    "check": "console-error",
+    "particle": "simpleweather",
+    "pattern": "Cross-Origin Request Blocked.*wttr\\.in",
+    "reason": "Firefox: the weather request to wttr.in is blocked by the showcase (no remote resources) and Firefox reports the blocked fetch as a CORS error; Chromium and WebKit report it as a blocked request. Not seen with the real service."
+  },
+  {
+    "check": "state:hover-contrast",
+    "theme": "vortex",
+    "pattern": "on #(7b00f7|780be7) is",
+    "reason": "Vortex's page background is its accent (#7b00f7) and its link colour is the same accent: the showcase places particles straight on the body, where the theme's content sits on its own panels. Minimal and Outlined have no surface, so links and text there are on the purple at rest as well (accepted in the palette baseline)."
+  },
+  {
+    "check": "state:focus-contrast",
+    "theme": "vortex",
+    "pattern": "on #(7b00f7|780be7) is",
+    "reason": "Vortex's page background is its accent (#7b00f7) and its link colour is the same accent: the showcase places particles straight on the body, where the theme's content sits on its own panels. Minimal and Outlined have no surface, so links and text there are on the purple at rest as well (accepted in the palette baseline)."
+  },
+  {
+    "check": "state:hover-contrast",
+    "particle": "pricing",
+    "pattern": "^hover text #(6e6e6e|736f6c) on #e9ecef ",
+    "reason": "Aeonix, Alchemy and Omicron give .btn-primary no colours (Genesis compiles no Bootstrap button variants): the Pricing button is plain text, which on hover takes the Pricing text grey (#6e6e6e, #736f6c) on the Card surface, 4.2-4.3:1. A theme button style is a design decision for the theme."
+  },
+  {
+    "check": "state:hover-contrast",
+    "theme": "valora",
+    "particle": "advancedtable",
+    "pattern": "^hover text #686868 on #dbdbdb ",
+    "reason": "Valora's table row hover background (#dbdbdb) under its own table text colour (#686868), 4.02:1: the theme's palette, not a preset colour (the row is hovered with the link). A design decision for the theme."
+  },
+  {
+    "check": "a11y:color-contrast",
+    "theme": "omicron",
+    "particle": "slider",
+    "pattern": "foreground color: #f[a-f0-9]{5}, background color: #ffffff",
+    "reason": "Firefox and WebKit: Omicron's Slider fades its slide text in over the slide image while it autoplays; axe measures a frame of the fade (a different colour each run, e.g. #fb6159, #fb645d) against white, as it cannot see the image. The text is readable once shown; Chromium finishes the fade before the scan."
+  }
+]

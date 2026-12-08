@@ -1,0 +1,13 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block stylesheets %}
+<style>
+@media (min-width: {{ particle.responsiveWidth|css_value }}px) and (min-height: {{ particle.responsiveHeight|css_value }}px) {
+    #g-page-surround { scroll-snap-type: y mandatory; }
+    {{ particle.sectionSelector|css_value }} { scroll-snap-align: start; scroll-snap-stop: normal; }
+}
+</style>
+{% endblock %}
+
+{% block javascript %}
+{% endblock %}

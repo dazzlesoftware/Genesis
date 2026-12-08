@@ -1,0 +1,262 @@
+name: Block Content
+description: Displays Block Content
+type: particle
+category: content
+icon: fa-th-large
+
+configuration:
+  caching:
+    type: static
+
+# Settings saved with the former "Content Source: Joomla" select: the arguments of
+# genesis.content.legacy() in the template, also used by the admin form to show them as
+# the content source "Joomla: Articles" (ContentManager::upgrade()).
+legacy_content:
+  defaults: {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}
+
+form:
+  overrideable: false
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      description: Globally enable particle.
+      default: true
+
+    _tabs:
+      type: container.tabs
+      fields:
+        _tab_settings:
+          label: Settings
+          overridable: false
+          fields:
+            class:
+              type: input.selectize
+              label: CSS Classes
+              description: CSS class name for the particle.
+
+            title:
+              type: input.text
+              label: Title
+              description: Customize the title text.
+              placeholder: Enter title
+
+            icon:
+              type: input.icon
+              label: Icon
+              description: Select the icon.
+
+            image:
+              type: input.imagepicker
+              label: Image
+              description: Select the main image.
+
+            headline:
+              type: input.text
+              label: Headline
+              description: Customize the headline text.
+              placeholder: Enter headline
+
+            description:
+              type: textarea.textarea
+              label: Description
+              description: Customize the description.
+              placeholder: Enter short description
+
+            linktext:
+              type: input.text
+              label: Button Label
+              description: Customize the button label.
+
+            link:
+              type: input.text
+              label: Button Link
+              description: Specify the button link address.
+
+            linkclass:
+              type: input.selectize
+              label: Button Classes
+              description: CSS class names for the button.
+
+            linktarget:
+              type: select.selectize
+              label: Target
+              description: Target browser window when item is clicked.
+              placeholder: 'Select...'
+              options:
+                  _self: Self
+                  _blank: New Window
+        _tab_collection:
+          label: Particle Items
+          overridable: false
+          fields:
+            subcontents:
+              type: collection.list
+              array: true
+              label: Content Items
+              description: Create each item to appear in the content row.
+              value: name
+              ajax: true
+
+              fields:
+                .name:
+                  type: input.text
+                  label: Title
+                  description: Enter title.  
+
+                .accent:
+                  type: select.select
+                  label: Accent
+                  description: Select preferred block accent color.
+                  placeholder: 'Select...'
+                  default: none
+                  options:
+                      none: None
+                      accent1: Accent Color 1
+
+                .icon:
+                  type: input.icon
+                  label: Icon
+                  description: Select the icon.
+
+                .img:
+                  type: input.imagepicker
+                  label: Image
+                  description: Select the image.
+
+                .rokboximage:
+                  type: input.imagepicker
+                  label: Lightcase Image
+                  description: Select the Lightcase image.
+
+                .rokboxcaption:
+                  type: input.text
+                  label: Caption
+                  description: Customize the Lightcase caption.
+                  placeholder: Enter caption
+
+                .subtitle:
+                  type: input.text
+                  label: Subtitle
+                  description: Enter subtitle.
+
+                .description:
+                  type: textarea.textarea
+                  label: Description
+                  description: Enter the descriptiopn.
+
+                .class:
+                  type: input.selectize
+                  label: CSS Classes
+                  description: CSS class name for the particle.
+
+                .button:
+                  type: input.text
+                  label: Button Label
+                  description: Specify the button label.
+
+                .buttonlink:
+                  type: input.text
+                  label: Button Link
+                  description: Specify the button link.
+
+                .buttonclass:
+                  type: input.selectize
+                  label: Button Classes
+                  description: CSS class names for the button.
+
+                .buttontarget:
+                  type: select.selectize
+                  label: Target
+                  description: Target browser window when item is clicked.
+                  placeholder: 'Select...'
+                  default: _self
+                  options:
+                      _self: Self
+                      _blank: New Window 
+
+        _tab_articles:
+          label: Articles
+          overridable: false
+          fields:
+            _content:
+              import@:
+                type: content/query
+                context: genesis-blueprints://
+
+        _tab_display:
+          label: Articles Display
+          overridable: false
+          fields:
+            article.display.image.enabled:
+              overridable: false
+              type: select.select
+              label: Image
+              description: Select if and what image of the article should be shown.
+              options:
+                intro: Intro
+                full: Full
+                '': None
+            article.display.title.enabled:
+              type: select.select
+              label: Title
+              description: Select if the article title should be shown.
+              options:
+                show: Show
+                '': Hide
+
+            article.display.title.limit:
+              type: input.text
+              label: Title Limit
+              description: Enter the maximum number of characters the article title should be limited to.
+              pattern: '\d+(\.\d+){0,1}'
+
+            article.display.text.type:
+              overridable: false
+              type: select.select
+              label: Article Text
+              description: Select if and how the article text should be shown.
+              options:
+                intro: Introduction
+                full: Full Article
+                '': Hide
+
+            article.display.text.limit:
+              overridable: false
+              type: input.text
+              label: Text Limit
+              description: Type in the number of characters the article text should be limited to.
+              pattern: '\d+'
+
+            article.display.text.formatting:
+              overridable: false
+              type: select.select
+              label: Text Formatting
+              description: Select the formatting you want to use to display the article text.
+              options:
+                text: Plain Text
+                html: HTML
+
+            article.display.link.enabled:
+              type: select.select
+              label: Button Link
+              description: Select if the Link button should show.
+              options:
+                show: Show
+                '': Hide
+
+            article.display.link.label:
+              type: input.text
+              label: Button Label
+              description: Type in the label for the button.
+              placeholder: 'Explore Now'
+
+            article.display.link.target:
+              type: select.selectize
+              label: Link Target
+              description: Target browser window when the button is clicked.
+              placeholder: 'Select...'
+              default: _self
+              options:
+                  _self: Self
+                  _blank: New Window

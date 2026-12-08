@@ -1,0 +1,50 @@
+name: To Top
+description: Scroll back to top.
+type: particle
+category: general
+icon: fa-chevron-up
+
+configuration:
+  caching:
+    type: static
+
+form:
+  fields:
+    enabled:
+      type: checkbox
+      label: Enabled
+      description: Globally enable to top particles.
+      default: true
+
+    css.class:
+      type: input.selectize
+      label: CSS Classes
+      description: CSS class name for the particle.
+      default: totop
+
+    icon:
+      type: input.icon
+      label: Override Icon
+      description: A Font Awesome icon to be displayed for the link.
+
+    iconposition:
+      type: select.select
+      label: Override Icon Position
+      description: Choose whether the icon appears before or after the label text.
+      default: before
+      options:
+        before: Before Text
+        after: After Text
+
+    content:
+      type: input.text
+      label: Text
+      description: The text to be displayed for the link. HTML is allowed.
+      placeholder: To Top
+
+    stylesource: {type: select.select, label: Style Source, default: inherit, description: Inherit the outline defaults from Particle Styles or use the values below., options: {inherit: Inherit from Particle Styles, override: Override in This Particle}}
+    title:
+      type: input.text
+      label: Title
+      description: The title to be applied on the link. If no title is set here but a text is defined above, the text is used automatically for the <code>title</code>.
+      placeholder: jump to top

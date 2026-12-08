@@ -1,0 +1,37 @@
+version: 3
+preset:
+  image: 'genesis-admin://images/layouts/body-only.png'
+  name: _body_only
+layout:
+  /body/:
+    -
+      - system-messages-5672
+    -
+      - system-content-6165
+  offcanvas: {  }
+  0: atoms
+structure:
+  body:
+    type: section
+    attributes:
+      boxed: 1
+  offcanvas:
+    attributes:
+      id: g-offcanvas
+content:
+  system-messages-5672:
+    layout: false
+    block:
+      variations: 'nomarginall nopaddingall'
+      columns:
+        xs: 12
+  system-content-6165:
+    layout: false
+    block:
+      columns:
+        xs: 12
+  atoms:
+    attributes:
+      name: 'Atoms Section'
+      boxed: ''
+    layout: false

@@ -1,0 +1,310 @@
+#g-feature {
+    background: $feature-background;
+    color: $feature-text-color;
+}
+
+@media print {
+	#g-feature {
+		background: #fff !important;
+		color: #000 !important;
+	}
+}
+
+#feature-tabs,
+#feature-tabs-2 {
+    margin-bottom: -2rem;
+
+    .g-tabbedcards-layout {
+        gap: 0;
+    }
+
+    .g-tabbedcards-panels {
+        flex: 0 0 75%;
+        order: 1;
+        padding-bottom: 2rem;
+        width: 75%;
+    }
+
+    .g-tabbedcards-tabs {
+        align-content: flex-start;
+        flex: 0 0 25%;
+        gap: 0;
+        margin: 1.25rem 0;
+        order: 2;
+        padding: 5px 1rem 5px 5px;
+        width: 25%;
+    }
+
+    .g-tabbedcards-tab,
+    .g-tabbedcards-tabs .nav-link {
+        color: $black;
+        background: transparent;
+        border: 0 !important;
+        border-radius: 0;
+        display: block;
+        font-family: get-font-family($font-family-promo);
+        font-size: 1.75rem;
+        font-weight: bold;
+        line-height: 1;
+        padding: 2px 8px;
+        text-transform: uppercase;
+        width: fit-content;
+
+        &[aria-selected="true"],
+        &.active {
+            color: $white;
+            background: $accent-color-1;
+        }
+    }
+
+    .g-tabbedcards-grid {
+        gap: 0;
+    }
+
+    .g-tabbedcards-card {
+        padding: $content-padding;
+    }
+
+    .g-tabbedcards-card-image {
+        margin-bottom: 1rem;
+
+        .g-tabbedcards-card-overlay {
+            background: fade-out($accent-color-1, 0.25);
+            font-family: get-font-family($font-family-title);
+            font-weight: $font-weight-bold;
+            opacity: 0;
+            text-transform: uppercase;
+            transform: scale(0);
+            transition: all 0.25s ease;
+        }
+
+        &:hover .g-tabbedcards-card-overlay,
+        .g-tabbedcards-card-overlay:focus {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .g-tabbedcards-card-title {
+        font-size: 1.05rem;
+        font-weight: normal;
+        line-height: inherit;
+        margin: 0;
+
+        a {
+            color: inherit;
+        }
+    }
+
+    .g-tabbedcards-card-meta {
+        gap: 0.25rem;
+        margin: 0;
+    }
+
+    .g-tabbedcards-card-tag {
+        color: $accent-color-1;
+    }
+
+    .g-tabbedcards-card-subtag {
+        opacity: 0.65;
+    }
+
+    @include media-breakpoint-down(md) {
+        .g-tabbedcards-layout {
+            flex-direction: column;
+        }
+
+        .g-tabbedcards-tabs {
+            flex: 0 0 auto;
+            flex-direction: row;
+            justify-content: center;
+            margin: 1rem auto 0;
+            order: 1;
+            padding: 0;
+            width: 100%;
+        }
+
+        .g-tabbedcards-panels {
+            flex: 0 0 auto;
+            order: 2;
+            width: 100%;
+        }
+
+        .g-tabbedcards-tab,
+        .g-tabbedcards-tabs .nav-link {
+            font-size: 1.5rem;
+        }
+    }
+
+    .g-contenttabs-content-wrapper-container {
+         .g-title-regular {
+            font-size: 1.05rem;
+            padding: 0;
+        }
+    }
+    ul.g-contenttabs-tab-wrapper-container {
+        float: right;
+        width: 25%;
+        margin: 1.25rem 1rem;
+        padding: 5px 5px 5px 0 !important;
+        @include media-breakpoint-down(md) {
+            float: none;
+            width: 100%;
+            text-align: center;
+            margin: 1rem auto 0 auto;
+        }
+        > li {
+            float: none;
+            margin-bottom: -1px;
+        }
+        .g-contenttabs-tab-title {
+            color: $black;
+            background: transparent;
+            border: 0 !important;
+            border-radius: 0;
+            display: inline-block;
+            padding: 2px 8px;
+            line-height: 1;
+            vertical-align: middle;
+            font-family: get-font-family($font-family-promo);
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 1.75rem;
+            margin-left: -1px;
+            @include media-breakpoint-down(md) {
+                font-size: 1.5rem;
+            }
+            &:hover {
+                background: transparent;
+            }
+        }
+        .ui-tabs-active.ui-state-active {
+            .g-contenttabs-tab-title {
+                color: $white !important;
+                background: $accent-color-1 !important;
+            }
+        }
+    }
+}
+
+#feature-headlines,
+#feature-headlines-2,
+#feature-headlines-3 {
+    > .genesis-content {
+        // The red bar is drawn by this element. Use it as the navigation
+        // boundary so the black control fills the bar from edge to edge.
+        position: relative;
+    }
+
+    .g-swipercarousel-headlines {
+        margin: -0.5rem 0;
+        padding-right: 0;
+        position: static;
+        .headlines-container {
+            display: flex;
+            align-items: stretch;
+
+            .headlines-badge {
+                float: none;
+                flex: 0 0 auto;
+
+                span {
+                    border-bottom: 2px solid;
+                    display: inline-block;
+                    line-height: 1.5;
+                    font-size: 0.85rem;
+                    padding: 0 !important;
+                    margin: 0.6rem;
+                }
+            }
+            .g-swipercarousel {
+                flex: 1 1 auto;
+                min-width: 0;
+                width: auto;
+                position: static;
+
+                .g-headlines-desc {
+                    font-family: get-font-family($font-family-promo);
+                    font-weight: $font-weight-bold;
+                    font-size: 1.5rem;
+                    line-height: $core-line-height - 0.5;
+                    @include media-breakpoint-only(md) {
+                        font-size: 1.15rem;
+                        line-height: $core-line-height - 0.35;
+                    }
+                    @include media-breakpoint-down(md) {
+                        font-size: 1.25rem;
+                        line-height: $core-line-height - 0.25;
+                    }
+                    .g-style-preset2 &, .g-style-preset4 &, .g-style-preset6 & {
+                        font-size: 1.35rem;
+                        @include media-breakpoint-only(md) {
+                            font-size: 1rem;
+                        }
+                        @include media-breakpoint-down(md) {
+                            font-size: 1.15rem;
+                        }
+                    }
+                }
+                .swiper-navigation {
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    width: 36px;
+                    height: 100%;
+                    z-index: 5;
+
+                    div, button {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        float: right;
+                        font-weight: bold;
+                        position: absolute;
+                        right: 0;
+                        left: auto;
+                        bottom: auto;
+                        margin: 0;
+                        padding: 0;
+                        border-radius: 0;
+                        color: #fff;
+                        background: #000;
+                        opacity: 1;
+                        box-shadow: none;
+                        width: 36px;
+                        height: 50%;
+                        line-height: 1;
+                        font-size: 2rem;
+                        -webkit-transition: background 0.25s ease;
+                        -moz-transition: background 0.25s ease;
+                        transition: background 0.25s ease;
+                        &:before {
+                            font-family: FontAwesome;
+                            position: static;
+                            line-height: 1;
+                        }
+                        &:hover {
+                            background: #404040;
+                        }
+                        &.swiper-button-next {
+                            top: 0;
+                            &:before {
+                                content: "\f106";
+                            }
+                        }
+                        &.swiper-button-prev {
+                            top: 50%;
+                            margin-right: 0;
+                            &:before {
+                                content: "\f107";
+                            }
+                        }
+                        span, .fa {
+                            display: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

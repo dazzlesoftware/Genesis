@@ -1,0 +1,8 @@
+version: 3
+preset:
+  image: 'genesis-admin://images/layouts/body-only.png'
+
+layout:
+  /main/:
+    - system-messages
+    - system-content

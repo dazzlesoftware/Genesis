@@ -1,0 +1,28 @@
+#g-page-surround {
+    #grav-login {
+        .secondary-accent {
+            @include media-breakpoint-down(md) {
+                text-align: center;
+            }
+
+            .forgot & {
+                text-align: center;
+            }
+
+            .button.primary,
+            .button.secondary {
+                margin-top: 10px;
+                padding: 10px;
+            }
+
+            .rememberme {
+                padding-top: 12px;
+
+                @include media-breakpoint-down(md) {
+                    display: block;
+                    float: none;
+                }
+            }
+        }
+    }
+}

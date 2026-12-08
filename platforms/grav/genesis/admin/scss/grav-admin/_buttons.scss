@@ -1,0 +1,59 @@
+// $hover: the background on hover and focus (default: $color darkened; required when $color is a colour token).
+@mixin button-color($color, $text: $white, $hover: null) {
+    background: $color;
+    color: $text;
+    &:not(.disabled):not([disabled]):hover, &:focus {
+        background: if($hover, $hover, darken($color, 6%));
+        color: $text;
+    }
+}
+
+#admin-main [data-genesis-container] {
+    .button {
+        @include button-color($button-bg, $white);
+    }
+
+    button.disabled, .button[disabled],
+    button.disabled:focus, .button[disabled]:focus {
+        background: var(--g-admin-grav-button-disabled-bg);
+        color: var(--g-admin-grav-button-disabled-text);
+        cursor: default;
+        &:active {
+            margin: 0;
+        }
+    }
+
+    .button-simple {
+        @include button-color(var(--g-admin-grav-button-simple-bg), var(--g-admin-grav-button-simple-text), var(--g-admin-grav-button-simple-hover));
+
+        &.collection-addnew, &.collection-editall {
+            padding: 0 8px 6px;
+        }
+    }
+
+    .button-primary {
+        @include button-color($core-accent);
+    }
+
+    .button-secondary {
+        @include button-color($secondary-text);
+    }
+
+    .button.red {
+        @include button-color($red);
+    }
+
+    .button.yellow {
+        @include button-color($yellow, darken($yellow, 40%));
+    }
+
+    .input-group-btn {
+        .button {
+            @include button-color(var(--g-admin-grav-button-light-bg), var(--g-admin-grav-button-light-text), var(--g-admin-grav-button-light-hover));
+        }
+    }
+
+	.button-primary {
+	    @include button-color($core-accent);
+	}
+}

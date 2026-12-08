@@ -1,0 +1,65 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+    {% styles %}
+        <link rel="stylesheet" href="{{ url('genesis-assets://css/swiper.css') }}" type="text/css" />
+    {% endstyles %}
+    {% block layout %}
+
+        <div class="{{ particle.class|e }} g-swipercarousel-showcase">
+            {% if particle.title or particle.description %}
+                <div class="row">
+                    <div class="col">
+                        <div class="g-swipercarousel-header">
+                            {% if particle.title %}<h2 class="g-title">{{ particle.title }}</h2>{% endif %}
+                            {% if particle.description %}<div class="g-swipercarousel-description">{{ particle.description|html|raw }}</div>{% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div id="g-swipercarousel-{{ id }}" data-swipercarousel-id="g-swipercarousel-{{ id }}" class="g-swipercarousel swiper"
+        data-g-swiper
+        data-slides-per-view="{{ particle.displayitems|default(1)|e }}"
+        data-navigation="{{ particle.nav|default('disabled')|e }}"
+        data-pagination="{{ particle.dots|default('disabled')|e }}"
+        data-loop="{{ particle.loop|default('disabled')|e }}"
+        data-autoplay="{{ particle.autoplay|default('disabled')|e }}"
+        data-autoplay-delay="{{ particle.autoplaySpeed|default(particle.autoplayTimeout|default(5000))|e }}"
+        data-pause-on-hover="{{ particle.pauseOnHover|default('enabled')|e }}"
+        data-speed="{{ particle.scrollspeed|default(particle.transitionSpeed|default(particle.speed|default(500)))|e }}"
+        data-effect="{{ (particle.animateIn or particle.animateOut) ? 'fade' : 'slide' }}"
+        data-centered="{{ particle.center|default('disabled')|e }}">
+
+                {% for item in particle.items %}
+                    <div class="g-swipercarousel-item {{ item.class|e }}">
+                        {% if item.image %}
+                            <div class="g-swipercarousel-item-image" style="background-image: url({{ url(item.image)|css_url }}); ">
+                        {% endif %}
+
+                            {% if item.title or item.desc or item.link %}
+                                    <div class="g-swipercarousel-content">
+
+                                        {% if item.title %}<h2 class="g-swipercarousel-item-title">{{ item.title|html|raw }}</h2>{% endif %}
+
+                                        {% if item.desc %}<div class="g-swipercarousel-item-desc">{{ item.desc|html|raw }}</div>{% endif %}
+
+                                        {% if item.link1 or item.link2 %}<span class="rt-button-group">{% if item.link1 %}<a target="{{ item.buttontarget1|default('_self')|e }}" href="{{ item.link1|e }}" class="{{ item.buttonclass1|e }}">{{ item.linktext1|html|raw|default('Read More') }}</a>{% endif %}{% if item.link2 %}<a target="{{ item.buttontarget2|default('_self')|e }}" href="{{ item.link2|e }}" class="{{ item.buttonclass2|e }}">{{ item.linktext2|html|raw|default('Download') }}</a>{% endif %}</span>
+                                        {% endif %}
+
+                                    </div>
+                            {% endif %}
+
+                        {% if item.image %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endblock %}
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.document.addScript(url('genesis-assets://js/swiper.js'), 11, 'footer') %}
+{% endblock %}

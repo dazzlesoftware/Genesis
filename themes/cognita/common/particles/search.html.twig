@@ -1,0 +1,55 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block particle %}
+    {# The site search of the CMS (platform capability; none: no form). #}
+    {% set search = genesis.platform.searchForm() %}
+    <div class="g-search {{ particle.class|e }}">
+        <a href="#g-search-{{ id }}" data-rel="lightcase" title="{{ particle.title }}"><i class="fa fa-search" aria-hidden="true"></i></a>
+
+        <div id="g-search-{{ id }}" class="g-search-lightcase">
+            {% if search.client|default('') == 'simplesearch' %}
+                <form name="search" onSubmit="return validateSearch(event);" data-simplesearch-form>
+                    <input
+                        name="{{ search.field }}"
+                        class="search-input"
+                        type="{{ search.type }}"
+                        required
+                        value=""
+                        placeholder="{{ particle.placeholder|default('Your keyword...') }}"
+                        data-search-separator="{{ search.separator }}"
+                        data-search-input="{{ search.action }}"
+                    />
+                </form>
+            {% elseif search %}
+                <form action="{{ search.action }}" method="{{ search.method }}"{% if search.role|default('') %} role="{{ search.role }}"{% endif %}>
+                    <input type="{{ search.type }}" name="{{ search.field }}" placeholder="{{ particle.placeholder|default('Your keyword...') }}"{% for name, value in search.attributes|default({}) %} {{ name|e('html_attr') }}="{{ value }}"{% endfor %} value=""{% if search.type == 'search' %} title="Search"{% endif %}>
+                    {% for name, value in search.hidden|default({}) %}
+                    <input type="hidden" name="{{ name }}" value="{{ value }}">
+                    {% endfor %}
+                </form>
+            {% endif %}
+        </div>
+
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    {% do genesis.load('lightcase.init') %}
+    {% set search = genesis.platform.searchForm() %}
+    {% if search.client|default('') == 'simplesearch' %}
+        <script>
+            {% set min_chars = search.min_length %}
+            function validateSearch(event) {
+                var input = document.forms["search"][{{ search.field|js_value }}];
+                var location = input.getAttribute('data-search-input');
+                var separator = input.getAttribute('data-search-separator');
+                if (input.value.length >= {{ min_chars|js_value }}) {
+                    event.preventDefault();
+                    window.location.href = location + separator + input.value;
+                } else {
+                    event.preventDefault();
+                }
+            }
+        </script>
+    {% endif %}
+{% endblock %}

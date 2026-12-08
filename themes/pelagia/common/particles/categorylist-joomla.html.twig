@@ -1,0 +1,9 @@
+{# Categories of the items of the selected content source (Joomla articles, WordPress posts, ...), in the order of the items. #}
+{% set display = particle.article.display %}
+{% set categories = genesis.content.categories(genesis.content.articles(particle_content)) %}
+
+{% for cat in categories %}
+    <a href="{{ cat.url|e }}" target="{{ display.category.target|default('_self')|e }}">
+        {{ cat.title|e }}
+    </a>
+{% endfor %}

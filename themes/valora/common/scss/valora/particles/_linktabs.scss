@@ -1,0 +1,52 @@
+.g-linktabs {
+    &.layout-left {
+        .g-linktabs-content-wrapper-container {
+            margin-left: 88px;
+        }
+    }
+    &.layout-right {
+        .g-linktabs-content-wrapper-container {
+            margin-right: 88px;
+        }
+    }
+
+    .g-linktabs-tab-wrapper-container {
+        list-style: none;
+    }
+
+    .g-linktabs-tab {
+        outline: none;
+        color: inherit !important;
+    }
+
+    .g-linktabs-tab-wrapper-head {
+        .g-linktabs-tab-title {
+            font-size: 1em;
+            font-family: get-font-family($font-family-default);
+        }
+    }
+
+    .g-linktabs-content-wrapper-container {
+        color: $white;
+        background: $accent-color-1;
+        padding: 15px;
+        border: 1.5px solid transparent;
+        list-style: none;
+        margin: 0;
+
+        ul {
+           list-style-type: disc;
+            li {
+                margin-bottom: 5px;
+            }
+        }
+
+
+        a {
+            color: $white;
+            &:hover {
+                color: $accent-color-2;
+            }
+        }
+    }
+}

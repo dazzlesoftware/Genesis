@@ -1,0 +1,37 @@
+// REQUIRED DEPENDENCIES - DO NOT CHANGE
+
+// Load Third Party Libraries
+
+// Load Genesis Core Configuration
+@import "configuration/genesis-core/base";
+
+// Load Genesis Core Mixins and Functions
+@import "genesis-core/functions/base";
+@import "genesis-core/mixins/base";
+
+// Load Theme Variable Driven Genesis Core Elements
+@import "joomla/theme/base";
+
+// Load Template Configuration
+@import "configuration/base";
+
+//-------------------------------------------
+
+// JOOMLA TEMPLATE SPECIFIC
+@import "nuclide-joomla/styles/core";
+@import "nuclide-joomla/styles/typography";
+@import "nuclide-joomla/styles/forms";
+@import "nuclide-joomla/styles/tabs";
+@import "nuclide-joomla/styles/utilities";
+
+//-------------------------------------------
+
+// THEME EXTENSIONS
+@import "nuclide-joomla/components/rokajaxsearch";
+
+//-------------------------------------------
+
+// BREAKPOINTS
+@import "joomla/theme/breakpoints/base";
+
+//-------------------------------------------

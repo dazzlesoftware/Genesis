@@ -1,0 +1,53 @@
+#g-footer {
+	background: $footer-background;
+	color: $footer-text-color;	
+	@media all and (max-width: #{$breakpoints-mobile-menu-breakpoint - 0.062}) {
+		> .container > .row > [class*="col-"] {
+			flex: 0 0 100% !important;
+			width: 100% !important;
+			max-width: 100% !important;
+		}
+		.g-social ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+	}
+	// Accent Color
+	a {
+		color: $white;
+		&:hover {
+			color: $accent-color-1;
+		}
+	}
+	// FP Demo Info
+	.fp-demo-info {
+		.genesis-content > p {
+			margin-top: 0;
+		}
+		font-size: 0.875rem;
+	}
+	// Social
+	.g-social a {
+		background: $footer-text-color;
+		color: $footer-background;
+		width: 30px;
+		height: 30px;
+		margin-bottom: 4px;
+		&:hover {
+			background: $white;
+		}
+	}
+	// Sample Sitemap
+	.g-sample-sitemap {
+		@include media-breakpoint-down(md) {
+			.col {
+				flex: 0 0 auto;
+				width: 50% !important;
+			}
+		}	
+	}	
+}
+
+@media print {
+	#g-footer {
+		background: #fff !important;
+		color: #000 !important;
+	}
+}

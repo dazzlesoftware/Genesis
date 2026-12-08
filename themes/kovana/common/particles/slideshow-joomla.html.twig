@@ -1,0 +1,33 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, false) %}
+{% set categories = genesis.content.categories(articles) %}
+
+{% for article in articles %}
+    {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+        {% if article.images.image_intro and display.image.enabled == 'intro' %}
+            {% set article_image = article.images.image_intro %}
+        {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+            {% set article_image = article.images.image_fulltext %}
+        {% endif %}
+    {% endif %}
+
+    <div>
+        <div class="g-slideshow-carousel-image-container" style="background-image: url({{ url(article_image)|css_url|e }}); min-height:{{ particle.height|default('65vh')|css_value }};">
+            <div class="g-slideshow-carousel-content-wrapper">
+            {% for item in categories %}
+                    <h5 class="g-slideshow-carousel-small-title ">{{ item.title }}</h5>
+            {% endfor %}
+            {% if display.title.enabled and article.title %}
+                <h3 class="g-slideshow-carousel-title">
+                    {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+                </h3>
+                {% if display.link.enabled %}
+                    <a href="{{ url(article.route)|e }}" target="{{ display.link.target|default('_self') }}" class="button">{{ display.link.label|default('Explore Now') }}</a>
+                {% endif %}
+            {% endif %}
+            </div>
+        </div>
+    </div>
+{% endfor %}

@@ -1,0 +1,19 @@
+#g-feature {
+    background: $feature-background;
+    color: $feature-text-color;  
+
+	// Container
+	.container {
+		padding: 1.5rem 0;
+		@include media-breakpoint-down(md) {
+			text-align: center;
+		}		
+	}    
+}
+
+@media print {
+	#g-feature {
+		background: #fff !important;
+		color: #000 !important;
+	}
+}

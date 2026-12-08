@@ -1,0 +1,42 @@
+// Load Admin Configuration
+@import "configuration/admin/base";
+@import "configuration/genesis-core/breakpoints";
+@import "configuration/genesis-core/layout";
+
+// Colour modes (tokens of the Grav colours, light and dark)
+@import "grav-admin/color-modes";
+
+// Load Optional Genesis Core Assets
+@import "genesis-core/theme/alerts";
+@import "grav-admin/alerts";
+@import "genesis-core/mixins/breakpoints";
+
+// Core
+@import "grav-admin/core";
+
+// Buttons
+@import "grav-admin/buttons";
+
+// Headers
+@import "grav-admin/headers";
+
+// Overview
+@import "grav-admin/overview";
+
+// Typography
+@import "grav-admin/typography";
+
+// Assignments
+@import "grav-admin/navbar";
+
+// Settings
+@import "grav-admin/settings";
+
+// Footer
+@import "grav-admin/footer";
+
+// Admin Overrides
+@import "grav-admin/overrides";
+
+// Grav 2 (Admin2): the page around the Genesis administration
+@import "grav-admin/admin2";

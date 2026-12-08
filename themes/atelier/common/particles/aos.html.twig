@@ -1,0 +1,22 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" type="text/css" href="genesis-theme://css/aos.css" />
+{% endblock %}
+
+{% block javascript %}
+    <script src="genesis-assets://js/scroll-animations.js"></script>
+{% endblock %}
+
+{% set init %}
+	NativeScrollAnimations.init({
+
+	duration: {{ particle.duration|js_value }},
+	once: {{ particle.once|js_value }},
+	delay: {{ particle.delay|js_value }},
+	easing: '{{ particle.easing|e('js') }}',
+	offset: {{ particle.offset|js_value }},
+
+	});
+{% endset %}
+{% do genesis.document.addInlineScript(init, -10, 'footer') %}

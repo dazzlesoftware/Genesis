@@ -1,0 +1,58 @@
+{% extends '@genesis-core/partials/particle.html.twig' %}
+
+{# Manual content, or the selected content source. Settings saved before content sources existed
+   (source: joomla, article.filter.*) keep showing Joomla articles: genesis.content.legacy(). #}
+{% set particle_content = genesis.content.legacy(particle, {}, {limit: 5, offset: 0, orderby: 'publish_up', ordering: 'ASC'}) %}
+
+{% block particle %}
+    <div class="{{ particle.class|e }} g-latestblogs" data-latestblogs-id="{{ id }}">
+        {% if particle.title %}
+            <div class="g-latestblogs-grid-item g-latestblogs-title g-title">
+                {% if particle.uppertitle %}
+                    <span class="g-latestblogs-uppertitle">{{ particle.uppertitle|raw }}</span>
+                {% endif %}
+
+                {{ particle.title }}
+            </div>
+        {% endif %}
+        {% if not genesis.content.isDynamic(particle_content) %}
+        <div class="g-latestblogs-grid {{ particle.cols }}">
+            <div class="g-latestblogs-grid-sizer"></div>
+
+            {% for item in particle.items %}
+                <div class="g-latestblogs-grid-item">
+                    <div class="g-latestblogs-grid-item-wrapper g-latestblogs-layout-text ">
+                        {% if item.image %}
+                            <div class="g-latestblogs-grid-item-image">
+                                <img src="{{ url(item.image)|e }}" alt="{{ item.title }}" />
+                            </div>
+                        {% endif %}
+
+                        <div class="g-latestblogs-grid-item-content">
+                                {% if item.title %}
+                                    <div class="g-latestblogs-grid-item-title">
+                                        {{ item.title|raw }}
+                                    </div>
+                                {% endif %}
+                                {% if item.description %}
+                                    <div class="g-latestblogs-grid-item-description">
+                                        {{ item.description|raw }}
+                                    </div>
+                                {% endif %}
+                        </div>
+
+                        <a href="{{ item.url }}" target="{{ item.target|default('_blank') }}" class="g-latestblogs-link-overlay" aria-label="{{ (item.title|default('') ~ '')|striptags|trim ?: 'Read more' }}"></a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        {% include '@particles/latestblogs-joomla.html.twig' %}
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block javascript_footer %}
+    <script src="{{ url('genesis-assets://js/native-grid.js') }}"></script>
+    <script src="{{ url('genesis-theme://js/latestblogs.init.js') }}"></script>
+{% endblock %}

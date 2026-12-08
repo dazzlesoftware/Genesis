@@ -1,0 +1,44 @@
+{# Items of the selected content source (Joomla articles, WordPress posts, ...) in the Joomla article shape: genesis.content.articles(). #}
+{% set article_settings = particle.article %}
+{% set display = article_settings.display %}
+{% set articles = genesis.content.articles(particle_content, true) %}
+{% set categories = genesis.content.categories(articles) %}
+{% for article in articles %}
+    {% if display.image.enabled and article.images.image_intro or article.images.image_fulltext %}
+        {% if article.images.image_intro and display.image.enabled == 'intro' %}
+            {% set article_image = article.images.image_intro %}
+            {% set article_image_alt = article.images.image_intro_alt %}
+        {% elseif article.images.image_fulltext and display.image.enabled == 'full' %}
+            {% set article_image = article.images.image_fulltext %}
+            {% set article_image_alt = article.images.image_fulltext_alt %}
+        {% endif %}
+    {% endif %}
+    <div class="swiper-slide">
+        <div class="g-testimonials-image">
+            <img src="{{ url(article_image) }}" alt="{{ article_image_alt }}" />
+        </div>
+
+        <div class="g-testimonials-wrapper">
+            {% if not display.text.type == '' %}
+                {% set article_text = display.text.type == 'intro' ? article.introtext: article.text %}
+                <h2 class="g-testimonials-content">
+                    {% if display.text.formatting == 'text' %}
+                        {{ article_text|truncate_text(display.text.limit)|raw }}
+                        {% else %}
+                        {{ article_text|truncate_html(display.text.limit)|raw }}
+                    {% endif %}
+                </h2>
+            {% endif %}
+            {% if display.author.enabled %}
+                <p class="g-testimonials-author">
+                    {{ display.title.limit ? article.title|truncate_text(display.title.limit) : article.title }}
+                </p>
+            {% endif %}
+            {% for category in categories %}
+                <span class="g-testimonials-position">
+                    {{ category.title }}
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+{% endfor %}

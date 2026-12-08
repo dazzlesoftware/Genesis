@@ -1,0 +1,19 @@
+# Framework particle style preset (docs/architecture/particle-design-system.md, "Presets").
+title: Dark
+description: A dark surface with light text, in both colour modes.
+order: 70
+appearance: dark
+requires: [surface]
+roles:
+  surface: 'var(--g-dark-surface)'
+  surface-hover: 'var(--g-dark-surface-hover)'
+  text: 'var(--g-dark-text)'
+  heading: 'var(--g-dark-heading)'
+  muted: 'var(--g-dark-muted)'
+  accent-text: 'var(--g-dark-accent-text)'
+  accent-text-hover: 'var(--g-dark-heading)'
+  icon: 'var(--g-dark-accent-text)'
+  icon-hover: 'var(--g-dark-heading)'
+  border: 'var(--g-dark-border)'
+  border-hover: 'var(--g-dark-border)'
+  track: 'var(--g-dark-border)'

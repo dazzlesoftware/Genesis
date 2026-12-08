@@ -1,0 +1,113 @@
+name: Category List
+description: Simple category listing
+type: particle
+category: dynamic-content
+icon: fa-folder
+
+# Settings saved with the former "Content Source: Joomla" select: the arguments of
+# genesis.content.legacy() in the template, also used by the admin form to show them as
+# the content source "Joomla: Articles" (ContentManager::upgrade()).
+legacy_content:
+  settings: {categories: 'article.filter.categories'}
+  defaults: {limit: 100, orderby: 'ordering', ordering: 'ASC'}
+
+form:
+  overrideable: false
+  fields:
+    enabled:
+      type: input.checkbox
+      label: Enabled
+      description: Globally enable particles.
+      default: true
+
+    _tabs:
+      type: container.tabs
+      fields:
+        _tab_settings:
+          label: Settings
+          overridable: false
+          fields:
+            title:
+              overridable: false
+              type: input.text
+              label: Title
+              description: Customize the title text.
+              placeholder: Enter title
+            readmorelabel:
+              type: input.text
+              label: Read More Label
+              description: Customize the read more label
+              placeholder: Enter read more label
+            readmorelink:
+              type: input.text
+              label: Read More Link
+              description: Specify the link address.
+            readmoretarget:
+              type: select.selectize
+              label: Read More Target
+              description: Target browser window when item is clicked.
+              placeholder: 'Select...'
+              default: _self
+              options:
+                  _self: Self
+                  _blank: New Window
+
+        _tab_collection:
+          label: Particle Items
+          overridable: false
+          fields:
+            categories:
+              type: collection.list
+              array: true
+              label: Categories
+              description: Create case studies.
+              value: title
+              ajax: true
+              overridable: false
+              fields:
+                .title:
+                  type: input.text
+                  label: Title
+                  description: Customize the category title.
+                .featured:
+                  type: select.select
+                  label: Featured
+                  description: Decide if you want following item to be featured or not
+                  default: disabled
+                  options:
+                    enabled: 'Yes'
+                    disabled: 'No'
+                .url:
+                  type: input.text
+                  label: Url
+                  description: Customize case url.
+                .target:
+                  type: select.selectize
+                  label: Target
+                  description: Target browser window when item is clicked.
+                  placeholder: 'Select...'
+                  default: _self
+                  options:
+                    _self: Self
+                    _blank: New
+
+
+        _tab_articles:
+          label: Categories
+          overridable: false
+          fields:
+            _content:
+              import@:
+                type: content/query
+                context: genesis-blueprints://
+
+            article.display.category.target:
+              overridable: false
+              type: select.selectize
+              label: Target
+              description: Target browser window when item is clicked.
+              placeholder: 'Select...'
+              default: _self
+              options:
+                _self: Self
+                _blank: New Window
