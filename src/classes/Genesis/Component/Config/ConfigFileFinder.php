@@ -61,11 +61,11 @@ class ConfigFileFinder
     {
         $list = [];
         foreach ($paths as $folder) {
-            $path = \trim(Folder::getRelativePath($folder), '/');
+            $path = self::relativePath($folder);
 
             $files = $this->detectRecursive($folder, $pattern, $levels);
 
-            $list += $files[\trim($path, '/')] ?? [];
+            $list += $files[$path] ?? [];
         }
         return $list;
     }
@@ -118,7 +118,7 @@ class ConfigFileFinder
     {
         $list = [];
         foreach ($folders as $folder) {
-            $path = \trim(Folder::getRelativePath($folder), '/');
+            $path = self::relativePath($folder);
             $list[$path] = $this->detectInFolder($folder, $filename);
         }
 
@@ -139,7 +139,7 @@ class ConfigFileFinder
 
         $list = [];
         foreach ($paths as $folder) {
-            $path = \trim(Folder::getRelativePath($folder), '/');
+            $path = self::relativePath($folder);
 
             if (is_file("{$folder}/{$filename}")) {
                 $modified = filemtime("{$folder}/{$filename}");
@@ -164,7 +164,7 @@ class ConfigFileFinder
      */
     protected function detectRecursive(string $folder, string $pattern, int $levels): array
     {
-        $path = \trim(Folder::getRelativePath($folder), '/');
+        $path = self::relativePath($folder);
 
         if (is_dir($folder)) {
             // Find all system and user configuration files.
@@ -203,7 +203,7 @@ class ConfigFileFinder
     protected function detectInFolder(string $folder, ?string $lookup = null): array
     {
         $folder = \rtrim($folder, '/');
-        $path = \trim(Folder::getRelativePath($folder), '/');
+        $path = self::relativePath($folder);
         if ($path === $folder) {
             $base = '';
         } else {
@@ -246,7 +246,7 @@ class ConfigFileFinder
      */
     protected function detectAll(string $folder, string $pattern, int $levels): array
     {
-        $path = \trim(Folder::getRelativePath($folder), '/');
+        $path = self::relativePath($folder);
 
         if (is_dir($folder)) {
             // Find all system and user configuration files.
@@ -272,5 +272,19 @@ class ConfigFileFinder
         }
 
         return $list;
+    }
+
+    /**
+     * The folder relative to the root, without slashes around it. A folder outside the root stays
+     * absolute: on Linux and macOS it keeps its leading slash (as a Windows path keeps its drive).
+     *
+     * @param  string $folder
+     * @return string
+     */
+    private static function relativePath(string $folder): string
+    {
+        $path = Folder::getRelativePath($folder);
+
+        return \str_starts_with($path, '/') ? '/' . \trim($path, '/') : \trim($path, '/');
     }
 }

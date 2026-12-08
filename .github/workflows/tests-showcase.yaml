@@ -72,9 +72,12 @@ jobs:
         run: composer build-dev
       - name: Build the showcase
         id: build
+        # On failure the last lines of the output become error annotations, readable on the run page.
         run: |
-          php bin/showcase catalogue
-          php bin/showcase build --mode=$MODE --jobs=4 ${{ inputs.themes && format('--themes={0}', inputs.themes) || '' }}
+          set -o pipefail
+          report() { tail -n 25 "$1" | sed 's/^/::error title=Showcase build::/'; exit 1; }
+          php bin/showcase catalogue 2>&1 | tee showcase-catalogue.log || report showcase-catalogue.log
+          php bin/showcase build --mode=$MODE --jobs=4 ${{ inputs.themes && format('--themes={0}', inputs.themes) || '' }} 2>&1 | tee showcase-build.log || report showcase-build.log
       - name: Install Playwright
         working-directory: tests/e2e
         run: |
@@ -112,7 +115,7 @@ jobs:
         if: always()
         working-directory: tests/e2e
         run: |
-          for r in artifacts/showcase/results*.json; do node scripts/showcase-report.mjs "$r" "${r%.json}.html"; done
+          for r in artifacts/showcase/results*.json; do [ -f "$r" ] || continue; node scripts/showcase-report.mjs "$r" "${r%.json}.html"; done
       - name: Upload the report, results and traces
         if: always()
         uses: actions/upload-artifact@v4

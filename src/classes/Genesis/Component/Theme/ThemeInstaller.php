@@ -95,6 +95,8 @@ abstract class ThemeInstaller
                 // Build the list from the install folder.
                 // recurse = false, full=true
                 $folders = Folder::all($path . '/install/outlines', ['folders' => true, 'recursive' => false]);
+                // By name: the order of a directory listing depends on the file system (Linux has none).
+                sort($folders, SORT_STRING);
                 foreach ($folders as $folder) {
                     $this->outlines[basename($folder)] = [];
                 }

@@ -100,7 +100,9 @@ final class ConfigFileFinderTest extends IntegrationTestCase
             $outside = str_replace('\\', '/', $outside);
             $files = (new ConfigFileFinder())->locateInFolders([$outside]);
 
-            self::assertSame("{$outside}/home/home.yaml", $files[ltrim($outside, '/')]['home']['file']);
+            // The folder stays absolute, in the key and the file path (on Linux: with its leading slash).
+            self::assertSame(["{$outside}"], array_keys($files));
+            self::assertSame("{$outside}/home/home.yaml", $files[$outside]['home']['file']);
         } finally {
             unlink($outside . '/home/home.yaml');
             rmdir($outside . '/home');

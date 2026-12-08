@@ -74,7 +74,7 @@ final class ThemeInstallerTest extends IntegrationTestCase
         unlink($this->theme . '/install/outlines.yaml');
 
         $outlines = $this->installer()->getOutlines();
-        self::assertSame(['default', 'home', '_body_only', '_error', '_offline'], array_keys($outlines), 'Folders (sorted by the file system), then system outlines.');
+        self::assertSame(['default', 'home', '_body_only', '_error', '_offline'], array_keys($outlines), 'Folders (sorted by name, on every file system), then system outlines.');
         self::assertSame([], $outlines['home']);
 
         // No install folder at all: only the system outlines.

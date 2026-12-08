@@ -11,6 +11,9 @@
       - Removed the fallback to the legacy translation keys of older language packs (no Genesis catalog uses them).
       - Fixed the package metadata: `package.json` and the root and Grav `composer.json` declared the MIT license; Genesis is GPL-3.0-or-later.
       - Added `bin/check-legacy-branding.php` (run by the unit suite and CI), `CONTRIBUTING.md`, `SUPPORT.md`, theme and particle development guides, and issue and pull request templates.
+      - Fixed configuration folders outside the site root on Linux and macOS: their absolute path lost its leading slash, so their files were looked up under the site root.
+      - Fixed the order of the outlines a theme installs from its `install/outlines` folders: by name on every file system (Linux returned them in directory order).
+      - Fixed the PHP test runner on hosts with PHP's default `max_input_vars` (1000): the settings forms of the larger themes post more fields, as sites need a higher limit for them too.
 
 2. [Joomla](#joomla)
 

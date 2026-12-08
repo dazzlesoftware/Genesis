@@ -40,6 +40,10 @@ const OPCACHE = [
     '-d', 'opcache.memory_consumption=512',
     '-d', 'opcache.interned_strings_buffer=64',
     '-d', 'opcache.max_accelerated_files=100000',
+    // The posted settings form of the larger themes has more than PHP's default 1000 input variables
+    // (ThemeSettingsValidationTest parses it as the server does). Sites need the same: the admin refuses
+    // a cut request and asks for a higher max_input_vars. A php.ini (per directory) setting, so passed here.
+    '-d', 'max_input_vars=10000',
 ];
 // Suite => [PHPUnit configuration, test suite name in it (null: all)].
 const SUITES = [
