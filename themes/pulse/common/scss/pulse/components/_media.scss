@@ -150,6 +150,12 @@
     color: var(--pulse-media-card-meta, var(--pulse-muted));
 }
 
+// The title link and the channel link are small stacked targets: their centres must be at least 24 px apart
+// (WCAG 2.5.8). With the 0.25rem title margin alone they were about 23.5 px apart.
+.pulse-media-card-title + .pulse-media-card-channel {
+    margin-top: 0.25rem;
+}
+
 .pulse-media-card-channel a {
     color: inherit;
     text-decoration: none;
