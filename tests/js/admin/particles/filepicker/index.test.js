@@ -610,7 +610,7 @@ describe('particles/filepicker upload edge cases', () => {
     });
 
     it('uses small progress rings in list mode for progress, errors and success', async () => {
-        await open();
+        const fetchMock = await open();
         files().classList.replace('g-filemode-thumbnails', 'g-filemode-list');
         drop(new File(['png'], 'ok.png', { type: 'image/png' }), new File(['png'], 'ko.png', { type: 'image/png' }));
         const [ok, ko] = Array.from(files().querySelectorAll('ul:not(.g-list-labels) > li')).slice(-2);
@@ -621,6 +621,19 @@ describe('particles/filepicker upload edge cases', () => {
         expect(ok.querySelector('[data-file-uploadprogress]').genesisProgresser.options.thickness).toBe(10);
         expect(ko.querySelector('[data-file-uploadprogress]').genesisProgresser.options.thickness).toBe(10);
         expect(await popoverContent(ko.querySelector('[data-file-uploadprogress]'))).toBe('<b>Disk full</b>');
+
+        // The success finishes after the module's 500 ms delay and the list refreshes after 1100 ms:
+        // wait for both, so their timers cannot run in a later test or after this file's fake
+        // animations are removed.
+        await new Promise((resolve) => setTimeout(resolve, 520));
+        animations.finishAll();
+        await flush();
+        expect(ok.classList.contains('g-file-uploading')).toBe(false);
+        expect(ok.getAttribute('data-file-url')).toBe('u');
+        const calls = fetchMock.calls.length;
+        await new Promise((resolve) => setTimeout(resolve, 650));
+        await flush();
+        expect(fetchMock.calls.length).toBe(calls + 1);
     });
 
     it('explains failed uploads from the server message, raw text or a generic message', async () => {

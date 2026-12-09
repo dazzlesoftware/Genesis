@@ -61,7 +61,10 @@ jobs:
         run: |
           set -o pipefail
           php bin/test --current 2>&1 | tee php-tests.log && exit 0
-          sed -n '/=== Summary ===/,$p' php-tests.log | sed 's/^/::error title=Summary::/'
-          grep -E -A4 '^[0-9]+\) |^--- [a-z0-9-]+ ---$|exit code|Segmentation|Fatal error' php-tests.log | head -n 60 | sed 's/^/::error title=Failure::/'
+          # One multi-line annotation each (a step keeps only 10): %, CR and LF are escaped.
+          annotate() { printf '::error title=%s::%s\n' "$1" "$(head -c 6000 | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk '{printf "%s%%0A", $0}')"; }
+          sed -n '/=== Summary ===/,$p' php-tests.log | annotate Summary
+          grep -E -A14 '^[0-9]+\) ' php-tests.log | annotate 'Failing tests'
+          grep -E -B2 -A3 'exit code|Segmentation|Fatal error|^--- [a-z0-9-]+ ---$' php-tests.log | annotate 'Crashes and failing themes'
           exit 1
 

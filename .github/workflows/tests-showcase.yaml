@@ -22,6 +22,8 @@ on:
       - 'tests/showcase/**'
       - 'tests/integration/Showcase/**'
       - 'tests/e2e/specs/showcase/**'
+      - 'bin/showcase'
+      - '.github/workflows/tests-showcase.yaml'
       - 'tests/e2e/support/showcase.ts'
   push:
     branches: [master]
@@ -33,6 +35,8 @@ on:
       - 'tests/showcase/**'
       - 'tests/integration/Showcase/**'
       - 'tests/e2e/specs/showcase/**'
+      - 'bin/showcase'
+      - '.github/workflows/tests-showcase.yaml'
   workflow_dispatch:
     inputs:
       mode:
@@ -75,10 +79,12 @@ jobs:
         # On failure the last lines of the output become error annotations, readable on the run page.
         run: |
           set -o pipefail
+          # One multi-line annotation per log (a step keeps only 10): %, CR and LF are escaped.
+          annotate() { printf '::error title=%s::%s\n' "$1" "$(tail -n "$2" "$3" | head -c 6000 | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk '{printf "%s%%0A", $0}')"; }
           report() {
-            tail -n 25 "$1" | sed 's/^/::error title=Showcase build::/'
+            annotate 'Showcase build' 25 "$1"
             for log in tests/.showcase/.logs/*.log; do
-              [ -f "$log" ] && tail -n 12 "$log" | sed "s|^|::error title=$(basename "$log")::|"
+              [ -f "$log" ] && annotate "$(basename "$log")" 30 "$log"
             done
             exit 1
           }
