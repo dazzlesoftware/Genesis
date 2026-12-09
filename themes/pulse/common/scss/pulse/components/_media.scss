@@ -139,6 +139,12 @@
             text-decoration: underline;
         }
     }
+
+    // The link is clamped as well: otherwise its box keeps the hidden third line, over the channel link below
+    // (WCAG 2.5.8 target spacing; seen with wider fonts such as DejaVu Sans).
+    > a {
+        @include pulse-clamp(2);
+    }
 }
 
 .pulse-media-card-channel,
@@ -256,6 +262,13 @@
 
     .pulse-media-card-meta {
         opacity: 0.92;
+    }
+
+    // One line each over the picture: wrapped text made the body taller than a wide (21:9) thumbnail, and the title
+    // was pushed above the card, where the carousel cut it off.
+    .pulse-media-card-channel,
+    .pulse-media-card-meta {
+        @include pulse-clamp(1);
     }
 
     .pulse-card-actions .btn {
