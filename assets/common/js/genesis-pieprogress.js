@@ -4,8 +4,11 @@
     const init = (r) => {
         if (done.has(r)) return;
         done.add(r);
-        const value = Math.max(0, Math.min(100, +r.dataset.value || 0)),
-            duration = Math.max(0, +r.dataset.duration || 1800),
+        // No fill animation when the visitor asks for reduced motion (WCAG 2.3.3); data-duration="0" is honoured.
+        const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+            requested = r.dataset.duration === undefined || r.dataset.duration === "" ? 1800 : +r.dataset.duration,
+            value = Math.max(0, Math.min(100, +r.dataset.value || 0)),
+            duration = reduced ? 0 : Math.max(0, Number.isFinite(requested) ? requested : 1800),
             circle = r.querySelector(".g-pie-active"),
             out = r.querySelector("[data-pie-value]"),
             length = 2 * Math.PI * 52;

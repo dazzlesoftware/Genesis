@@ -22,10 +22,10 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 355,
+    "totalFiles": 356,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 326,
+      "first_party_source": 327,
       "generated_bundle": 4,
       "platform_owned_integration": 6,
       "third_party_vendored": 14
@@ -37,12 +37,12 @@
       "platform_integration": 4,
       "recovered_theme": 37,
       "shared_browser_asset": 84,
-      "test": 118
+      "test": 119
     },
     "activeReferencedFiles": 253,
-    "unreferencedFiles": 102,
+    "unreferencedFiles": 103,
     "commonjsFiles": 10,
-    "esModuleFiles": 224,
+    "esModuleFiles": 225,
     "varFiles": 20,
     "legacyBrowserApiFiles": 5,
     "inlineCodeGenerationFiles": 0,
@@ -1935,14 +1935,15 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 2,
+      "activeReferenceCount": 3,
       "consumers": [
         "engines/common/genesis-core/particles/pieprogress.html.twig",
-        "tests/integration/Particles/Output/PieprogressOutputTest.php"
+        "tests/integration/Particles/Output/PieprogressOutputTest.php",
+        "tests/js/frontend/pieprogress.test.js"
       ],
-      "bytes": 1954,
-      "lines": 54,
-      "sha256": "761019660c89ff3b425591e6ad54e8a8d0ef8267594ea528c0a5c97971c86f7f",
+      "bytes": 2304,
+      "lines": 57,
+      "sha256": "b5340a2f3202bffbf0a8652d6f5031287375fd2843f23efe68220841c0e1fa65",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -10498,9 +10499,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 2080,
-      "lines": 46,
-      "sha256": "512c2c648d2e2a4f863841606832c89f3f14b3503b7f3d95e6035bbb674065b0",
+      "bytes": 2383,
+      "lines": 49,
+      "sha256": "7c744059a27b2ad8fa97b09adb84ab4202a34f9d61f723bb2d1d2ae3d8fbb857",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -13863,6 +13864,36 @@
       }
     },
     {
+      "path": "tests/js/frontend/pieprogress.test.js",
+      "area": "test",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 0,
+      "consumers": [],
+      "bytes": 2363,
+      "lines": 64,
+      "sha256": "dbf7ffc1965c71158acb5a84cf6e471ea29828d577ca105b570487be7b44c03a",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [],
+        "dataAttributes": [
+          "duration",
+          "pie-progress",
+          "pie-value",
+          "value"
+        ],
+        "storageKeys": []
+      }
+    },
+    {
       "path": "tests/js/frontend/swiper.test.js",
       "area": "test",
       "classification": "third_party_vendored",
@@ -14082,7 +14113,7 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 83,
+      "activeReferenceCount": 84,
       "consumers": [
         "tests/js/README.md",
         "tests/js/admin/assignments/index.test.js",
@@ -14162,6 +14193,7 @@
         "tests/js/frontend/native-grid.test.js",
         "tests/js/frontend/offcanvas/index.test.js",
         "tests/js/frontend/particles.test.js",
+        "tests/js/frontend/pieprogress.test.js",
         "tests/js/frontend/swiper.test.js",
         "tests/js/frontend/tabs.test.js",
         "tests/js/frontend/theme-contenttabs.test.js",
