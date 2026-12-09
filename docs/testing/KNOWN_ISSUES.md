@@ -32,12 +32,14 @@ Guards: `ParticleStylesTest`, `ParticleStylesThemeTest` (every theme; save, load
   Admin2's sidebar through a single-use handoff (Admin2 cannot host it in its own pages).
 - phpBB (Argon): the navigation is the Genesis menu (items from the board) with prosilver's markup
   scoped to the board; the responsive test checks the navigation mode there too.
-- Open (CI, 2026-12-09): on GitHub's Ubuntu runners PHP 8.3 sometimes ends a test process with a
-  segmentation fault (exit code 139, signal 11): a different suite or theme each time (the php83
-  suite, theme suites of `bin/test`, a theme of `bin/showcase build`), with CLI OPcache on. PHP 8.4
-  and 8.5 have not crashed there, and none of 12 runs in a local `php:8.3-cli` container
-  (8.3.37, with and without OPcache) did. `bin/showcase` reports the signal; the workflows report
-  the crash in their annotations. Not retried, so it stays visible.
+- Worked around (CI, 2026-12-09): on GitHub's Ubuntu runners PHP 8.3 (8.3.37 from the runner's
+  packages) ended test processes with a segmentation fault (exit code 139, signal 11) when CLI
+  OPcache was on: a different suite or theme in every run (the php83 suite, theme suites of
+  `bin/test`, themes of `bin/showcase build`), also with only the needed extensions loaded. Without
+  OPcache every suite passes; PHP 8.4 and 8.5 never crashed with it, and the official `php:8.3-cli`
+  image (same version, with OPcache) did not crash in 12 local runs. The PHP Tests job therefore
+  runs 8.3 without OPcache, and the showcase job uses 8.4. `bin/showcase` reports a signal, and both
+  workflows report crashes (with a backtrace when a core file is written) in their annotations.
 
 ## Server-side validation of settings
 
