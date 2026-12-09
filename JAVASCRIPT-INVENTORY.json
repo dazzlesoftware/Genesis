@@ -22,10 +22,10 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 352,
+    "totalFiles": 353,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 323,
+      "first_party_source": 324,
       "generated_bundle": 4,
       "platform_owned_integration": 6,
       "third_party_vendored": 14
@@ -37,12 +37,12 @@
       "platform_integration": 4,
       "recovered_theme": 37,
       "shared_browser_asset": 84,
-      "test": 115
+      "test": 116
     },
     "activeReferencedFiles": 253,
-    "unreferencedFiles": 99,
+    "unreferencedFiles": 100,
     "commonjsFiles": 10,
-    "esModuleFiles": 221,
+    "esModuleFiles": 222,
     "varFiles": 20,
     "legacyBrowserApiFiles": 5,
     "inlineCodeGenerationFiles": 0,
@@ -14189,6 +14189,31 @@
           "__setMediaMatches",
           "matchMedia"
         ],
+        "customEvents": [],
+        "dataAttributes": [],
+        "storageKeys": []
+      }
+    },
+    {
+      "path": "tests/js/tooling/ai-skills.test.js",
+      "area": "test",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 0,
+      "consumers": [],
+      "bytes": 14252,
+      "lines": 283,
+      "sha256": "720065ccc0e85027bc3c710aa643eeaaa657630d40f7db58f742fddebf490052",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
         "customEvents": [],
         "dataAttributes": [],
         "storageKeys": []

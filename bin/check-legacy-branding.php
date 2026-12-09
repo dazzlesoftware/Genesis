@@ -16,8 +16,10 @@ declare(strict_types=1);
  *
  * Usage: php bin/check-legacy-branding.php [repository root]
  *
- * The patterns are listed in this file, so this file and its test are excluded. The only other
- * exceptions are genuine third-party names (see ALLOWED); add one only with a reason.
+ * The patterns are listed in this file, so this file and its test are excluded. The AI agent
+ * instructions are excluded too (see EXEMPT_PATHS): they name the upstream project so agents can
+ * review its changes. The only other exceptions are genuine third-party names (see ALLOWED); add one
+ * only with a reason.
  */
 
 const PATTERNS = [
@@ -37,6 +39,13 @@ const ALLOWED = [
 ];
 
 const SELF_FILES = ['bin/check-legacy-branding.php', 'tests/php83/LegacyBrandingTest.php'];
+
+/**
+ * Files skipped entirely: the AI agent instructions (canonical skills in .ai/, the generated copies
+ * for Claude Code and Codex, AGENTS.md and CLAUDE.md). They are not shipped and must name the
+ * upstream project to map its code to Genesis (skill genesis-upstream-review).
+ */
+const EXEMPT_PATHS = '#^(?:\.ai/|\.claude/skills/|\.agents/skills/|AGENTS\.md$|CLAUDE\.md$)#';
 
 /**
  * @return list<string> Repository files (tracked and untracked, without ignored files).
@@ -75,7 +84,7 @@ function genesis_branding_findings(string $root): array
 {
     $findings = [];
     foreach (genesis_branding_files($root) as $file) {
-        if (in_array($file, SELF_FILES, true) || preg_match('#(^|/)vendor/#', $file)) {
+        if (in_array($file, SELF_FILES, true) || preg_match('#(^|/)vendor/#', $file) || preg_match(EXEMPT_PATHS, $file)) {
             continue;
         }
 

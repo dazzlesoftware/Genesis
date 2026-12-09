@@ -1,0 +1,510 @@
+{
+  "description": "Skill-selection scenarios for the Genesis skill library. `expect`: skills an agent should load for the prompt (the first is the primary one). `reject`: skills that look related but should not be loaded. A scenario with an empty `expect` is a negative example: no Genesis skill should activate. The validator (node .ai/scripts/skills.mjs validate) checks that every skill has a positive scenario; .ai/README.md explains how to run them against an agent.",
+  "scenarios": [
+    {
+      "id": "create-particle",
+      "prompt": "Create a new Genesis particle that shows a team member grid with photo, name, role and social links, available to every theme.",
+      "expect": [
+        "genesis-particles",
+        "genesis-particle-testing",
+        "genesis-task-workflow"
+      ],
+      "reject": [
+        "genesis-joomla",
+        "genesis-wordpress",
+        "genesis-upstream-review"
+      ]
+    },
+    {
+      "id": "particle-field-option",
+      "prompt": "Add an image position option (left, right, top) to the testimonials particle and make sure every value renders correctly at all breakpoints.",
+      "expect": [
+        "genesis-particles",
+        "genesis-particle-testing",
+        "genesis-styles"
+      ],
+      "reject": [
+        "genesis-admin-fields",
+        "genesis-build-release"
+      ]
+    },
+    {
+      "id": "particle-layout-variations",
+      "prompt": "Test the accordion particle across layouts, empty states, invalid configurations, RTL text and the dark mode and report what breaks.",
+      "expect": [
+        "genesis-particle-testing",
+        "genesis-accessibility"
+      ],
+      "reject": [
+        "genesis-particles",
+        "genesis-docker"
+      ]
+    },
+    {
+      "id": "particle-styles-preset",
+      "prompt": "The button particle ignores the outline's Particle Styles accent colour even though Style Source is set to inherit. Find out why.",
+      "expect": [
+        "genesis-particle-styles",
+        "genesis-bug-investigation"
+      ],
+      "reject": [
+        "genesis-admin-fields",
+        "genesis-themes"
+      ]
+    },
+    {
+      "id": "joomla-content-provider",
+      "prompt": "The Genesis Blog content source on Joomla 6 shows posts from categories the visitor is not allowed to see. Fix the provider.",
+      "expect": [
+        "genesis-content-providers",
+        "genesis-joomla",
+        "genesis-bug-investigation",
+        "genesis-security"
+      ],
+      "reject": [
+        "genesis-wordpress",
+        "genesis-grav",
+        "genesis-phpbb"
+      ]
+    },
+    {
+      "id": "wordpress-rendering-regression",
+      "prompt": "Since the last change, WordPress archive pages render the sidebar below the content in the Argon theme while Joomla is fine. Resolve the regression.",
+      "expect": [
+        "genesis-wordpress",
+        "genesis-bug-investigation",
+        "genesis-themes"
+      ],
+      "reject": [
+        "genesis-joomla",
+        "genesis-phpbb"
+      ]
+    },
+    {
+      "id": "grav-admin2",
+      "prompt": "The Genesis admin opens on Grav 1.7 but shows a blank page from the Grav 2 Admin2 sidebar entry.",
+      "expect": [
+        "genesis-grav",
+        "genesis-admin"
+      ],
+      "reject": [
+        "genesis-joomla",
+        "genesis-wordpress"
+      ]
+    },
+    {
+      "id": "phpbb-admin-mirror",
+      "prompt": "PhpbbAdminMirrorTest fails after I rebuilt the admin JavaScript. What do I need to update for the phpBB extension?",
+      "expect": [
+        "genesis-phpbb",
+        "genesis-javascript"
+      ],
+      "reject": [
+        "genesis-grav",
+        "genesis-playwright"
+      ]
+    },
+    {
+      "id": "cross-platform-capability",
+      "prompt": "Add a 'login form' capability that works on Joomla, WordPress, Grav and phpBB without putting CMS code in the shared particle.",
+      "expect": [
+        "genesis-cms-integration",
+        "genesis-particles",
+        "genesis-task-workflow"
+      ],
+      "reject": [
+        "genesis-upstream-review"
+      ]
+    },
+    {
+      "id": "add-admin-field-type",
+      "prompt": "Add a new administrative field type for picking a gradient (two colours and an angle) with validation, saving, resetting and inheritance.",
+      "expect": [
+        "genesis-admin-fields",
+        "genesis-admin",
+        "genesis-javascript"
+      ],
+      "reject": [
+        "genesis-particles",
+        "genesis-particle-styles"
+      ]
+    },
+    {
+      "id": "admin-page",
+      "prompt": "Add a 'Cache' tab to the outline navigation in the administrator with a JSON endpoint that reports cache sizes.",
+      "expect": [
+        "genesis-admin",
+        "genesis-security"
+      ],
+      "reject": [
+        "genesis-admin-fields",
+        "genesis-themes"
+      ]
+    },
+    {
+      "id": "admin-dark-mode",
+      "prompt": "Some admin panels stay white in the Joomla Atum dark mode. Fix the admin colours.",
+      "expect": [
+        "genesis-admin",
+        "genesis-styles"
+      ],
+      "reject": [
+        "genesis-particle-styles"
+      ]
+    },
+    {
+      "id": "new-bootstrap-theme",
+      "prompt": "Create a new Bootstrap-based Genesis theme called Lumen from the Neon starter for Joomla, WordPress and Grav.",
+      "expect": [
+        "genesis-themes",
+        "genesis-styles",
+        "genesis-task-workflow"
+      ],
+      "reject": [
+        "genesis-upstream-review",
+        "genesis-phpbb"
+      ]
+    },
+    {
+      "id": "theme-scss-compile",
+      "prompt": "validate-wordpress-scss.php reports [FAIL] for the meridian theme after my change to the tokens.",
+      "expect": [
+        "genesis-styles",
+        "genesis-themes"
+      ],
+      "reject": [
+        "genesis-assets",
+        "genesis-javascript"
+      ]
+    },
+    {
+      "id": "layout-preset",
+      "prompt": "Add a new three-column layout preset to the Pulse theme and make sure the format 3 validator accepts it.",
+      "expect": [
+        "genesis-layout-manager",
+        "genesis-themes"
+      ],
+      "reject": [
+        "genesis-particle-styles"
+      ]
+    },
+    {
+      "id": "legacy-grid-audit",
+      "prompt": "Which legacy g-grid and g-block layout code is still in the themes and engine? Document its status but don't remove anything.",
+      "expect": [
+        "genesis-layout-manager",
+        "genesis-code-review"
+      ],
+      "reject": [
+        "genesis-build-release"
+      ]
+    },
+    {
+      "id": "visual-regression",
+      "prompt": "The showcase visual check fails on CI for pulse-engine-pricing at 390px but passes on my Windows machine. Investigate the visual regression.",
+      "expect": [
+        "genesis-particle-testing",
+        "genesis-playwright",
+        "genesis-ci-cd"
+      ],
+      "reject": [
+        "genesis-docker"
+      ]
+    },
+    {
+      "id": "e2e-admin-failure",
+      "prompt": "The admin-layout-manager Playwright spec fails on the WordPress project with a console error.",
+      "expect": [
+        "genesis-playwright",
+        "genesis-bug-investigation"
+      ],
+      "reject": [
+        "genesis-particle-testing"
+      ]
+    },
+    {
+      "id": "docker-environment",
+      "prompt": "bin/e2e --only-env hangs while provisioning the phpBB container. Get the Docker test sites running.",
+      "expect": [
+        "genesis-docker"
+      ],
+      "reject": [
+        "genesis-build-release",
+        "genesis-upstream-review"
+      ]
+    },
+    {
+      "id": "a11y-audit",
+      "prompt": "Audit the off-canvas mobile menu for keyboard and screen reader accessibility and fix what fails WCAG AA.",
+      "expect": [
+        "genesis-accessibility",
+        "genesis-javascript"
+      ],
+      "reject": [
+        "genesis-performance"
+      ]
+    },
+    {
+      "id": "write-regression-test",
+      "prompt": "Write a regression test for the outline ordering bug that only showed up on Linux, and run the suites on PHP 8.3 to 8.5.",
+      "expect": [
+        "genesis-testing"
+      ],
+      "reject": [
+        "genesis-playwright",
+        "genesis-docker"
+      ]
+    },
+    {
+      "id": "coverage-gap",
+      "prompt": "Which branches of the content manager are not covered by tests? Add meaningful tests for them.",
+      "expect": [
+        "genesis-testing",
+        "genesis-content-providers"
+      ],
+      "reject": [
+        "genesis-ci-cd"
+      ]
+    },
+    {
+      "id": "upstream-review",
+      "prompt": "Review the upstream project's commits since last spring and tell me which ones we should port. Don't merge anything.",
+      "expect": [
+        "genesis-upstream-review"
+      ],
+      "reject": [
+        "genesis-build-release",
+        "genesis-task-workflow"
+      ]
+    },
+    {
+      "id": "performance-regression",
+      "prompt": "Rendering the Argon home page got twice as slow after the last change; the compiled config cache seems to be rebuilt on every request.",
+      "expect": [
+        "genesis-performance",
+        "genesis-configuration",
+        "genesis-bug-investigation"
+      ],
+      "reject": [
+        "genesis-assets"
+      ]
+    },
+    {
+      "id": "frontend-weight",
+      "prompt": "Reduce the JavaScript and CSS that a page with a single carousel particle loads, without changing behaviour.",
+      "expect": [
+        "genesis-performance",
+        "genesis-assets",
+        "genesis-javascript"
+      ],
+      "reject": [
+        "genesis-dependency-management"
+      ]
+    },
+    {
+      "id": "release-package",
+      "prompt": "Prepare the release packages for version 5.7.0 and update the changelog, but don't publish anything yet.",
+      "expect": [
+        "genesis-build-release",
+        "genesis-documentation"
+      ],
+      "reject": [
+        "genesis-upstream-review"
+      ]
+    },
+    {
+      "id": "ci-failure",
+      "prompt": "The PHP Tests workflow fails only on the 8.3 job with a segmentation fault.",
+      "expect": [
+        "genesis-ci-cd",
+        "genesis-testing"
+      ],
+      "reject": [
+        "genesis-docker"
+      ]
+    },
+    {
+      "id": "update-dependency",
+      "prompt": "Update twig/twig to the latest 3.x release in every platform package and check nothing breaks.",
+      "expect": [
+        "genesis-dependency-management",
+        "genesis-testing"
+      ],
+      "reject": [
+        "genesis-twig"
+      ]
+    },
+    {
+      "id": "security-upload",
+      "prompt": "Review the file picker upload endpoint for path traversal and unsafe file types.",
+      "expect": [
+        "genesis-security",
+        "genesis-code-review"
+      ],
+      "reject": [
+        "genesis-admin-fields"
+      ]
+    },
+    {
+      "id": "service-registration",
+      "prompt": "Register a new 'fonts' service in the Genesis container with a service provider and use it from the admin.",
+      "expect": [
+        "genesis-php",
+        "genesis-admin"
+      ],
+      "reject": [
+        "genesis-dependency-management"
+      ]
+    },
+    {
+      "id": "config-not-persisting",
+      "prompt": "Page settings saved for an outline come back as the defaults after reload on WordPress.",
+      "expect": [
+        "genesis-configuration",
+        "genesis-bug-investigation",
+        "genesis-wordpress"
+      ],
+      "reject": [
+        "genesis-performance"
+      ]
+    },
+    {
+      "id": "twig-filter",
+      "prompt": "Add a Twig filter that formats a file size, usable in particle templates on every platform.",
+      "expect": [
+        "genesis-twig",
+        "genesis-php"
+      ],
+      "reject": [
+        "genesis-cms-integration"
+      ]
+    },
+    {
+      "id": "rename-stored-key",
+      "prompt": "Rename the 'colorsource' setting of all particles to 'stylesource' without breaking existing sites.",
+      "expect": [
+        "genesis-backward-compatibility",
+        "genesis-particles"
+      ],
+      "reject": [
+        "genesis-branding"
+      ]
+    },
+    {
+      "id": "legacy-branding-failure",
+      "prompt": "LegacyBrandingTest fails on a sample content file in the Valora theme. Fix it without removing licence notices.",
+      "expect": [
+        "genesis-branding"
+      ],
+      "reject": [
+        "genesis-upstream-review"
+      ]
+    },
+    {
+      "id": "architecture-question",
+      "prompt": "Where should code go that loads menus differently on each CMS, and how does the platform class override work?",
+      "expect": [
+        "genesis-architecture",
+        "genesis-cms-integration"
+      ],
+      "reject": [
+        "genesis-task-workflow"
+      ]
+    },
+    {
+      "id": "code-review-pr",
+      "prompt": "Review this branch's diff before I open a pull request.",
+      "expect": [
+        "genesis-code-review"
+      ],
+      "reject": [
+        "genesis-upstream-review",
+        "genesis-build-release"
+      ]
+    },
+    {
+      "id": "dead-code",
+      "prompt": "Find dead code in src/classes/Genesis/Component/Twig and tell me what is safe to delete.",
+      "expect": [
+        "genesis-code-review",
+        "genesis-twig"
+      ],
+      "reject": [
+        "genesis-documentation"
+      ]
+    },
+    {
+      "id": "docs-sync",
+      "prompt": "The content providers architecture doc is out of date with the code; update it.",
+      "expect": [
+        "genesis-documentation",
+        "genesis-content-providers"
+      ],
+      "reject": [
+        "genesis-skill-maintenance"
+      ]
+    },
+    {
+      "id": "frontend-js-bundle",
+      "prompt": "Add keyboard support to the frontend menu module in assets/common/application and rebuild the bundle.",
+      "expect": [
+        "genesis-javascript",
+        "genesis-accessibility"
+      ],
+      "reject": [
+        "genesis-admin"
+      ]
+    },
+    {
+      "id": "assets-rebuild",
+      "prompt": "I changed an engine SCSS partial; how do I rebuild genesis-core.css for production?",
+      "expect": [
+        "genesis-assets",
+        "genesis-styles"
+      ],
+      "reject": [
+        "genesis-build-release"
+      ]
+    },
+    {
+      "id": "skill-update",
+      "prompt": "The test runner moved to bin/run-tests; update the AI skills and make skills:check pass.",
+      "expect": [
+        "genesis-skill-maintenance"
+      ],
+      "reject": [
+        "genesis-documentation",
+        "genesis-build-release"
+      ]
+    },
+    {
+      "id": "negative-general-git",
+      "prompt": "How do I configure my global git user name?",
+      "expect": [],
+      "reject": [
+        "genesis-task-workflow",
+        "genesis-build-release",
+        "genesis-code-review"
+      ]
+    },
+    {
+      "id": "negative-unrelated-code",
+      "prompt": "Write a Python script that renames photos by their EXIF date.",
+      "expect": [],
+      "reject": [
+        "genesis-assets",
+        "genesis-task-workflow",
+        "genesis-php"
+      ]
+    },
+    {
+      "id": "negative-general-css",
+      "prompt": "Explain the difference between CSS grid and flexbox in general terms.",
+      "expect": [],
+      "reject": [
+        "genesis-styles",
+        "genesis-layout-manager"
+      ]
+    }
+  ]
+}

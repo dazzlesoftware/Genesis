@@ -4,9 +4,10 @@ ehthumbs.db
 Thumbs.db
 .phpunit.result.cache
 
-# Claude Code (local settings, tasks and worktrees)
-CLAUDE.md
-/.claude/
+# Claude Code (local settings, tasks and worktrees). The project skills in
+# .claude/skills are generated from .ai/skills and committed (npm run skills:sync).
+/.claude/*
+!/.claude/skills/
 
 # Local AI-assisted plans, audits, and working notes
 /local-notes/

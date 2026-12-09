@@ -27,7 +27,18 @@ final class LegacyBrandingTest extends TestCase
         $root = sys_get_temp_dir() . '/genesis-branding-' . bin2hex(random_bytes(4));
         mkdir($root . '/platforms/grav/genesis', 0777, true);
         mkdir($root . '/themes/x/images', 0777, true);
+        mkdir($root . '/.ai/skills/x', 0777, true);
+        mkdir($root . '/.claude/skills/x', 0777, true);
+        mkdir($root . '/.agents/skills/x', 0777, true);
         try {
+            // The AI agent instructions may name the upstream project; other .claude files may not.
+            file_put_contents($root . '/.ai/skills/x/SKILL.md', "Forked from Gantry 5\n");
+            file_put_contents($root . '/.claude/skills/x/SKILL.md', "Forked from Gantry 5\n");
+            file_put_contents($root . '/.agents/skills/x/SKILL.md', "Forked from Gantry 5\n");
+            file_put_contents($root . '/AGENTS.md', "Forked from Gantry 5\n");
+            file_put_contents($root . '/CLAUDE.md', "Forked from Gantry 5\n");
+            file_put_contents($root . '/.claude/notes.md', "gantry\n");
+            file_put_contents($root . '/docs.md', "see AGENTS.md: gantry\n");
             file_put_contents($root . '/readme.md', "Built on Gantry 5\nok\n");
             file_put_contents($root . '/themes/x/a.yaml', "link: https://twitter.com/Rocket-Theme\n");
             file_put_contents($root . '/themes/x/images/rockettheme.png', 'PNG');
@@ -38,12 +49,14 @@ final class LegacyBrandingTest extends TestCase
             sort($findings);
 
             self::assertSame([
+                '.claude/notes.md:1: gantry (gantry)',
+                'docs.md:1: see AGENTS.md: gantry (gantry)',
                 'platforms/grav/genesis/genesis.php:2: // gantry (gantry)',
                 'readme.md:1: Built on Gantry 5 (gantry)',
                 'themes/x/a.yaml:1: link: https://twitter.com/Rocket-Theme (rockettheme)',
                 'themes/x/images/rockettheme.png: file name (rockettheme)',
                 'vendor.php:1: url: https://genesis.org (upstream site)',
-            ], $findings, 'Grav\'s RocketTheme\\Toolbox is allowed; nothing else.');
+            ], $findings, 'Grav\'s RocketTheme\\Toolbox and the AI agent instructions are allowed; nothing else.');
         } finally {
             $remove = static function (string $path) use (&$remove): void {
                 if (is_dir($path)) {
