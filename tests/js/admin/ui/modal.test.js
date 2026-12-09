@@ -392,6 +392,28 @@ describe('ui/modal: dialog semantics and focus', () => {
         outside.remove();
     });
 
+    it('takes the focus when it opens, but leaves it on a field the dialog code focused first (slow machines)', () => {
+        vi.useFakeTimers();
+        try {
+            const plain = modal.open({ content: '<h4>Plain</h4>' });
+            vi.runAllTimers();
+            expect(document.activeElement).toBe(plain[0]);
+            modal.closeAll();
+            finishModalAnimations();
+
+            // The menu item dialog focuses its search field from afterOpen; on a slow runner that can happen before
+            // the dialog's own focus timer, which then took the focus away from the field.
+            const content = modal.open({
+                content: '<h4>Menu item</h4><div class="search"><input type="text"></div>',
+                afterOpen: (element) => element[0].querySelector('.search input').focus(),
+            });
+            vi.runAllTimers();
+            expect(document.activeElement).toBe(content[0].querySelector('.search input'));
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
     it('returns the focus to the element that opened it', () => {
         const opener = document.createElement('button');
         document.body.appendChild(opener);

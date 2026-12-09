@@ -3402,6 +3402,11 @@
     afterClose: null
   };
   var FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex], [contenteditable="true"]';
+  var focusDialog = function(content) {
+    if (!content.contains(document.activeElement)) {
+      content.focus();
+    }
+  };
   var labelDialog = function(content, options2) {
     let heading = content.querySelector("h1, h2, h3, h4, .g-modal-title, legend");
     let description = content.querySelector("#g-modal-describedby");
@@ -3522,7 +3527,7 @@
           elements.container.attribute("aria-hidden", "false");
           labelDialog(elements.content[0], options2);
           setTimeout(function() {
-            elements.content[0].focus();
+            focusDialog(elements.content[0]);
           }, 0);
           let selects = dom5("[data-selectize]");
           if (selects) {
@@ -3533,7 +3538,7 @@
         elements.container.attribute("aria-hidden", "false");
         labelDialog(elements.content[0], options2);
         setTimeout(function() {
-          elements.content[0].focus();
+          focusDialog(elements.content[0]);
         }, 0);
       }
       if (options2.showCloseButton) {

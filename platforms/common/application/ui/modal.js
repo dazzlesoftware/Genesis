@@ -61,6 +61,14 @@ let stored = new WeakMap(),
 
 const FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex], [contenteditable="true"]';
 
+// Moves the focus into the opened dialog, unless a control inside it already has it: a dialog's own code (the menu
+// item search, for example) may focus a field before this timer runs on a slow machine.
+const focusDialog = function(content) {
+    if (!content.contains(document.activeElement)) {
+        content.focus();
+    }
+};
+
 // Names the dialog after its first heading (or the `label` option): role="dialog" needs a name.
 const labelDialog = function(content, options) {
     let heading = content.querySelector('h1, h2, h3, h4, .g-modal-title, legend');
@@ -221,7 +229,7 @@ class Modal {
 
                 elements.container.attribute('aria-hidden', 'false');
                 labelDialog(elements.content[0], options);
-                setTimeout(function(){ elements.content[0].focus(); }, 0);
+                setTimeout(function(){ focusDialog(elements.content[0]); }, 0);
 
                 let selects = dom('[data-selectize]');
                 if (selects) { selects.selectize(); }
@@ -229,7 +237,7 @@ class Modal {
         } else {
             elements.container.attribute('aria-hidden', 'false');
             labelDialog(elements.content[0], options);
-            setTimeout(function(){ elements.content[0].focus(); }, 0);
+            setTimeout(function(){ focusDialog(elements.content[0]); }, 0);
         }
 
         // close button
