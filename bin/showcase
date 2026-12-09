@@ -223,7 +223,9 @@ function build(string $root, string $out, array $options): int
             if (!$ok) {
                 $failed[] = $theme;
             }
-            printf("  %-12s %s (%.0f s)%s\n", $theme, $ok ? 'ok' : 'FAILED', microtime(true) - $since, $ok ? '' : " - see tests/.showcase/.logs/{$theme}.log");
+            // A crash shows as a signal (11: segmentation fault), not as PHPUnit's exit code.
+            $reason = $status['signaled'] ? 'signal ' . $status['termsig'] : 'exit ' . $status['exitcode'];
+            printf("  %-12s %s (%.0f s)%s\n", $theme, $ok ? 'ok' : 'FAILED', microtime(true) - $since, $ok ? '' : " - {$reason}, see tests/.showcase/.logs/{$theme}.log");
         }
         usleep(200000);
     }
