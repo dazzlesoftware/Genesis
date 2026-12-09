@@ -16,8 +16,15 @@ mentions it.
 
 - No script creates the gitignored `platforms/*/*/{assets,engines}` and `themes/*/*/{common,custom}` links;
   the adapters still detect them as a development setup.
-- `com_genesis` is a legacy, non-namespaced component that uses a `RouterBase` router. Its behaviour on
-  Joomla 6 has not been verified (the Docker site runs Joomla 5 unless `GENESIS_JOOMLA_TAG` is set).
+- `com_genesis` is a legacy, non-namespaced component that uses a `RouterBase` router. It works on Joomla
+  6.2.2: the Joomla e2e suite (`GENESIS_JOOMLA_TAG=6-php8.3-apache`) passed except for the items below.
+  Modernising it to a namespaced component is still open.
+- The e2e screenshot baselines are taken on Joomla 5. On Joomla 6.2.2, `admin-particle-defaults-dark.png`
+  differs by 2% in every browser: Joomla 6's admin template puts the first field row of the particle forms
+  16px higher. Not a Genesis defect; Joomla 6 needs its own baselines if it is tested routinely.
+- *Verified, WebKit only.* `admin-a11y.spec.ts` "block settings open a named dialog": after 40 Tab presses
+  stay in the dialog, one Shift+Tab moves the focus out of it, in every WebKit run on Joomla 5 and 6
+  (Chromium and Firefox pass). The dialog's focus trap may not handle Shift+Tab the way WebKit reports it.
 - WordPress has Router FIXMEs and `MultiLantuageInterface.php` (typo). The theme-update hooks hard-code
   `argon` and `neon`.
 
@@ -25,13 +32,10 @@ mentions it.
 
 - Older test records and CHANGELOG entries say 48 themes; `themes/` has 49 (plus 49 `-child` folders, `base`
   and `neon-demo`). They are dated records, so they were left as written.
-- `engines/joomla/genesis-core/scss/joomla/theme/breakpoints/_bootstrap.scss` (imported by the Joomla
-  stylesheet of all 49 themes) keeps Bootstrap 2 / Joomla 3 rules (`.row-fluid`, `.span*`, `.offset*`, old
-  navbar classes), and some of them also style Bootstrap 5 classes and bare elements (`.row { margin-left:
-  0 }` below `md`, `.container-fluid`, `input`, `textarea`). Removing it changes Joomla pages of every theme:
-  do it with a visual comparison on Joomla. (The legacy `.g-grid` / `.g-block` grid itself is gone: no SCSS
-  selects it and no template emits it; the earlier count of about 2,600 selectors matched particle class
-  names such as `g-gridcontent-*`.)
+- Inert Bootstrap 2 leftovers: scoped `.row-fluid` selectors (`.row-striped .row-fluid`, `.row-fluid
+  .thumbnails`, `.row-fluid .row-reveal`) in `engines/joomla/genesis-core/scss/joomla/_typography.scss`
+  and 112 theme Joomla stylesheets. No markup uses `.row-fluid`, so they match nothing;
+  they can be deleted in a cleanup.
 - `bin/builder/generate-particle-styles.ps1` runs only in PowerShell. `generate-theme-particle-styles.php`
   hard-codes the Joomla vendor autoloader.
 - There is no phpBB SCSS validator, and the engine SCSS entry points are not validated by `bin/validate-*`.

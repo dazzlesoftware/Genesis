@@ -189,18 +189,9 @@
         <!-- The committed bundles end with a source map comment, but the .map files are not committed or
              packaged: browsers would request missing files. base.directory is always a folder under the
              build's temporary directory, never the repository. -->
-        <reflexive>
-            <fileset dir="${base.directory}">
-                <include name="**/*.css"/>
-                <include name="**/*.js"/>
-            </fileset>
-            <filterchain>
-                <replaceregexp>
-                    <regexp pattern="/\*# sourceMappingURL=[^*]*\*/" replace=""/>
-                    <regexp pattern="//# sourceMappingURL=\S+" replace=""/>
-                </replaceregexp>
-            </filterchain>
-        </reflexive>
+        <phingcall target="strip-source-maps">
+            <property name="strip.directory" value="${base.directory}" />
+        </phingcall>
 
         <zip destfile="${destination.file}.zip" prefix="${prefix}">
             <fileset dir="${base.directory}"/>
@@ -267,7 +258,29 @@
         </if>
     </target>
 
+    <!-- Removes the source map comments of the CSS and JavaScript in strip.directory (a folder under the build's
+         temporary directory). Runs before the checksums are written, and again in archive for packages without
+         checksums; it changes nothing the second time. -->
+    <target name="strip-source-maps">
+        <reflexive>
+            <fileset dir="${strip.directory}">
+                <include name="**/*.css"/>
+                <include name="**/*.js"/>
+            </fileset>
+            <filterchain>
+                <replaceregexp>
+                    <regexp pattern="/\*# sourceMappingURL=[^*]*\*/" replace=""/>
+                    <regexp pattern="//# sourceMappingURL=\S+" replace=""/>
+                </replaceregexp>
+            </filterchain>
+        </reflexive>
+    </target>
+
     <target name="checksum">
+        <!-- MD5SUMS lists the files as packaged, so the files are final first. -->
+        <phingcall target="strip-source-maps">
+            <property name="strip.directory" value="${source}" />
+        </phingcall>
         <exec executable="php" checkreturn="true">
             <arg value="${phing.dir}/generate-checksums.php" />
             <arg value="${source}" />

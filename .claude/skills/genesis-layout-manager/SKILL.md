@@ -56,8 +56,10 @@ description: "Works on Genesis layouts and the Layout Manager: layout format 3 f
 - No SCSS selects the legacy `.g-grid` / `.g-block` classes, and no template emits them; the admin particle
   preview uses `container` / `row` / `col` too. Classes such as `g-gridcontent-*`, `g-blockcontent-*` or
   `g-block-divider` are particle and theme class names, not the legacy grid.
-- `engines/joomla/genesis-core/scss/joomla/theme/breakpoints/_bootstrap.scss` still has Bootstrap 2 /
-  Joomla 3 rules.
+- The Bootstrap 2 grid of Joomla 3 (`.row-fluid`, `.span*`, `.offset*`) is gone from the Joomla breakpoint
+  styles. `JoomlaLegacyBootstrapCssTest` fails on an unscoped `[class*="span"]` / `[class*="offset"]` or bare
+  `.spanN` / `.offsetN` selector, which would style any class containing those letters. A few scoped
+  `.row-fluid` selectors remain in Joomla typography SCSS; they match nothing on a Bootstrap 5 page.
 - New code uses Bootstrap grid classes and must not add `g-grid` / `g-block` layout markup or `.size-*`
   classes. Cleaning up the existing usage is separate, approved work.
 

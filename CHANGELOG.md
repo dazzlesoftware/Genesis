@@ -17,7 +17,9 @@
       - Fixed particle options on hosts with the PHP `yaml` extension, which reads an unquoted `yes`, `no` or `y` as a boolean: Pelagia's Topic List rejected its own "Featured ?" values, Axiom's Flipping Cards lost its Y axis, and the Yes/No labels of Bastion, Umber, Meridian and the Grav plugin settings showed as 1 or empty. A unit test keeps such words quoted.
       - Fixed the order of outlines found in configuration folders (outline lists, assignment matching): by name on every file system; Linux returned directory order, which could decide between outlines with the same score.
       - Fixed motion for visitors who ask for less of it (`prefers-reduced-motion`, WCAG 2.2.2): Swiper carousels (`data-g-swiper`, e.g. Omicron's Slider) no longer autoplay, and Dynamic Tabs show the selected panel without the fade or slide animation.
+      - Fixed admin dialogs: on a slow computer the dialog could take the focus back from the field it had just focused (the menu item dialog's search box); a dialog now keeps the focus where its own code put it.
       - Fixed Pie Progress: the ring shows its value at once for visitors who ask for reduced motion, and a duration of `0` no longer falls back to the default 1.8 s animation.
+      - Fixed Pulse media cards (Media Carousel, Media Grid): the title and channel links were too close together for small touch targets (WCAG 2.5.8); the channel line has a little more space above it, a title clamped to two lines no longer keeps the box of its hidden third line over the channel link, and on overlay cards the channel and meta text stay on one line so a long text no longer pushes the title off the top of the card.
       - Changed: the version starts at 1.0.0 everywhere: `GENESIS_VERSION`, `VERSION`, `package.json`, the phpBB `composer.json`, and the framework version themes require (1.0). `isCompatible()` accepts 1.0 and later. Docblock `@since` and `@deprecated` tags and admin messages no longer give legacy version numbers.
       - Fixed `gulp` with no task name ("Task never defined: default"): it builds CSS and JavaScript and minifies them, like `gulp all`. `gulp --install` still installs the dependencies.
       - Fixed `package-build.sh` and `package-build.bat`, which rejected the `phpbb-dev` and `phpbb-prod` targets.
@@ -39,6 +41,7 @@
 
       - Security: removed an update server on a domain Genesis does not control from the package manifest; the template update links of the update XML use `updates.dazzlecms.org` and the download links the GitHub releases.
       - Fixed the site search of the theme search particles: it submitted to `com_search`, which Joomla 4 and later no longer have; it uses Smart Search (`com_finder`).
+      - Fixed the Joomla stylesheet of every theme carrying the Bootstrap 2 grid of Joomla 3: its `[class*="span"]` rule floated, and added a 20px margin to, any element with "span" in a class name between the md breakpoints, which moved the price of the Aquila, Atelier and Meridian pricing tables on tablets. The Bootstrap 2 rules are removed; the Joomla pages checked (home, article, login, password reset, search, blog at 390 to 1440 pixels) render identically otherwise.
       - Removed the Joomla 3 code paths (`Version::MAJOR_VERSION < 4`) and the legacy `version` attribute of the extension and template manifests; Genesis requires Joomla 5 or later.
 
 3. [WordPress](#wordpress)
