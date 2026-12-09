@@ -266,13 +266,13 @@
                 }
             }
         }
-        // 4 Columns
+        // 5 Columns (tablets: two columns, as on phones; 55% made the second column overflow the page)
         &.cols-5 {
             .g-mosaic-grid-item, .g-mosaic-grid-sizer, {
                 width: 20%;
 
                 @include media-breakpoint-only(md) {
-                    width: 55%;
+                    width: 50%;
                 }
                 @include media-breakpoint-down(md) {
                     width: 50%;
