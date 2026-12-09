@@ -56,15 +56,25 @@ jobs:
         run: |
           composer install --no-interaction --no-progress
           vendor/bin/phpstan analyse --no-progress --memory-limit=2G
+      - name: Enable core dumps
+        # A PHP crash (signal 11) leaves a core file; on failure its backtrace becomes an annotation.
+        run: |
+          sudo apt-get -y install -qq gdb < /dev/null > /dev/null
+          sudo sysctl -q -w kernel.core_pattern=/tmp/core.%e.%p
+          echo "::notice title=PHP::$(php -v | head -n 1) / $(php -m | grep -v '^\[' | grep -v '^$' | tr '\n' ' ')"
       - name: Run PHP tests
         # On failure the summary and the failing tests become error annotations, readable on the run page.
         run: |
           set -o pipefail
+          ulimit -c unlimited
           php bin/test --current 2>&1 | tee php-tests.log && exit 0
           # One multi-line annotation each (a step keeps only 10): %, CR and LF are escaped.
           annotate() { printf '::error title=%s::%s\n' "$1" "$(head -c 6000 | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | awk '{printf "%s%%0A", $0}')"; }
           sed -n '/=== Summary ===/,$p' php-tests.log | annotate Summary
           grep -E -A14 '^[0-9]+\) ' php-tests.log | annotate 'Failing tests'
           grep -E -B2 -A3 'exit code|Segmentation|Fatal error|^--- [a-z0-9-]+ ---$' php-tests.log | annotate 'Crashes and failing themes'
+          for core in $(ls /tmp/core.* 2>/dev/null | head -n 3); do
+            sudo gdb -batch -ex 'bt 30' "$(command -v php)" "$core" 2>&1 | grep -E '^#' | annotate "Backtrace $(basename "$core")"
+          done
           exit 1
 
