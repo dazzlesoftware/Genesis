@@ -64,7 +64,9 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.3
+          # PHP 8.3 on the runner crashes (signal 11) building some themes (docs/testing/KNOWN_ISSUES.md);
+          # 8.3 compatibility is tested by the PHP Tests workflow.
+          php-version: 8.4
           extensions: opcache, gd, zip
           tools: composer:v2
           coverage: none
