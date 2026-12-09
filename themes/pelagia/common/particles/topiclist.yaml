@@ -77,10 +77,10 @@ form:
                   label: Featured ?
                   description: Decide if you want following article to be featured or not
                   placeholder: 'Featured article ?'
-                  default: no
+                  default: 'no'
                   options:
-                      yes: Yes
-                      no: No
+                      'yes': 'Yes'
+                      'no': 'No'
                 .image:
                   type: input.imagepicker
                   label: Promo Image

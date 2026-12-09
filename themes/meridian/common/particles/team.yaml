@@ -75,8 +75,8 @@ form:
                   placeholder: 'Select...'
                   default: notempty
                   options:
-                      notempty: No
-                      empty: Yes
+                      notempty: 'No'
+                      empty: 'Yes'
 
                 .nameonly:
                   type: select.selectize
@@ -85,8 +85,8 @@ form:
                   placeholder: 'Select...'
                   default: nameonlyno
                   options:
-                      nameonlyno: No
-                      nameonlyyes: Yes
+                      nameonlyno: 'No'
+                      nameonlyyes: 'Yes'
 
                 .image:
                   type: input.imagepicker

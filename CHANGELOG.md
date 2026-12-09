@@ -14,6 +14,7 @@
       - Fixed configuration folders outside the site root on Linux and macOS: their absolute path lost its leading slash, so their files were looked up under the site root.
       - Fixed the order of the outlines a theme installs from its `install/outlines` folders: by name on every file system (Linux returned them in directory order).
       - Fixed the PHP test runner on hosts with PHP's default `max_input_vars` (1000): the settings forms of the larger themes post more fields, as sites need a higher limit for them too.
+      - Fixed particle options on hosts with the PHP `yaml` extension, which reads an unquoted `yes`, `no` or `y` as a boolean: Pelagia's Topic List rejected its own "Featured ?" values, Axiom's Flipping Cards lost its Y axis, and the Yes/No labels of Bastion, Umber, Meridian and the Grav plugin settings showed as 1 or empty. A unit test keeps such words quoted.
 
 2. [Joomla](#joomla)
 

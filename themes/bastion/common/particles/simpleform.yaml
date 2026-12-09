@@ -88,8 +88,8 @@ form:
           description: Make field required to fill.
           default: enabled
           options:
-            enabled: Yes
-            disabled: No
+            enabled: 'Yes'
+            disabled: 'No'
         .min:
           type: input.number
           label: Minimum Value (Spinner only)

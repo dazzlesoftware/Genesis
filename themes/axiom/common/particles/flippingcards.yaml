@@ -28,10 +28,10 @@ form:
       label: Axis
       description: The axis that you want card to rotate around.
       placeholder: 'Select...'
-      default: y
+      default: 'y'
       options:
         x: X - Axis
-        y: Y - Axis
+        'y': 'Y - Axis'
 
     trigger:
       type: select.select

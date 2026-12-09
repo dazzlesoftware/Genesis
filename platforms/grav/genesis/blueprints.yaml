@@ -57,8 +57,8 @@ form:
       highlight: 1
       default: 0
       options:
-        1: Yes
-        0: No
+        1: 'Yes'
+        0: 'No'
       validate:
         type: bool
 
@@ -69,8 +69,8 @@ form:
       highlight: 1
       default: 0
       options:
-        1: Yes
-        0: No
+        1: 'Yes'
+        0: 'No'
       validate:
         type: bool
 
