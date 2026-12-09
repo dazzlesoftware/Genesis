@@ -30,7 +30,10 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: opcache, gd, zip
+          # Only what Genesis, Composer and the tests use ("none" unloads the runner's ~80 shared
+          # extensions; with them PHP 8.3 crashed with signal 11 in a different test each run).
+          # yaml is kept: hosts with it read YAML 1.1 (YamlBooleanLiteralsTest).
+          extensions: none, ctype, curl, dom, fileinfo, filter, gd, iconv, intl, mbstring, opcache, openssl, pdo, pdo_sqlite, phar, posix, session, simplexml, sodium, sqlite3, tokenizer, xml, xmlreader, xmlwriter, yaml, zip, zlib
           tools: composer:v2, phpunit
           coverage: none
         env:

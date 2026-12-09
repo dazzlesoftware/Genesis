@@ -230,6 +230,9 @@ class ConfigFileFinder
                     $list[$basename] = ['file' => $filename, 'modified' => filemtime($base . $filename)];
                 }
             }
+
+            // By name, as detectRecursive() and detectAll(): a directory listing has no order on Linux.
+            ksort($list, SORT_STRING);
         }
 
         return $list;
