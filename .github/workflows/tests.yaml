@@ -57,5 +57,11 @@ jobs:
           composer install --no-interaction --no-progress
           vendor/bin/phpstan analyse --no-progress --memory-limit=2G
       - name: Run PHP tests
-        run: php bin/test --current
+        # On failure the summary and the failing tests become error annotations, readable on the run page.
+        run: |
+          set -o pipefail
+          php bin/test --current 2>&1 | tee php-tests.log && exit 0
+          sed -n '/=== Summary ===/,$p' php-tests.log | sed 's/^/::error title=Summary::/'
+          grep -E -A4 '^[0-9]+\) |^--- [a-z0-9-]+ ---$|exit code|Segmentation|Fatal error' php-tests.log | head -n 60 | sed 's/^/::error title=Failure::/'
+          exit 1
 
