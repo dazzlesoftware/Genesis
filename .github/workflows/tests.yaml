@@ -31,9 +31,10 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           # Only what Genesis, Composer and the tests use ("none" unloads the runner's ~80 shared
-          # extensions; with them PHP 8.3 crashed with signal 11 in a different test each run).
-          # yaml is kept: hosts with it read YAML 1.1 (YamlBooleanLiteralsTest).
-          extensions: none, ctype, curl, dom, fileinfo, filter, gd, iconv, intl, mbstring, opcache, openssl, pdo, pdo_sqlite, phar, posix, session, simplexml, sodium, sqlite3, tokenizer, xml, xmlreader, xmlwriter, yaml, zip, zlib
+          # extensions). yaml is kept: hosts with it read YAML 1.1 (YamlBooleanLiteralsTest).
+          # PHP 8.3 runs without OPcache: with it, the runner's 8.3 build crashed with signal 11 in a
+          # different test each run (docs/testing/KNOWN_ISSUES.md).
+          extensions: none, ctype, curl, dom, fileinfo, filter, gd, iconv, intl, mbstring, openssl, pdo, pdo_sqlite, phar, posix, session, simplexml, sodium, sqlite3, tokenizer, xml, xmlreader, xmlwriter, yaml, zip, zlib${{ matrix.php != '8.3' && ', opcache' || '' }}
           tools: composer:v2, phpunit
           coverage: none
         env:
