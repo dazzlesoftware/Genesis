@@ -22,7 +22,8 @@ npx gulp css                                # same tasks directly: css, js, mini
 
 On Windows, use the matching `bin\tools\windows\*.bat` scripts. Node 20.19+ is required.
 
-- The gulpfile has no `default` task. Always name a task: `npx gulp all`.
+- `npx gulp` with no task runs `all`. With `--install` (or `--update`, `--deps`), the default task installs
+  the npm dependencies of every package folder instead.
 - Development output is expanded, with source maps. `--prod` (`-p`) compresses CSS and minifies JS without
   maps.
 - **CSS outputs (committed):**

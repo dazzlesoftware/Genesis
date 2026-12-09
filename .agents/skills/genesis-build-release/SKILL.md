@@ -29,19 +29,26 @@ composer build-prod               # release packages (version from CHANGELOG.md)
 - **Dev dependencies:** the build refuses to run if any `platforms/*/*/vendor` has them installed. Run
   `php bin/composer-install`, which installs without dev packages. The `bin/tools/*/composer-install-all`
   wrappers install dev packages.
-- **phpBB:** the wrappers `bin/tools/unix/package-build.sh` and `bin\tools\windows\package-build.bat` do not
-  accept the phpBB targets. Use `php bin/build phpbb-dev`.
+- **Wrappers:** `bin/tools/unix/package-build.sh` and `bin\tools\windows\package-build.bat` accept every
+  target (`dev`, `prod`, and `joomla-`, `wordpress-`, `grav-`, `phpbb-` with `-dev` or `-prod`).
 
 Package names and contents: [references/packages.md](references/packages.md).
 
-## Versioning (inconsistent today: see `.ai/FINDINGS.md`)
+## Versioning
+
+Genesis versions start at 1.0.0. These sources must agree:
 
 | Source | Used for |
 |:--|:--|
 | First line of `CHANGELOG.md` | Package version (builder) |
 | `VERSION` | Test bootstrap (`GENESIS_VERSION` in tests) |
-| `GENESIS_VERSION` in `src/RealLoader.php` | Runtime version, CSS checksums |
-| `genesis.version` in `bin/builder/build.xml` | Minimum framework version required by packaged themes |
+| `GENESIS_VERSION` in `src/RealLoader.php` | Runtime version, CSS checksums, update checks |
+| `version` in `package.json`, `package-lock.json` and `platforms/phpbb/genesis/composer.json` | npm and the phpBB extension |
+
+The minimum framework version themes need is separate, and changes only when themes need a newer framework:
+`genesis.version` in `bin/builder/build.xml`, `requiredGenesisVersion` in the themes' Joomla `install.php`
+and WordPress `functions.php`, and `$genesis` in the Grav theme classes (from `bin/generate-grav-themes.php`).
+`Genesis::isCompatible()` rejects versions below 1.0.
 
 Do not change version numbers unless a release is being prepared and the maintainer has chosen the version.
 Then change every source together.

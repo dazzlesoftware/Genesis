@@ -212,7 +212,7 @@ class ThemeDetails implements \ArrayAccess
 
     /**
      * @return string|null
-     * @deprecated 5.1.5
+     * @deprecated 1.0.0
      */
     public function getParent(): ?string
     {

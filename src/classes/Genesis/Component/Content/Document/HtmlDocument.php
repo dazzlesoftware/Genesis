@@ -361,7 +361,7 @@ class HtmlDocument
     /**
      * @param string $framework
      * @return bool
-     * @deprecated 5.3
+     * @deprecated 1.0.0
      */
     public static function load(string $framework): bool
     {

@@ -7,7 +7,7 @@ beforeAll(async () => {
 });
 
 beforeEach(() => {
-    adminContainer('<a href="#" data-changelog="5.4.0">Changelog</a>');
+    adminContainer('<a href="#" data-changelog="1.0.0">Changelog</a>');
 });
 
 const changelog = `<div id="g-changelog"><ol>
@@ -27,7 +27,7 @@ describe('changelog modal', () => {
         const call = fetch.calls[0];
         expect(call.url).toBe('/administrator/index.php?option=com_genesis&view=changelog&format=json');
         expect(call.method).toBe('POST');
-        expect(formBody(call.body)).toEqual({ version: '5.4.0' });
+        expect(formBody(call.body)).toEqual({ version: '1.0.0' });
 
         const modal = document.querySelector('.genesis-modal-changelog');
         expect(modal).not.toBeNull();

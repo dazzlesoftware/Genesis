@@ -366,7 +366,7 @@ abstract class Platform
     /**
      * @param array|string $dependencies
      * @return bool
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function checkDependencies(array|string $dependencies): bool
     {

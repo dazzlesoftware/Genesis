@@ -258,7 +258,7 @@ abstract class AbstractTheme
     }
 
     /**
-     * @deprecated 5.0.2
+     * @deprecated 1.0.0
      */
     public function debug(): bool
     {
@@ -266,7 +266,7 @@ abstract class AbstractTheme
     }
 
     /**
-     * @deprecated 5.1.5
+     * @deprecated 1.0.0
      */
     public function add_to_context(array $context): array
     {
@@ -274,7 +274,7 @@ abstract class AbstractTheme
     }
 
     /**
-     * @deprecated 5.1.5
+     * @deprecated 1.0.0
      */
     public function add_to_twig(Environment $twig, ?LoaderInterface $loader = null): Environment
     {

@@ -306,7 +306,7 @@ abstract class Genesis extends Container
             return $collection->copy();
         });
 
-        // @deprecated 5.3
+        // @deprecated 1.0.0
         $instance['configurations'] = $instance->factory(static function ($c) {
             if (\GENESIS_DEBUGGER) {
                 Debugger::addMessage('Depredated call: genesis.configurations');
@@ -412,7 +412,7 @@ abstract class Genesis extends Container
      * you may want to use.
      *
      * <code>
-     * if ($genesis->isCompatible('5.0.1')) {
+     * if ($genesis->isCompatible('1.0.0')) {
      *      // You can do it in the new way.
      * } else {
      *     // Revert to the old way to display an error message.
@@ -425,13 +425,13 @@ abstract class Genesis extends Container
      */
     public function isCompatible(string $version): bool
     {
-        // If requested version is smaller than 5.0-rc, it's not compatible.
-        if (version_compare($version, '5.0-rc', '<')) {
+        // Genesis starts at 1.0; anything older (or not a version) is not compatible.
+        if (version_compare($version, '1.0', '<')) {
             return false;
         }
 
         // Development version support.
-        if ($version === '5.3' || $this->isDev()) {
+        if ($this->isDev()) {
             return true;
         }
 

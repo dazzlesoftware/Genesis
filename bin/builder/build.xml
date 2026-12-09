@@ -10,7 +10,7 @@
     allow the build file to be platform independent as not path information resides within
     any of the build files.
 
-    Example: ./build.php dev -Dxml.version=5.5-dev
+    Example: ./build.php dev -Dxml.version=1.0-dev
 
     Parameters: (with default values - adjust the directories in PHPSTORM to your individual setup)
     -Dproject_dir=../../                   (= git/genesis)
@@ -43,7 +43,7 @@
         <not><isset property="update_versions" /></not>
     </condition>
     <!-- Minimum framework version required by packaged themes. -->
-    <condition property="genesis.version" value="5.5">
+    <condition property="genesis.version" value="1.0">
         <not><isset property="genesis.version" /></not>
     </condition>
 

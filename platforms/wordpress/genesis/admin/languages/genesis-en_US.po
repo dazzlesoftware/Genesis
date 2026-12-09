@@ -555,7 +555,7 @@ msgid "GENESIS_PLATFORM_ATOMS_DISABLED_DESC"
 msgstr "This atom has been disabled and it won't be rendered on front-end. You can still configure, move and delete."
 
 msgid "GENESIS_PLATFORM_ATOMS_DEPRECATED_MESSAGE"
-msgstr "The above Atoms have been imported from the current Outline Layout. Since Genesis 5.2.0 Atoms are no longer located in the Layout Manager. While we are automatically migrating the Atoms for you, please ensure all the settings are correct and resave the Page Settings, as well as the Layout, if needed."
+msgstr "The above Atoms have been imported from the current Outline Layout. Atoms are no longer located in the Layout Manager. While we are automatically migrating the Atoms for you, please ensure all the settings are correct and resave the Page Settings, as well as the Layout, if needed."
 
 msgid "GENESIS_PLATFORM_LM_LOAD_PRESET"
 msgstr "Load Preset"
@@ -594,7 +594,7 @@ msgid "GENESIS_PLATFORM_PARTICLE_DEFAULTS_FROM_BASE"
 msgstr "You can define default options for Particles from <a %s href=\"%s\">%s</a>."
 
 msgid "GENESIS_PLATFORM_PARTICLE_DEFAULTS_WARNING"
-msgstr "As of Genesis v5.3.0, the <strong>%s</strong> (previously known as <strong>Settings</strong>) tab in the Genesis admin has been hidden. This was done to cut down on any confusion as it presents an extra level of inheritance that is only needed for advanced usage cases."
+msgstr "The <strong>%s</strong> (previously known as <strong>Settings</strong>) tab in the Genesis admin has been hidden. This was done to cut down on any confusion as it presents an extra level of inheritance that is only needed for advanced usage cases."
 
 msgid "GENESIS_PLATFORM_PARTICLE_DEFAULTS_ENTER"
 msgstr "If required, you can still enter to this administrative panel by <a %s href=\"%s\">clicking here</a>."

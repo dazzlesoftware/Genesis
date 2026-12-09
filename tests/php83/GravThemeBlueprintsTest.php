@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
  * declare what Grav's package manager checks: the Grav versions the theme runs on and the Genesis
  * plugin version it needs.
  *
- * Regressions: the themes required "genesis >=5.5" (a legacy version number; Genesis is 1.x), which
+ * Regressions: the themes required a legacy Genesis version number (Genesis starts at 1.0), which
  * the plugin never satisfies, and declared no compatibility, so Grav 2 listed them as Grav 1.7-only.
  */
 final class GravThemeBlueprintsTest extends TestCase

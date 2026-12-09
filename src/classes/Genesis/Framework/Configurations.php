@@ -12,7 +12,7 @@ declare(strict_types=1);
 namespace Genesis\Framework;
 
 /**
- * @deprecated 5.1.1
+ * @deprecated 1.0.0
  */
 class Configurations extends Outlines
 {

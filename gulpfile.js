@@ -317,4 +317,9 @@ exports.css = css;
 exports.js = js;
 exports.minify = minify;
 exports.all = gulp.series(css, js, minify);
-exports.defaults = gulp.series(css, js, minify)
+// Kept for existing scripts; `gulp` alone (the default task) does the same.
+exports.defaults = exports.all;
+// `gulp --install` (and its aliases, above) registers its own default task that installs dependencies.
+if (!gulp.task('default')) {
+    exports.default = exports.all;
+}

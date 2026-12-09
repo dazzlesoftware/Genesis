@@ -15,7 +15,7 @@ use Genesis\Component\Theme\AbstractTheme;
 use Genesis\Component\Theme\ThemeTrait;
 
 /**
- * @deprecated 5.1.5
+ * @deprecated 1.0.0
  */
 abstract class Theme extends AbstractTheme
 {

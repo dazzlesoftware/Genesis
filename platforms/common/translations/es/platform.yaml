@@ -189,7 +189,7 @@ GENESIS_PLATFORM_NO_THEMES_INSTALLED: "No hay temas instalados"
 GENESIS_PLATFORM_ATOMS: "Átomos"
 GENESIS_PLATFORM_ATOMS_CONFIGURE_SETTINGS: "Configurar los ajustes de Átomos"
 GENESIS_PLATFORM_ATOMS_DISABLED_DESC: "Este átomo se ha deshabilitado y no se procesará en el front-end. Todavía puede configurar, mover y eliminar."
-GENESIS_PLATFORM_ATOMS_DEPRECATED_MESSAGE: "Los átomos anteriores se han importado del diseño actual. Dado que Genesis 5.2.0, los átomos ya no se encuentran en el Administrador de diseño. Si bien estamos migrando automáticamente los átomos por usted, asegúrese de que todas las configuraciones sean correctas y vuelva a guardar las configuraciones de página, así como el diseño, si es necesario."
+GENESIS_PLATFORM_ATOMS_DEPRECATED_MESSAGE: "Los átomos anteriores se han importado del diseño actual. Los átomos ya no se encuentran en el Administrador de diseño. Si bien estamos migrando automáticamente los átomos por usted, asegúrese de que todas las configuraciones sean correctas y vuelva a guardar las configuraciones de página, así como el diseño, si es necesario."
 GENESIS_PLATFORM_LM_LOAD_PRESET: "Cargar Preajuste"
 GENESIS_PLATFORM_LM_CLEAR_LAYOUT: "Limpiar"
 GENESIS_PLATFORM_LM_PRESET_UNKNOWN: "Desconocido"
@@ -203,7 +203,7 @@ GENESIS_PLATFORM_SAVE_CONTENT_SETTINGS: "Guardar Configuración de contenido"
 GENESIS_PLATFORM_CREATE_OUTLINE: "Crear Nueva Plantilla"
 
 GENESIS_PLATFORM_PARTICLE_DEFAULTS_FROM_BASE: 'Puede definir opciones predeterminadas para Partículas desde <a %s href="%s">%s</a>.'
-GENESIS_PLATFORM_PARTICLE_DEFAULTS_WARNING: 'A partir de Genesis v5.3.0, el <strong>%s</strong> (anteriormente conocido como <strong>Ajustes</strong>) la pestaña del administrador de Genesis se ha ocultado. Esto se hizo para reducir cualquier confusión, ya que presenta un nivel adicional de herencia que solo es necesario para casos de uso avanzado.'
+GENESIS_PLATFORM_PARTICLE_DEFAULTS_WARNING: 'El <strong>%s</strong> (anteriormente conocido como <strong>Ajustes</strong>) la pestaña del administrador de Genesis se ha ocultado. Esto se hizo para reducir cualquier confusión, ya que presenta un nivel adicional de herencia que solo es necesario para casos de uso avanzado.'
 GENESIS_PLATFORM_PARTICLE_DEFAULTS_ENTER: 'Si es necesario, aún puede ingresar a este panel administrativo haciendo clik <a %s href="%s">aquí</a>.'
 GENESIS_PLATFORM_PARTICLE_PREVIEW: "¡Atención! Esta es una vista de solo lectura de la partícula que seleccionó. Cualquier cambio realizado aquí no se puede guardar."
 GENESIS_PLATFORM_ATOM_PREVIEW: "¡Atención! Esta es una vista de solo lectura del Átomo que seleccionó. Cualquier cambio realizado aquí no se puede guardar."

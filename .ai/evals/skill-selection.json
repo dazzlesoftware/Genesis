@@ -303,7 +303,7 @@
     },
     {
       "id": "release-package",
-      "prompt": "Prepare the release packages for version 5.7.0 and update the changelog, but don't publish anything yet.",
+      "prompt": "Prepare the release packages for version 1.1.0 and update the changelog, but don't publish anything yet.",
       "expect": [
         "genesis-build-release",
         "genesis-documentation"

@@ -33,8 +33,8 @@ foreach (new DirectoryIterator($themesDirectory) as $theme) {
 
     $style = file_get_contents($templateFiles . '/style.css');
     $style = str_replace(
-        ['Argon Child', 'the Argon Genesis theme', 'argon'],
-        ["{$displayName} Child", "the {$displayName} Genesis theme", "wp_{$name}"],
+        ['Argon Child', 'the Argon Genesis theme', 'Template: wp_argon'],
+        ["{$displayName} Child", "the {$displayName} Genesis theme", "Template: wp_{$name}"],
         $style
     );
     file_put_contents($childDirectory . '/style.css', $style);

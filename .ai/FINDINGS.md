@@ -7,25 +7,14 @@ mentions it.
 
 ## Versions and release
 
-- *Verified.* The version is different in four places:
-
-  | Source | Value | Used by |
-  |:--|:--|:--|
-  | First line of `CHANGELOG.md` | `1.0.0` | `bin/build` |
-  | `VERSION` | `5.6.2` | `tests/integration/bootstrap.php` |
-  | `src/RealLoader.php` (`GENESIS_VERSION`) | `5.6.1` | runtime |
-  | `package.json` | `5.4.0` | npm |
-  | `bin/builder/build.xml` (`genesis.version`) | `5.5` | minimum framework version required by themes |
+- The runtime version (`GENESIS_VERSION` in `src/RealLoader.php`) is a literal, not a build token, so it must
+  be changed by hand with the other version sources (see `genesis-build-release`).
 - `Genesis::isDev()` checks for `@version@`, which the source never contains.
 
 ## Build and assets
 
-- *Verified.* `gulpfile.js` exports `defaults`, not `default`, so a plain `gulp` call fails. The Phing
-  `assets-prod` target, which runs `gulp --prod`, is affected but unused.
 - Packages ship the committed development bundles. Their `sourceMappingURL` points at `.map` files, which are
   gitignored.
-- *Verified.* `bin/tools/unix/package-build.sh` and `bin/tools/windows/package-build.bat` reject the
-  `phpbb-dev` and `phpbb-prod` targets. `php bin/build phpbb-dev` works.
 - `bin/tools/*/composer-install-all` installs dev dependencies. `bin/build` then refuses to package until
   `php bin/composer-install` (no-dev) has run.
 - There are three partially duplicated gulpfiles. `engines/common/genesis-core/gulpfile.js` still uses
@@ -62,14 +51,10 @@ mentions it.
 
 ## Themes, particles, layouts
 
-- *Verified.* `README.md` calls the Layout Manager "drag-and-drop". It has no drag and drop by design
-  (`docs/architecture/layout-manager.md`, `platforms/common/application/lm/editor.js`).
-- *Verified.* The README says "50 themes", but `themes/` has 49 themes (plus 49 `-child` folders, `base` and
-  `neon-demo`). Other documents say 48 or 49.
+- Older documents and CHANGELOG entries say 48 themes; `themes/` has 49 (plus 49 `-child` folders, `base`
+  and `neon-demo`).
 - The particle counts in the design-system docs (135, ~1,090) do not match the code: 69 engine blueprints,
   19 platform-engine blueprints and 955 theme blueprints.
-- *Verified.* The WordPress child themes `argon-child` and `neon-child` declare `Template: argon` / `neon`,
-  but the parents are installed as `wp_argon` / `wp_neon`. The other children use `wp_<name>`.
 - Legacy layout code is still present but not removed:
   - The layout templates emit Bootstrap `row` / `col` / `container`.
   - Theme SCSS still targets `.g-grid` / `.g-block` (about 2,600 selectors), and 53 theme Twig files emit

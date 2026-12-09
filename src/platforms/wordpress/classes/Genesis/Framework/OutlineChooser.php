@@ -12,6 +12,6 @@ declare(strict_types=1);
 namespace Genesis\Framework;
 
 /**
- * @deprecated 5.3.0
+ * @deprecated 1.0.0
  */
 class OutlineChooser extends Assignments {}

@@ -25,7 +25,7 @@ use Genesis\Component\Serializable\Serializable;
  * echo $outerBlock;
  *
  * @package Genesis\Component\Content\Block
- * @since 5.4.3
+ * @since 1.0.0
  */
 class ContentBlock implements ContentBlockInterface
 {
@@ -45,7 +45,7 @@ class ContentBlock implements ContentBlockInterface
     /**
      * @param string $id
      * @return static
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public static function create(?string $id = null): static
     {
@@ -55,7 +55,7 @@ class ContentBlock implements ContentBlockInterface
     /**
      * @param array $serialized
      * @return ContentBlockInterface
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public static function fromArray(array $serialized): ContentBlockInterface
     {
@@ -80,7 +80,7 @@ class ContentBlock implements ContentBlockInterface
      * Block constructor.
      *
      * @param string $id
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function __construct(?string $id = null)
     {
@@ -89,7 +89,7 @@ class ContentBlock implements ContentBlockInterface
 
     /**
      * @return string
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function getId(): string
     {
@@ -98,7 +98,7 @@ class ContentBlock implements ContentBlockInterface
 
     /**
      * @return string
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function getToken(): string
     {
@@ -107,7 +107,7 @@ class ContentBlock implements ContentBlockInterface
 
     /**
      * @return array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function toArray(): array
     {
@@ -135,7 +135,7 @@ class ContentBlock implements ContentBlockInterface
 
     /**
      * @return string
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function toString(): string
     {
@@ -155,7 +155,7 @@ class ContentBlock implements ContentBlockInterface
 
     /**
      * @return string
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function __toString(): string
     {
@@ -168,7 +168,7 @@ class ContentBlock implements ContentBlockInterface
 
     /**
      * @param array $serialized
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function build(array $serialized): void
     {
@@ -189,7 +189,7 @@ class ContentBlock implements ContentBlockInterface
     /**
      * @param string $content
      * @return $this
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function setContent(string $content): static
     {
@@ -201,7 +201,7 @@ class ContentBlock implements ContentBlockInterface
     /**
      * @param ContentBlockInterface $block
      * @return $this
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function addBlock(ContentBlockInterface $block): static
     {
@@ -212,7 +212,7 @@ class ContentBlock implements ContentBlockInterface
 
     /**
      * @return array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function __serialize(): array
     {
@@ -221,7 +221,7 @@ class ContentBlock implements ContentBlockInterface
 
     /**
      * @param array $serialized
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function __unserialize(array $serialized): void
     {
@@ -230,7 +230,7 @@ class ContentBlock implements ContentBlockInterface
 
     /**
      * @return string
-     * @since 5.4.3
+     * @since 1.0.0
      */
     protected function generateId(): string
     {
@@ -240,7 +240,7 @@ class ContentBlock implements ContentBlockInterface
     /**
      * @param array $serialized
      * @throws \RuntimeException
-     * @since 5.4.3
+     * @since 1.0.0
      */
     protected function checkVersion(array $serialized): void
     {

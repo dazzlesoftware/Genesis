@@ -53,7 +53,7 @@ abstract class RealLoader
             throw new \LogicException(self::$errorMessageGenesisLoaded);
         }
 
-        self::defineRuntimeConstant('GENESIS_VERSION', '5.6.1');
+        self::defineRuntimeConstant('GENESIS_VERSION', '1.0.0');
         self::defineRuntimeConstant('GENESIS_VERSION_DATE', '2026-05-06');
 
         if (!defined('DS')) {

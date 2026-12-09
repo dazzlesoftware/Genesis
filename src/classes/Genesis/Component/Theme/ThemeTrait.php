@@ -391,7 +391,7 @@ trait ThemeTrait
     /**
      * Load atoms and assets from the page settings.
      *
-     * @since 5.4.9
+     * @since 1.0.0
      */
     public function loadAtoms(): void
     {
@@ -723,7 +723,7 @@ trait ThemeTrait
      * @param object|array $item
      * @param array $options
      * @return ContentBlock|ContentBlockInterface
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function getContent(object|array $item, array $options = []): ContentBlockInterface
     {

@@ -23,7 +23,7 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 class Genesis_Argon extends Theme
 {
     /** @var string */
-    public string $genesis = '5.5';
+    public string $genesis = '1.0';
     /** @var GenesisTheme */
     protected ?GenesisTheme $theme = null;
 

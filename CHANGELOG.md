@@ -17,6 +17,10 @@
       - Fixed particle options on hosts with the PHP `yaml` extension, which reads an unquoted `yes`, `no` or `y` as a boolean: Pelagia's Topic List rejected its own "Featured ?" values, Axiom's Flipping Cards lost its Y axis, and the Yes/No labels of Bastion, Umber, Meridian and the Grav plugin settings showed as 1 or empty. A unit test keeps such words quoted.
       - Fixed the order of outlines found in configuration folders (outline lists, assignment matching): by name on every file system; Linux returned directory order, which could decide between outlines with the same score.
       - Fixed motion for visitors who ask for less of it (`prefers-reduced-motion`, WCAG 2.2.2): Swiper carousels (`data-g-swiper`, e.g. Omicron's Slider) no longer autoplay, and Dynamic Tabs show the selected panel without the fade or slide animation.
+      - Changed: the version starts at 1.0.0 everywhere: `GENESIS_VERSION`, `VERSION`, `package.json`, the phpBB `composer.json`, and the framework version themes require (1.0). `isCompatible()` accepts 1.0 and later. Docblock `@since` and `@deprecated` tags and admin messages no longer give legacy version numbers.
+      - Fixed `gulp` with no task name ("Task never defined: default"): it builds CSS and JavaScript and minifies them, like `gulp all`. `gulp --install` still installs the dependencies.
+      - Fixed `package-build.sh` and `package-build.bat`, which rejected the `phpbb-dev` and `phpbb-prod` targets.
+      - Fixed the README: the Layout Manager has no drag and drop (items are moved with menus, click-to-move and the keyboard), and there are 49 themes, not 50.
 
 2. [Joomla](#joomla)
 
@@ -30,6 +34,7 @@
 
       - Security: removed the private theme updaters of Argon and Neon, which offered theme updates from a domain Genesis does not control.
       - Fixed the plugin readme links.
+      - Fixed the Argon Child and Neon Child themes, which named `argon` and `neon` as their parent instead of the installed `wp_argon` and `wp_neon`, so WordPress reported the parent theme as missing.
 
 ## Security and maintenance review (unreleased)
 
@@ -177,7 +182,7 @@
       - The changelog window shows a message with links to GitHub when the changelog cannot be downloaded.
       - Removed the unused MooTools framework (loaded from cdnjs): `Document::addFramework('mootools…')` now returns false.
       - Grav 2 support: Genesis runs on Grav 2 with Admin2 as well as on Grav 1.7. Admin2 shows Genesis in its sidebar and opens the Genesis administration at /admin/genesis through a single-use handoff, with the Grav 1.7 permissions plus their Admin2 equivalents (api.login/api.access, api.super, api.config.write). The plugin and the themes declare compatibility with Grav 1.7 and 2.0.
-      - Fixed the Grav themes requiring Genesis ">=5.5" (a legacy version number), which the Genesis plugin never satisfies.
+      - Fixed the Grav themes requiring a legacy Genesis version number, which the Genesis plugin never satisfies.
       - Fixed several instances of the lists, feature blocks, testimonials, strips slider, features slider, vertical menu and sliding menu particles on one page (shared ids).
       - Fixed layout preset values that were not options of their fields (Swiper ordering, Swiper Carousel, Nuclide link targets, Pelagia, Nectarion).
       - Accessibility: icon-only social links have an accessible name, Content Tabs have correct tab roles, Swiper bullets are labelled, and Argon's link, utility link, active tab and label colours meet WCAG AA contrast (visible change: darker teal).

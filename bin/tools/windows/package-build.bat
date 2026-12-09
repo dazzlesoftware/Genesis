@@ -34,6 +34,8 @@ if /i "%target%"=="wordpress-dev" goto :build
 if /i "%target%"=="wordpress-prod" goto :build
 if /i "%target%"=="grav-dev" goto :build
 if /i "%target%"=="grav-prod" goto :build
+if /i "%target%"=="phpbb-dev" goto :build
+if /i "%target%"=="phpbb-prod" goto :build
 goto :usage
 
 :build
@@ -62,12 +64,14 @@ exit /b 0
 echo Usage: package-build.bat [target] [-Dproperty=value ...]
 echo.
 echo Targets:
-echo   dev             Build Joomla, WordPress, and Grav development packages.
-echo   prod            Build Joomla, WordPress, and Grav production packages.
+echo   dev             Build Joomla, WordPress, Grav and phpBB development packages.
+echo   prod            Build Joomla, WordPress, Grav and phpBB production packages.
 echo   joomla-dev      Build Joomla development packages only.
 echo   joomla-prod     Build Joomla production packages only.
 echo   wordpress-dev   Build WordPress development packages only.
 echo   wordpress-prod  Build WordPress production packages only.
 echo   grav-dev        Build Grav development packages only.
 echo   grav-prod       Build Grav production packages only.
+echo   phpbb-dev       Build phpBB development packages only.
+echo   phpbb-prod      Build phpBB production packages only.
 exit /b 2

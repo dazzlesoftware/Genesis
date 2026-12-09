@@ -184,7 +184,7 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 
 class __CLASS__ extends Theme
 {
-    public string $genesis = '5.5';
+    public string $genesis = '1.0';
     protected ?GenesisTheme $theme = null;
 
     public static function getSubscribedEvents(): array

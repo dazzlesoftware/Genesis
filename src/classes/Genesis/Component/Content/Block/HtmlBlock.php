@@ -18,7 +18,7 @@ use Genesis\Framework\Theme;
 /**
  * Class HtmlBlock
  * @package Genesis\Component\Content\Block
- * @since 5.4.3
+ * @since 1.0.0
  */
 class HtmlBlock extends ContentBlock implements HtmlBlockInterface
 {
@@ -30,7 +30,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
 
     /**
      * @return array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function getAssets(): array
     {
@@ -45,7 +45,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
 
     /**
      * @return array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function getFrameworks(): array
     {
@@ -57,7 +57,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
     /**
      * @param string $location
      * @return array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function getStyles(string $location = 'head'): array
     {
@@ -95,7 +95,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
     /**
      * @param string $location
      * @return array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function getScripts(string $location = 'head'): array
     {
@@ -123,7 +123,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
     /**
      * @param string $location
      * @return array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function getHtml(string $location = 'bottom'): array
     {
@@ -132,7 +132,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
 
     /**
      * @return array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function toArray(): array
     {
@@ -156,7 +156,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
 
     /**
      * @param array $serialized
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function build(array $serialized): void
     {
@@ -171,7 +171,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
     /**
      * @param string $framework
      * @return $this
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function addFramework(string $framework): static
     {
@@ -188,7 +188,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
      *
      * @example $block->addStyle('assets/js/my.js');
      * @example $block->addStyle(['href' => 'assets/js/my.js', 'media' => 'screen']);
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function addStyle(string|array $element, int $priority = 0, string $location = 'head'): bool
     {
@@ -227,7 +227,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
      * @param int $priority
      * @param string $location
      * @return bool
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function addInlineStyle(string|array $element, int $priority = 0, string $location = 'head'): bool
     {
@@ -261,7 +261,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
      * @param int $priority
      * @param string $location
      * @return bool
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function addScript(string|array $element, int $priority = 0, string $location = 'head'): bool
     {
@@ -301,7 +301,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
      * @param int $priority
      * @param string $location
      * @return bool
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function addInlineScript(string|array $element, int $priority = 0, string $location = 'head'): bool
     {
@@ -335,7 +335,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
      * @param int $priority
      * @param string $location
      * @return bool
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function addHtml(string $html, int $priority = 0, string $location = 'bottom'): bool
     {
@@ -358,7 +358,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
     /**
      * @param string $location
      * @deprecated Temporarily needed in WP
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function clearStyles(string $location = 'head'): void
     {
@@ -373,7 +373,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
     /**
      * @param string $location
      * @deprecated Temporarily needed in WP
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function clearScripts(string $location = 'head'): void
     {
@@ -387,7 +387,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
 
     /**
      * @return array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     protected function getAssetsFast(): array
     {
@@ -436,7 +436,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
      * @param string $type
      * @param string $location
      * @return array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     protected function getAssetsInLocation(string $type, string $location): array
     {
@@ -454,7 +454,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
 
     /**
      * @param array $items
-     * @since 5.4.3
+     * @since 1.0.0
      */
     protected function sortAssetsInLocation(array &$items): void
     {
@@ -474,7 +474,7 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
 
     /**
      * @param array $array
-     * @since 5.4.3
+     * @since 1.0.0
      */
     protected function sortAssets(array &$array): void
     {

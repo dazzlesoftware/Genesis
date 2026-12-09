@@ -16,7 +16,7 @@ defined('ABSPATH') or die;
 // Note: This file must be PHP 5.2 compatible.
 
 // Check min. required version of Genesis
-$requiredGenesisVersion = '5.5';
+$requiredGenesisVersion = '1.0';
 $translationDomain = 'neon';
 
 // Bootstrap Genesis framework or fail gracefully.

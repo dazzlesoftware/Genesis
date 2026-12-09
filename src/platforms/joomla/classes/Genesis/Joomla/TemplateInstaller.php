@@ -16,6 +16,6 @@ use Genesis\Framework\ThemeInstaller;
 /**
  * Class TemplateInstaller
  * @package Genesis\Joomla
- * @deprecated 5.3.2
+ * @deprecated 1.0.0
  */
 class TemplateInstaller extends ThemeInstaller {}

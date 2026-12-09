@@ -22,10 +22,10 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 354,
+    "totalFiles": 355,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 325,
+      "first_party_source": 326,
       "generated_bundle": 4,
       "platform_owned_integration": 6,
       "third_party_vendored": 14
@@ -37,12 +37,12 @@
       "platform_integration": 4,
       "recovered_theme": 37,
       "shared_browser_asset": 84,
-      "test": 117
+      "test": 118
     },
     "activeReferencedFiles": 253,
-    "unreferencedFiles": 101,
+    "unreferencedFiles": 102,
     "commonjsFiles": 10,
-    "esModuleFiles": 223,
+    "esModuleFiles": 224,
     "varFiles": 20,
     "legacyBrowserApiFiles": 5,
     "inlineCodeGenerationFiles": 0,
@@ -4241,9 +4241,9 @@
         "tests/php83/FrontendCoreModulesTest.php",
         "tests/php83/GenesisCoreArchitectureTest.php"
       ],
-      "bytes": 10752,
-      "lines": 321,
-      "sha256": "9c8725a131d6d31392b86d6e22163d07c119dc41aec3aa6cb23a64d3b47d6d76",
+      "bytes": 10983,
+      "lines": 326,
+      "sha256": "225a8eae2f0410917c4cb9a60b51e15cd6721d0a220f762de2679d1fa8c55ff0",
       "signals": {
         "commonjs": true,
         "esModule": false,
@@ -10615,7 +10615,7 @@
       "consumers": [],
       "bytes": 3192,
       "lines": 68,
-      "sha256": "b7390da73d05fddf05f19b5ca6ed760a82b08a2a97383988e3fed4dd40623915",
+      "sha256": "5a0acfbdbb7a3337ca8f74f608b7e9bbf51369113b20a10f13da99bc44b5b183",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -14234,6 +14234,31 @@
       "bytes": 14252,
       "lines": 283,
       "sha256": "720065ccc0e85027bc3c710aa643eeaaa657630d40f7db58f742fddebf490052",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [],
+        "dataAttributes": [],
+        "storageKeys": []
+      }
+    },
+    {
+      "path": "tests/js/tooling/gulpfile.test.js",
+      "area": "test",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 0,
+      "consumers": [],
+      "bytes": 996,
+      "lines": 26,
+      "sha256": "c1ec6eb0c78b94bb00e08f16c5d00282a63733f4eefec5f5611391fe4eb63960",
       "signals": {
         "commonjs": false,
         "esModule": true,

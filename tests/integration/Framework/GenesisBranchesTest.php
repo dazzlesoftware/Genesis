@@ -121,15 +121,15 @@ final class GenesisBranchesTest extends IntegrationTestCase
     }
 
     /**
-     * isCompatible(): versions older than 5.0-rc are not, newer than this version are not
+     * isCompatible(): versions older than 1.0 are not, newer than this version are not
      * (development builds accept everything).
      */
     public function testIsCompatible(): void
     {
         self::assertSame('@version@' === GENESIS_VERSION || str_starts_with(GENESIS_VERSION, 'dev-'), $this->genesis->isDev());
-        self::assertFalse($this->genesis->isCompatible('4.1'));
-        self::assertTrue($this->genesis->isCompatible('5.3'));
-        self::assertTrue($this->genesis->isCompatible('5.0.0'));
+        self::assertFalse($this->genesis->isCompatible('0.9'));
+        self::assertTrue($this->genesis->isCompatible('1.0'));
+        self::assertTrue($this->genesis->isCompatible('1.0.0'));
         self::assertTrue($this->genesis->isCompatible(GENESIS_VERSION));
         self::assertSame($this->genesis->isDev(), $this->genesis->isCompatible('99.0'), 'A future version.');
     }

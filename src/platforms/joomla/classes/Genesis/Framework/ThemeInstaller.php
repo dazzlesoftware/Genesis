@@ -606,7 +606,7 @@ class ThemeInstaller extends AbstractInstaller
     }
 
     /**
-     * @deprecated 5.3.2
+     * @deprecated 1.0.0
      */
     public function cleanup(): void
     {

@@ -25,7 +25,7 @@ use Joomla\CMS\Installer\Adapter\TemplateAdapter;
 class Genesis_NeonInstallerScript
 {
     /** @var string */
-    public string $requiredGenesisVersion = '5.5';
+    public string $requiredGenesisVersion = '1.0';
 
     /**
      * @param string $type

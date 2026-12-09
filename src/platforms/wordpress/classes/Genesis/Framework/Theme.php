@@ -45,7 +45,7 @@ class Theme extends AbstractTheme
     protected ?User $user = null;
     /**
      * @var bool
-     * @deprecated 5.1.5
+     * @deprecated 1.0.0
      */
     protected bool $wordpress = false;
 
@@ -810,7 +810,7 @@ class Theme extends AbstractTheme
     /**
      * @param  bool $enable
      * @return bool
-     * @deprecated 5.1.5
+     * @deprecated 1.0.0
      */
     public function wordpress(?bool $enable = null): bool
     {

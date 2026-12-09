@@ -95,7 +95,7 @@ the Layout Manager are only used below the shell breakpoints.
 The installer creates two outlines: *Default* and *Authentication* (assign the latter to the login, registration and
 password reset menu items for the centred sign-in card).
 
-Requirements: Joomla 5 with PHP 8.3+, Genesis 5.5 or later. No other extension is needed; in particular no video
+Requirements: Joomla 5 with PHP 8.3+, Genesis 1.0 or later. No other extension is needed; in particular no video
 or streaming component.
 
 **WordPress**: build with `php bin/build wordpress-dev`, install the Genesis plugin, then `wordpress-tpl_pulse_*.zip`

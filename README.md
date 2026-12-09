@@ -45,9 +45,10 @@ the guide for each platform: [Joomla](docs/joomla/README.md),
 
 - Create, duplicate, inherit, assign, and customize **Outlines**: complete sets
   of layout, style, settings, content, and page configuration.
-- Build responsive pages in the drag-and-drop **Layout Manager** with sections,
-  containers, grids, blocks, positions, spacers, system content, particles, and
-  atoms.
+- Build responsive pages in the **Layout Manager** with sections, containers,
+  grids, blocks, positions, spacers, system content, particles, and atoms. Items
+  are added and moved with menus, click-to-move and the keyboard, so every change
+  keeps the layout valid and can be undone.
 - Configure per-breakpoint Bootstrap 5 columns, nested layouts, layout history,
   presets, and inherited values.
 - Manage styles, theme settings, page settings, assignments, atoms, platform
@@ -57,7 +58,7 @@ the guide for each platform: [Joomla](docs/joomla/README.md),
 
 ### Themes and content components
 
-- **50 themes** for Joomla, WordPress and Grav (with WordPress child themes),
+- **49 themes** for Joomla, WordPress and Grav (with WordPress child themes),
   including Neon and Argon as maintained starter themes and reference
   implementations; Argon and Pulse also for phpBB.
 - Reusable **Particles** for visible content such as branding, menus, images,

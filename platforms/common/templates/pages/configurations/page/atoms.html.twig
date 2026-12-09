@@ -51,7 +51,7 @@
         {% endif %}
     </div>
 
-    {# Deprecated Atoms from Layout (< 5.2.0) #}
+    {# Deprecated Atoms from older layouts, which stored them in the Layout Manager #}
     {% if atoms_deprecated is not null and atoms_deprecated|length and data.get('page.head.atoms') %}
         <p class="alert alert-notice">{{ 'GENESIS_PLATFORM_ATOMS_DEPRECATED_MESSAGE'|trans }}</p>
     {% endif %}

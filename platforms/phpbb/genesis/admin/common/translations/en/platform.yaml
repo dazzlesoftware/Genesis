@@ -189,7 +189,7 @@ GENESIS_PLATFORM_NO_THEMES_INSTALLED: "No themes installed"
 GENESIS_PLATFORM_ATOMS: "Atoms"
 GENESIS_PLATFORM_ATOMS_CONFIGURE_SETTINGS: "Configure Atom Settings"
 GENESIS_PLATFORM_ATOMS_DISABLED_DESC: "This atom has been disabled and it won't be rendered on front-end. You can still configure, move and delete."
-GENESIS_PLATFORM_ATOMS_DEPRECATED_MESSAGE: "The above Atoms have been imported from the current Outline Layout. Since Genesis 5.2.0 Atoms are no longer located in the Layout Manager. While we are automatically migrating the Atoms for you, please ensure all the settings are correct and resave the Page Settings, as well as the Layout, if needed."
+GENESIS_PLATFORM_ATOMS_DEPRECATED_MESSAGE: "The above Atoms have been imported from the current Outline Layout. Atoms are no longer located in the Layout Manager. While we are automatically migrating the Atoms for you, please ensure all the settings are correct and resave the Page Settings, as well as the Layout, if needed."
 GENESIS_PLATFORM_LM_LOAD_PRESET: "Load Preset"
 GENESIS_PLATFORM_LM_CLEAR_LAYOUT: "Clear"
 GENESIS_PLATFORM_LM_PRESET_UNKNOWN: "Unknown"
@@ -203,7 +203,7 @@ GENESIS_PLATFORM_SAVE_CONTENT_SETTINGS: "Save Content Settings"
 GENESIS_PLATFORM_CREATE_OUTLINE: "Create New Outline"
 
 GENESIS_PLATFORM_PARTICLE_DEFAULTS_FROM_BASE: 'You can define default options for Particles from <a %s href="%s">%s</a>.'
-GENESIS_PLATFORM_PARTICLE_DEFAULTS_WARNING: 'As of Genesis v5.3.0, the <strong>%s</strong> (previously known as <strong>Settings</strong>) tab in the Genesis admin has been hidden. This was done to cut down on any confusion as it presents an extra level of inheritance that is only needed for advanced usage cases.'
+GENESIS_PLATFORM_PARTICLE_DEFAULTS_WARNING: 'The <strong>%s</strong> (previously known as <strong>Settings</strong>) tab in the Genesis admin has been hidden. This was done to cut down on any confusion as it presents an extra level of inheritance that is only needed for advanced usage cases.'
 GENESIS_PLATFORM_PARTICLE_DEFAULTS_ENTER: 'If required, you can still enter to this administrative panel by <a %s href="%s">clicking here</a>.'
 GENESIS_PLATFORM_PARTICLE_PREVIEW: "Attention! This is a read-only view of the Particle you selected. Any change made here cannot be saved."
 GENESIS_PLATFORM_ATOM_PREVIEW: "Attention! This is a read-only view of the Atom you selected. Any change made here cannot be saved."

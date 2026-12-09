@@ -411,7 +411,7 @@ class Platform extends BasePlatform
     /**
      * @param array|string $dependencies
      * @return bool|null
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function checkDependencies(array|string $dependencies): bool
     {

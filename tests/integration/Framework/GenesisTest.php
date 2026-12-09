@@ -131,15 +131,15 @@ final class GenesisTest extends IntegrationTestCase
 
     public function testCompatibility(): void
     {
-        self::assertFalse($this->genesis->isCompatible('4.1'));
-        self::assertTrue($this->genesis->isCompatible('5.3'));
+        self::assertFalse($this->genesis->isCompatible('0.9'));
+        self::assertTrue($this->genesis->isCompatible('1.0'));
 
         if ($this->genesis->isDev()) {
             self::assertTrue($this->genesis->isCompatible('99.0'));
 
             return;
         }
-        self::assertTrue($this->genesis->isCompatible('5.0'));
+        self::assertTrue($this->genesis->isCompatible('1.0.0'));
         self::assertTrue($this->genesis->isCompatible(GENESIS_VERSION));
         self::assertFalse($this->genesis->isCompatible('99.0'));
     }

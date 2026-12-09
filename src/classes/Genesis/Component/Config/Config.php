@@ -225,7 +225,7 @@ class Config implements \ArrayAccess, \Countable, \Iterator, ExportInterface
      * Return blueprint.
      *
      * @return BlueprintSchema|BlueprintForm
-     * @since 5.4.7
+     * @since 1.0.0
      */
     public function blueprint(): BlueprintSchema|BlueprintForm
     {
@@ -243,7 +243,7 @@ class Config implements \ArrayAccess, \Countable, \Iterator, ExportInterface
      * Return blueprints.
      *
      * @return BlueprintSchema
-     * @deprecated 5.4.7
+     * @deprecated 1.0.0
      */
     public function blueprints(): BlueprintSchema|BlueprintForm
     {

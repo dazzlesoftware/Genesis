@@ -625,7 +625,7 @@ class GenesisPlugin extends Plugin
      * Add page template types.
      *
      * @param Event $event
-     * @since 5.4.3
+     * @since 1.0.0
      */
     public function onGetPageTemplates(Event $event): void
     {
