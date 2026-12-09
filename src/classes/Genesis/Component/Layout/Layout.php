@@ -1019,7 +1019,7 @@ class Layout implements \ArrayAccess, \Iterator, ExportInterface
         $key_id = $key . '-'. $id;
         if (!$id || isset($this->references[$key_id])) {
             do {
-                $id = function_exists('wp_rand') ? wp_rand(1000, 9999) : mt_rand(1000, 9999);
+                $id = random_int(1000, 9999);
                 $key_id = $key . '-'. $id;
                 if (!isset($this->references[$key_id])) {
                     break;

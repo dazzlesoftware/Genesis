@@ -20,7 +20,6 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Table\Extension;
-use Joomla\CMS\Version;
 use Joomla\Utilities\ArrayHelper;
 
 /**
@@ -141,7 +140,7 @@ class Assignments extends AbstractAssignments
         $n = 0;
 
         if ($user && $user->authorise('core.edit', 'com_menus')) {
-            $checked_out_default = Version::MAJOR_VERSION < 4 ? 'checked_out = 0' : 'checked_out IS null';
+            $checked_out_default = 'checked_out IS null';
 
             $db   = Factory::getContainer()->get(DatabaseInterface::class);
 

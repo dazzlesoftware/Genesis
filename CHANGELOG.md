@@ -17,16 +17,29 @@
       - Fixed particle options on hosts with the PHP `yaml` extension, which reads an unquoted `yes`, `no` or `y` as a boolean: Pelagia's Topic List rejected its own "Featured ?" values, Axiom's Flipping Cards lost its Y axis, and the Yes/No labels of Bastion, Umber, Meridian and the Grav plugin settings showed as 1 or empty. A unit test keeps such words quoted.
       - Fixed the order of outlines found in configuration folders (outline lists, assignment matching): by name on every file system; Linux returned directory order, which could decide between outlines with the same score.
       - Fixed motion for visitors who ask for less of it (`prefers-reduced-motion`, WCAG 2.2.2): Swiper carousels (`data-g-swiper`, e.g. Omicron's Slider) no longer autoplay, and Dynamic Tabs show the selected panel without the fade or slide animation.
+      - Fixed Pie Progress: the ring shows its value at once for visitors who ask for reduced motion, and a duration of `0` no longer falls back to the default 1.8 s animation.
       - Changed: the version starts at 1.0.0 everywhere: `GENESIS_VERSION`, `VERSION`, `package.json`, the phpBB `composer.json`, and the framework version themes require (1.0). `isCompatible()` accepts 1.0 and later. Docblock `@since` and `@deprecated` tags and admin messages no longer give legacy version numbers.
       - Fixed `gulp` with no task name ("Task never defined: default"): it builds CSS and JavaScript and minifies them, like `gulp all`. `gulp --install` still installs the dependencies.
       - Fixed `package-build.sh` and `package-build.bat`, which rejected the `phpbb-dev` and `phpbb-prod` targets.
       - Fixed the README: the Layout Manager has no drag and drop (items are moved with menus, click-to-move and the keyboard), and there are 49 themes, not 50.
+      - Security: the base platform's `authorize()` denies by default; it granted every administration action to a platform that did not override it.
+      - Security: clearing the cache is a POST request with the security token; as a GET request it ran without one, so a link on another site could trigger it.
+      - Changed: `GENESIS_VERSION` in the source is the `@version@` token again, written by the build; packages report the CHANGELOG version, and a git checkout counts as a development install. `tests/php83/VersionSourcesTest.php` keeps the version sources in step.
+      - Fixed shared code calling the WordPress functions `wp_rand()` and `wp_parse_url()` when they existed; it uses `random_int()` and `parse_url()` on every platform, and the platform isolation test catches such calls.
+      - Fixed `bin/composer-install` on Windows: without symlink rights it copied `src/` into each platform package, and the copies went stale; it links them with a directory junction and replaces old copies. `composer-install-all` uses it, so it no longer installs dev dependencies that `bin/build` refuses to package.
+      - Fixed packages referring to source map files they do not contain: the build strips the `sourceMappingURL` comments from packaged CSS and JavaScript.
+      - Fixed the admin particle preview, which wrapped the particle in the legacy `g-grid` / `g-block` markup; it uses the Bootstrap container, row and column of a page.
+      - Removed the unused browserify pipeline of the Genesis Core gulpfile and its packages, the `yarn.lock` files (npm is used everywhere; the `build-assets` and `ncu-update` scripts use npm and run on Windows), and two layout converters that could not run (`tools/upgrade-all-layouts-to-format3.php`, `tools/migrate-expanded-layout-columns.php`); `tools/validate-layout-format3.php` finds an autoloader by itself.
+      - Fixed `hebe.json`, which linked the Joomla templates as `tmpl_*` and the WordPress parent themes without the `wp_` prefix.
+      - Fixed documentation: content providers (capabilities, theme search, component sources) and the particle counts of the design-system docs.
 
 2. [Joomla](#joomla)
 
    1.
 
       - Security: removed an update server on a domain Genesis does not control from the package manifest; the template update links of the update XML use `updates.dazzlecms.org` and the download links the GitHub releases.
+      - Fixed the site search of the theme search particles: it submitted to `com_search`, which Joomla 4 and later no longer have; it uses Smart Search (`com_finder`).
+      - Removed the Joomla 3 code paths (`Version::MAJOR_VERSION < 4`) and the legacy `version` attribute of the extension and template manifests; Genesis requires Joomla 5 or later.
 
 3. [WordPress](#wordpress)
 

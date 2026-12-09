@@ -10,7 +10,7 @@ architecture: [particle-design-system.md](particle-design-system.md)). `[x]` don
 - [x] Blueprint containers (`container.set`, `container.tabs`) and the validator
 - [x] Particle migrations framework (`genesis.legacy_content`)
 - [x] Token situation: no framework tokens; Pulse has its own (`--pulse-*`); Bootstrap 5.3 root variables
-- [x] Particle counts: 135 engine particles, 52 with Particle Styles (651 style fields, 352 names), 955 theme particles (4 with a Style Source)
+- [x] Particle counts: 84 engine particles (69 shared, 15 platform-only: Joomla 4, WordPress 5, Grav 6), 52 with Particle Styles (651 style fields, 352 names), 955 theme particles (4 with a Style Source)
 
 ## 2-3. Responsibilities and classification
 - [x] `ParticleStyle\FieldClassifier`: section (content/layout/behavior/appearance/style), style category, preset role

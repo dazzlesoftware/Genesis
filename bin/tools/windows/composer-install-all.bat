@@ -23,68 +23,28 @@ if errorlevel 1 (
     exit /b 1
 )
 
-call :link-source "platforms\grav\genesis" "grav" || exit /b 1
-call :link-source "platforms\joomla\lib_genesis" "joomla" || exit /b 1
-call :link-source "platforms\wordpress\genesis" "wordpress" || exit /b 1
-call :link-source "platforms\phpbb\genesis" "phpbb" || exit /b 1
+rem The build tools and the platform packages, without dev packages (bin/build refuses to package dev
+rem dependencies); links each package's src\ to the shared src\.
+echo ============================================================
+echo Installing the build tools and platform packages
+echo ============================================================
+php "bin\composer-install"
+if errorlevel 1 (
+    echo ERROR: Composer install of the platform packages failed.
+    exit /b 1
+)
 
-call :install "." || exit /b 1
-call :install "bin\builder" || exit /b 1
-call :install "platforms\grav\genesis" || exit /b 1
-call :install "platforms\joomla\lib_genesis" || exit /b 1
-call :install "platforms\joomla\plg_system_genesis_debugbar" || exit /b 1
-call :install "platforms\wordpress\genesis" || exit /b 1
-call :install "platforms\wordpress\genesis_debugbar" || exit /b 1
-call :install "platforms\phpbb\genesis" || exit /b 1
+rem The repository's own development tools (PHP_CodeSniffer, PHPStan).
+echo.
+echo ============================================================
+echo Running composer install in the repository root
+echo ============================================================
+call composer install
+if errorlevel 1 (
+    echo ERROR: Composer install failed in the repository root.
+    exit /b 1
+)
 
 echo.
 echo All Composer installs completed successfully.
-exit /b 0
-
-:link-source
-set "project=%~1"
-set "platform=%~2"
-set "sourceLink=%REPOSITORY_ROOT%%~1\src"
-
-if exist "%sourceLink%\platforms\%platform%\" exit /b 0
-
-if exist "%sourceLink%\" (
-    echo Replacing legacy full-source link for %project% ...
-    rmdir "%sourceLink%" 2>nul
-    if exist "%sourceLink%\" (
-        echo ERROR: Existing source directory for %project% is not a removable junction.
-        exit /b 1
-    )
-)
-
-echo Creating platform-specific source links for %project% ...
-mkdir "%sourceLink%\platforms" || exit /b 1
-mklink /J "%sourceLink%\classes" "%REPOSITORY_ROOT%src\classes" >nul || exit /b 1
-mklink /J "%sourceLink%\platforms\%platform%" "%REPOSITORY_ROOT%src\platforms\%platform%" >nul || exit /b 1
-mklink /H "%sourceLink%\bootstrap.php" "%REPOSITORY_ROOT%src\bootstrap.php" >nul || exit /b 1
-mklink /H "%sourceLink%\Loader.php" "%REPOSITORY_ROOT%src\Loader.php" >nul || exit /b 1
-mklink /H "%sourceLink%\RealLoader.php" "%REPOSITORY_ROOT%src\RealLoader.php" >nul
-if errorlevel 1 (
-    echo ERROR: Could not create source links for %project%.
-    exit /b 1
-)
-exit /b 0
-
-:install
-set "project=%~1"
-echo.
-echo ============================================================
-echo Running composer install in %project%
-echo ============================================================
-pushd "%project%" || (
-    echo ERROR: Could not open %project%.
-    exit /b 1
-)
-call composer install
-set "result=%errorlevel%"
-popd
-if not "%result%"=="0" (
-    echo ERROR: Composer install failed in %project%.
-    exit /b %result%
-)
 exit /b 0

@@ -21,7 +21,6 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Router\Route;
-use Joomla\CMS\Version;
 use Joomla\Registry\Registry;
 
 /**
@@ -468,8 +467,6 @@ class Menu extends AbstractMenu
         // These are stored in Joomla menu item.
         static $ignoreList = ['type', 'link', 'title', 'anchor_class', 'image', 'icon_only', 'target', 'enabled'];
 
-        $version = Version::MAJOR_VERSION;
-
         // Flag menu item to contain Genesis data.
         $params = [
             'Genesis' => 1
@@ -481,17 +478,12 @@ class Menu extends AbstractMenu
             if (is_array($value)) {
                 // Joomla has different format for lists than Genesis, convert to Joomla supported version.
                 if (\in_array($var, ['attributes', 'link_attributes'], true)) {
-                    $i = $version < 4 ? 0 : 10;
+                    $i = 10;
                     $list = [];
                     foreach ($value as $k => $v) {
                         if (is_array($v)) {
-                            if ($version < 4) {
-                                // Joomla 3: Save lists as {"fieldname0":{"key":"key","value":"value"}, ...}
-                                $list["{$var}{$i}"] = ['key' => key($v), 'value' => current($v)];
-                            } else {
-                                // Joomla 4: Save lists as {"__field10":{"key":"key","value":"value"}, ...}
-                                $list["__field{$i}"] = ['key' => key($v), 'value' => current($v)];
-                            }
+                            // Joomla saves subform lists as {"__field10":{"key":"key","value":"value"}, ...}
+                            $list["__field{$i}"] = ['key' => key($v), 'value' => current($v)];
                         } else {
                             $list[$k] = $v;
                         }

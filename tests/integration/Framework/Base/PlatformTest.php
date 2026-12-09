@@ -32,7 +32,8 @@ final class PlatformTest extends IntegrationTestCase
         self::assertFalse($platform->listModules());
         self::assertNull($platform->getEditor('content', 'text', 100, '50%'));
         self::assertSame('<b>x</b>', $platform->filter('<b>x</b>'));
-        self::assertTrue($platform->authorize('outline.edit', 3));
+        // Regression: the base platform granted every action, so a platform without its own check allowed everything.
+        self::assertFalse($platform->authorize('outline.edit', 3), 'The base platform denies by default.');
         self::assertFalse($platform->canViewErrorDetails());
         self::assertNull($platform->storeUploadedFile('a', 'b'));
         self::assertInstanceOf(NullContentCache::class, $platform->getContentCache());

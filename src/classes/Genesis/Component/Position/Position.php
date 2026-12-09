@@ -366,7 +366,7 @@ class Position extends Collection
 
         if (isset($data['modules'])) {
             foreach ($data['modules'] as $array) {
-                $temporaryName = $array['id'] ?: (function_exists('wp_rand') ? wp_rand() : mt_rand());
+                $temporaryName = $array['id'] ?: random_int(0, PHP_INT_MAX);
                 $this->add(new Module($array['id'], $this->name, $array), (string) $temporaryName);
             }
 

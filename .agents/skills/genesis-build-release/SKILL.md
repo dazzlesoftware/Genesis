@@ -27,8 +27,9 @@ composer build-prod               # release packages (version from CHANGELOG.md)
   - Development builds append `-dev-<commit>` and the branch suffix (`_master`, or `_dev-<branch>`).
   - On Windows it builds under a short `<drive>\g5build` path, to avoid MAX_PATH problems.
 - **Dev dependencies:** the build refuses to run if any `platforms/*/*/vendor` has them installed. Run
-  `php bin/composer-install`, which installs without dev packages. The `bin/tools/*/composer-install-all`
-  wrappers install dev packages.
+  `php bin/composer-install` (or the `bin/tools/*/composer-install-all` wrappers, which call it and then
+  install the root development tools). It installs the platform packages without dev packages and links
+  each package's `src/` to the shared `src/` (a junction on Windows).
 - **Wrappers:** `bin/tools/unix/package-build.sh` and `bin\tools\windows\package-build.bat` accept every
   target (`dev`, `prod`, and `joomla-`, `wordpress-`, `grav-`, `phpbb-` with `-dev` or `-prod`).
 
@@ -42,8 +43,10 @@ Genesis versions start at 1.0.0. These sources must agree:
 |:--|:--|
 | First line of `CHANGELOG.md` | Package version (builder) |
 | `VERSION` | Test bootstrap (`GENESIS_VERSION` in tests) |
-| `GENESIS_VERSION` in `src/RealLoader.php` | Runtime version, CSS checksums, update checks |
-| `version` in `package.json`, `package-lock.json` and `platforms/phpbb/genesis/composer.json` | npm and the phpBB extension |
+| `GENESIS_VERSION` in `src/RealLoader.php` | The `@version@` token: the build writes the package version; a git checkout reports `@version@` and counts as a development install (`Genesis::isDev()`) |
+| `version` in `package.json`, `package-lock.json` and `platforms/phpbb/genesis/composer.json` | npm and the phpBB extension (after changing it, refresh the lock hash: `composer update --lock` in that folder) |
+
+`tests/php83/VersionSourcesTest.php` fails when these disagree.
 
 The minimum framework version themes need is separate, and changes only when themes need a newer framework:
 `genesis.version` in `bin/builder/build.xml`, `requiredGenesisVersion` in the themes' Joomla `install.php`

@@ -549,7 +549,7 @@ abstract class CompactFormat
 
         if (!$id || isset($this->keys[$key][$id])) {
             do {
-                $id = function_exists('wp_rand') ? wp_rand(1000, 9999) : mt_rand(1000, 9999);
+                $id = random_int(1000, 9999);
                 if (!isset($this->keys[$key][$id])) {
                     break;
                 }

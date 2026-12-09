@@ -156,7 +156,7 @@ final class GenesisBranchesTest extends IntegrationTestCase
         self::assertFalse($platform->listModules());
         self::assertNull($platform->getEditor('text'));
         self::assertSame('<b>x</b>', $platform->filter('<b>x</b>'));
-        self::assertTrue($platform->authorize('anything'));
+        self::assertFalse($platform->authorize('anything'), 'The base platform denies by default; platforms grant.');
         self::assertFalse($platform->canViewErrorDetails());
         self::assertNull($platform->storeUploadedFile('a', 'b'));
         self::assertSame([['cachePath' => $this->site . '/cache/base']], [['cachePath' => $platform->getCachePath()]]);

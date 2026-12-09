@@ -40,5 +40,7 @@ See `bin/builder/build-<platform>.xml`.
   - `archive`, `checksum`, `reset-git`;
   - `prod-versions`, which runs only with `-Dupdate_versions=true` and downloads release zips to compute
     checksums;
-  - `assets-prod`, which is unused and broken (see `.ai/FINDINGS.md`).
+  - `assets-prod`, which runs `gulp --prod`; no package target calls it.
+- The shared `archive` target strips source map comments from the packaged CSS and JavaScript: the `.map` files
+  are not committed or packaged.
 - `bin/builder/build.ini` sets the package prefix (`pkg_`), `cfg.versionprefix=v` and related options.

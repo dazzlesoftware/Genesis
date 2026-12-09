@@ -317,13 +317,16 @@ abstract class Platform
     }
 
     /**
+     * Whether the current user may perform an administration action. Every platform overrides this
+     * with its own permission check; a platform that does not grants nothing.
+     *
      * @param string $action
      * @param int|string|null $id
      * @return bool
      */
     public function authorize(string $action, string|int|null $id = null): bool
     {
-        return true;
+        return false;
     }
 
     /**

@@ -44,19 +44,18 @@ description: "Works on Genesis layouts and the Layout Manager: layout format 3 f
 
 ## Tools (`tools/`)
 
-- `php tools/validate-layout-format3.php` parses every layout and checks each block's `columns.xs` (1 to 12).
-  Pass the themes folder.
-- `tools/migrate-layouts-to-format3.php` (from version 2 percentages) and
-  `tools/migrate-expanded-layout-columns.php` are historical converters.
-  `tools/upgrade-all-layouts-to-format3.php` cannot work as written. See `.ai/FINDINGS.md`, and do not rely
-  on these tools.
+- `php tools/validate-layout-format3.php themes` parses every layout and checks each block's `columns.xs`
+  (1 to 12). It uses a platform package's autoloader, so run `php bin/composer-install` first.
+- `php tools/migrate-layouts-to-format3.php <folder>` converts format 2 layouts (percentage `size-*`) to
+  format 3 text in place. Every layout in the repository is already format 3, and the runtime loads no other
+  format (`LayoutReader::version()` throws).
 
 ## Legacy layout code: current status (do not remove as part of unrelated work)
 
 - The layout templates emit only Bootstrap `row`, `col` and `container`.
-- Theme SCSS still targets `.g-grid` and `.g-block` (thousands of selectors), and some theme particle
-  templates still emit `g-grid` markup. `docs/architecture/genesis-core.md` keeps the `g-*` classes as theme
-  styling hooks.
+- No SCSS selects the legacy `.g-grid` / `.g-block` classes, and no template emits them; the admin particle
+  preview uses `container` / `row` / `col` too. Classes such as `g-gridcontent-*`, `g-blockcontent-*` or
+  `g-block-divider` are particle and theme class names, not the legacy grid.
 - `engines/joomla/genesis-core/scss/joomla/theme/breakpoints/_bootstrap.scss` still has Bootstrap 2 /
   Joomla 3 rules.
 - New code uses Bootstrap grid classes and must not add `g-grid` / `g-block` layout markup or `.size-*`

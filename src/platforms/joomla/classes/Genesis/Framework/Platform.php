@@ -855,15 +855,25 @@ class Platform extends BasePlatform
      *
      * @return array{action: string, method: string, field: string, type: string, attributes: array<string, string>, hidden: array<string, string>}
      */
+    /**
+     * Smart Search (com_finder), the site search of Joomla 4 and later (com_search was removed). The form is
+     * a GET request, which replaces the query string of its action, so the query of the routed URL (no SEF
+     * URLs: option, view) becomes hidden fields, as in Joomla's Smart Search module.
+     */
     public function searchForm(): ?array
     {
+        $route = $this->route('index.php?option=com_finder&view=search');
+        [$action, $query] = array_pad(explode('?', $route, 2), 2, '');
+        parse_str(html_entity_decode($query, ENT_QUOTES | ENT_HTML5, 'UTF-8'), $hidden);
+
         return [
-            'action' => $this->route('index.php?option=com_search'),
-            'method' => 'post',
-            'field' => 'searchword',
-            'type' => 'text',
-            'attributes' => ['size' => '30', 'maxlength' => '200'],
-            'hidden' => ['task' => 'search'],
+            'action' => $action,
+            'method' => 'get',
+            'field' => 'q',
+            'type' => 'search',
+            'role' => 'search',
+            'attributes' => ['maxlength' => '200'],
+            'hidden' => array_map('strval', array_filter($hidden, 'is_scalar')),
         ];
     }
 

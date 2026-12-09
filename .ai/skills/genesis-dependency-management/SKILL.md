@@ -21,8 +21,8 @@ description: "Manages Genesis third-party dependencies: the per-platform Compose
 - Shared runtime libraries: `twig/twig`, `symfony/yaml`, `symfony/event-dispatcher`, `pimple/pimple`,
   `scssphp/scssphp`, `filp/whoops`, `erusev/parsedown-extra` and `dazzlesoftware/toolbox`. WordPress adds
   `timber/timber`. They must stay in step across the four platform manifests.
-- `package-lock.json` is the authoritative npm lockfile (CI uses `npm ci`). The `yarn.lock` files are legacy
-  and are not kept in sync (`.ai/FINDINGS.md`).
+- npm only: `package-lock.json` is the lockfile in each package folder (CI uses `npm ci`). Yarn is not used:
+  do not add yarn lockfiles (`npm install` also rewrites a yarn lockfile it finds).
 - Vendored files: Bootstrap SCSS in `engines/common/genesis-core/scss/vendor/`; minified libraries in
   `assets/common/js/` (Font Awesome, headroom, particles). They are recorded in `JAVASCRIPT-INVENTORY.json`.
 

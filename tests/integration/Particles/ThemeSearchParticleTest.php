@@ -21,7 +21,7 @@ use Genesis\Tests\Integration\Support\IntegrationTestCase;
  */
 final class ThemeSearchParticleTest extends IntegrationTestCase
 {
-    private const JOOMLA = ['action' => '/index.php?option=com_search', 'method' => 'post', 'field' => 'searchword', 'type' => 'text', 'attributes' => ['size' => '30', 'maxlength' => '200'], 'hidden' => ['task' => 'search']];
+    private const JOOMLA = ['action' => '/index.php', 'method' => 'get', 'field' => 'q', 'type' => 'search', 'role' => 'search', 'attributes' => ['maxlength' => '200'], 'hidden' => ['option' => 'com_finder', 'view' => 'search']];
     private const WORDPRESS = ['action' => 'https://example.com', 'method' => 'get', 'field' => 's', 'type' => 'search', 'role' => 'search'];
     private const GRAV = ['action' => 'https://example.com/search/query', 'method' => 'get', 'field' => 'searchfield', 'type' => 'text', 'client' => 'simplesearch', 'separator' => ':', 'min_length' => '3'];
 
@@ -63,17 +63,17 @@ final class ThemeSearchParticleTest extends IntegrationTestCase
         self::assertSame(0, $out->count('//form | //input'), 'No search: no form.');
         self::assertSame('', $script);
 
-        // A form the CMS handles (Joomla: POST to the search component, hidden task).
+        // A form the CMS handles (Joomla: GET to Smart Search; without SEF URLs the query is in hidden fields).
         [$out, $script] = $this->render($theme, self::JOOMLA);
         $form = $out->one('//form');
-        self::assertSame('/index.php?option=com_search', $form->getAttribute('action'));
-        self::assertSame('post', $form->getAttribute('method'));
-        self::assertFalse($form->hasAttribute('role'));
-        $input = $out->one('//form/input[@name="searchword"]');
-        self::assertSame('text', $input->getAttribute('type'));
-        self::assertSame('30', $input->getAttribute('size'));
+        self::assertSame('/index.php', $form->getAttribute('action'));
+        self::assertSame('get', $form->getAttribute('method'));
+        self::assertSame('search', $form->getAttribute('role'));
+        $input = $out->one('//form/input[@name="q"]');
+        self::assertSame('search', $input->getAttribute('type'));
         self::assertSame('200', $input->getAttribute('maxlength'));
-        self::assertSame('search', $out->attr('//form/input[@type="hidden"][@name="task"]', 'value'));
+        self::assertSame('com_finder', $out->attr('//form/input[@type="hidden"][@name="option"]', 'value'));
+        self::assertSame('search', $out->attr('//form/input[@type="hidden"][@name="view"]', 'value'));
         self::assertSame('', $script, 'The form submits: no script.');
 
         // WordPress: GET to the site URL with "s", role=search, no extra attributes.

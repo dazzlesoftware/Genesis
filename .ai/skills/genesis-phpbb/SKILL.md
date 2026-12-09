@@ -42,8 +42,10 @@ Shared code must not call phpBB APIs (see `genesis-cms-integration`).
 (`platforms/common`).
 - `tests/php83/PhpbbAdminMirrorTest.php` requires `admin/common/js/main.js` to be byte-identical to
   `platforms/common/js/main.js`. After any admin JavaScript rebuild, copy the bundle and its map.
-- The template copy has drifted (`.ai/FINDINGS.md`). When you change a shared admin template, decide
-  explicitly whether the phpBB copy needs the change, and say so.
+- `admin/templates` holds only phpBB overrides, loaded before the shared templates; a template missing there
+  falls back to the shared one. `PhpbbAdminMirrorTest` allows only the listed overrides
+  (`partials/page.html.twig`, `pages/menu/menu.html.twig`) to differ. When you change a shared admin
+  template, copy it to `admin/common/templates` and to any `admin/templates` copy that is not an override.
 
 ## Styles
 

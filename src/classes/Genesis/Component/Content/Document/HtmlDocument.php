@@ -533,7 +533,7 @@ class HtmlDocument
 
         $html = preg_replace_callback('#<(pre|code|script)(\s[^>]+)?>.*?</\\1>#ius', static function($matches) use (&$tokens) {
             // Unfortunately uniqid() doesn't quite work in Windows, so we need to work it around by adding some randomness.
-            $random = function_exists('wp_rand') ? wp_rand() : mt_rand();
+            $random = random_int(0, PHP_INT_MAX);
             $token = '@@'. uniqid((string) $random, true) . '@@';
             $match = $matches[0];
 

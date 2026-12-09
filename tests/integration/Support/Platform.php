@@ -53,9 +53,13 @@ class Platform extends Base\Platform
         return static::$testFeatures[$feature] ?? parent::has($feature);
     }
 
+    /**
+     * The test site's user is an administrator: every action is allowed unless a test denies it. (The base
+     * platform denies everything; real platforms check the CMS permissions.)
+     */
     public function authorize(string $action, string|int|null $id = null): bool
     {
-        return !\in_array($action, static::$deniedActions, true) && parent::authorize($action, $id);
+        return !\in_array($action, static::$deniedActions, true);
     }
 
     public function __construct(\Pimple\Container $container)

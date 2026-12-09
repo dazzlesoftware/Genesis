@@ -186,6 +186,22 @@
             <not><isset property="prefix" /></not>
         </condition>
 
+        <!-- The committed bundles end with a source map comment, but the .map files are not committed or
+             packaged: browsers would request missing files. base.directory is always a folder under the
+             build's temporary directory, never the repository. -->
+        <reflexive>
+            <fileset dir="${base.directory}">
+                <include name="**/*.css"/>
+                <include name="**/*.js"/>
+            </fileset>
+            <filterchain>
+                <replaceregexp>
+                    <regexp pattern="/\*# sourceMappingURL=[^*]*\*/" replace=""/>
+                    <regexp pattern="//# sourceMappingURL=\S+" replace=""/>
+                </replaceregexp>
+            </filterchain>
+        </reflexive>
+
         <zip destfile="${destination.file}.zip" prefix="${prefix}">
             <fileset dir="${base.directory}"/>
         </zip>

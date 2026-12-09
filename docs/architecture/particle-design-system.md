@@ -27,7 +27,7 @@ Status and open items: [particle-design-system-checklist.md](particle-design-sys
 
 No particle blueprint was rewritten: sections, categories and roles are worked out at runtime
 from field names and types, corrected by `schema.yaml`. Stored keys, validation and the
-templates of the ~1,090 particles are unchanged, and theme or third-party particles take part
+templates of the ~1,040 particles (84 engine, 955 theme) are unchanged, and theme or third-party particles take part
 without changes.
 
 ## Design tokens

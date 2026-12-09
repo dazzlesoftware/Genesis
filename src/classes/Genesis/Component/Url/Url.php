@@ -33,7 +33,7 @@ class Url
             $url
         );
 
-        $parts = function_exists('wp_parse_url') ? wp_parse_url($encodedUrl) : parse_url($encodedUrl);
+        $parts = parse_url($encodedUrl);
 
         if (!$parts) {
             return false;

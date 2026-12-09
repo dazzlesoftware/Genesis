@@ -63,7 +63,9 @@ Shared controllers are in `src/classes/Genesis/Admin/Controller/{Html,Json}/`. P
 
 - The platforms implement `Platform::authorize($action)` (`outline.create`, `outline.delete`, `menu.edit`,
   `filemanager.manage`, `updates.manage`, ...). Call it for privileged actions. The base implementation
-  returns `true`, so platform overrides matter.
+  denies everything, so each platform grants access through its own override.
+- State changes are POST (or PUT, PATCH, DELETE) requests: the router checks the security token only for
+  those. Never make a GET route change state (clearing the cache is POST-only, `Html/Cache::$httpVerbs`).
 - Restricted module-editor access allows only the JSON views listed in `Component/Admin/ModuleEditorAccess`.
 - Escape everything in templates (autoescape is on). File paths from requests go through `PathGuard` (see
   `genesis-security`).

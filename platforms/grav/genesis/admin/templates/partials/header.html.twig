@@ -33,7 +33,7 @@
                             </div>
                         </li>
                         <li data-g-popover-follow>
-                            <a tabindex="0" href="{{ genesis.route('cache')|e }}" data-ajax-action data-ajax-action-method="get" data-ajax-action-indicator="li[data-g-extras]"><i class="fa fa-fw fa-recycle" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_CLEAR_CACHE'|trans }}</a>
+                            <a tabindex="0" href="{{ genesis.route('cache')|e }}" data-ajax-action data-ajax-action-method="post" data-ajax-action-indicator="li[data-g-extras]"><i class="fa fa-fw fa-recycle" aria-hidden="true"></i> {{ 'GENESIS_PLATFORM_CLEAR_CACHE'|trans }}</a>
                         </li>
                         {% if settings_url %}
                             <li>

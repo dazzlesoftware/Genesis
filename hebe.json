@@ -78,19 +78,19 @@
                 "templates":[
                     {
                         "source":"/themes/neon/joomla",
-                        "destination":"/templates/tmpl_neon"
+                        "destination":"/templates/tpl_neon"
                     },
                     {
                         "source":"/themes/neon/common",
-                        "destination":"/templates/tmpl_neon/common"
+                        "destination":"/templates/tpl_neon/common"
                     },
                     {
                         "source":"/themes/argon/joomla",
-                        "destination":"/templates/tmpl_Argon"
+                        "destination":"/templates/tpl_argon"
                     },
                     {
                         "source":"/themes/argon/common",
-                        "destination":"/templates/tmpl_Argon/common"
+                        "destination":"/templates/tpl_argon/common"
                     }
                 ]
             }
@@ -130,11 +130,11 @@
                 "themes":[
                     {
                         "source":"/themes/neon/wordpress",
-                        "destination":"/wp-content/themes/neon"
+                        "destination":"/wp-content/themes/wp_neon"
                     },
                     {
                         "source":"/themes/neon/common",
-                        "destination":"/wp-content/themes/neon/common"
+                        "destination":"/wp-content/themes/wp_neon/common"
                     },
                     {
                         "source":"/themes/neon-child/wordpress",
@@ -146,11 +146,11 @@
                     },
                     {
                         "source":"/themes/argon/wordpress",
-                        "destination":"/wp-content/themes/argon"
+                        "destination":"/wp-content/themes/wp_argon"
                     },
                     {
                         "source":"/themes/argon/common",
-                        "destination":"/wp-content/themes/argon/common"
+                        "destination":"/wp-content/themes/wp_argon/common"
                     },
                     {
                         "source":"/themes/argon-child/wordpress",

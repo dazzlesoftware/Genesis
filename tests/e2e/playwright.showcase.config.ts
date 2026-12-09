@@ -85,6 +85,9 @@ export default defineConfig({
     command: `${process.env.SHOWCASE_PHP ?? 'php'} -S 127.0.0.1:${port} tests/showcase/router.php`,
     cwd: '../..',
     url: `http://127.0.0.1:${port}/tests/.showcase/index.html`,
+    // One PHP process serves one request at a time: pages with hundreds of images (Omicron Mosaic: 248) and several
+    // test workers had their requests reset on CI. PHP runs worker processes on Linux and macOS (not on Windows).
+    env: { PHP_CLI_SERVER_WORKERS: process.env.PHP_CLI_SERVER_WORKERS ?? '8' },
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
   },

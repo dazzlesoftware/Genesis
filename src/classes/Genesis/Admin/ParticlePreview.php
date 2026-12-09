@@ -157,9 +157,11 @@ class ParticlePreview
             . '<style>body{margin:0;padding:1.5rem;background:var(--bs-body-bg);color:var(--bs-body-color)}'
             . '.g-preview-message{font:14px/1.5 system-ui,sans-serif;opacity:.7;text-align:center}</style>'
             . '</head><body class="g-preview"><div id="g-page-surround"><section id="g-mainbar" class="g-section">'
-            . '<div class="g-container"><div class="g-grid"><div class="g-block size-100"><div class="g-content g-particle">'
+            // The markup of a full-width block on a page (layout/container, grid and block templates); the
+            // particle brings its own wrapper (content/particle.html.twig).
+            . '<div class="container"><div class="row"><div class="col">'
             . $body
-            . '</div></div></div></div></section></div>' . $scripts . '</body></html>';
+            . '</div></div></div></section></div>' . $scripts . '</body></html>';
     }
 
     /**

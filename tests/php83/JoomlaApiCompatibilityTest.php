@@ -141,6 +141,21 @@ final class JoomlaApiCompatibilityTest extends TestCase
         self::assertStringContainsString('$this->loadFile((string) $name, $files);', $blueprints);
     }
 
+    /**
+     * Regression: the site search form submitted to com_search, which Joomla 4 and later no longer have, so
+     * the search particles of every theme led to a 404 page on Joomla.
+     */
+    public function testTheSiteSearchUsesSmartSearch(): void
+    {
+        $source = (string) file_get_contents(dirname(__DIR__, 2) . '/src/platforms/joomla/classes/Genesis/Framework/Platform.php');
+        preg_match('/function searchForm\(\).*?\n    }/s', $source, $method);
+
+        self::assertNotEmpty($method);
+        self::assertStringContainsString("'index.php?option=com_finder&view=search'", $method[0]);
+        self::assertStringContainsString("'field' => 'q'", $method[0]);
+        self::assertStringNotContainsString('com_search', $method[0]);
+    }
+
     public function testCacheCleanEventIsCreatedLikeJoomlaCore(): void
     {
         // onContentCleanCache has no subject: AbstractEvent::create() throws "No subject given".

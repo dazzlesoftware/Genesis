@@ -38,9 +38,9 @@
     "skills:sync": "node .ai/scripts/skills.mjs sync",
     "skills:check": "node .ai/scripts/skills.mjs check",
     "list-paths": "echo './' && echo 'assets/common' && echo 'platforms/common' && echo 'engines/common/genesis-core'",
-    "build-assets": "rm -rf node_modules && rm -rf assets/common/node_modules && rm -rf platforms/common/node_modules && rm -rf engines/common/genesis-core/node_modules && yarn install && cd assets/common && yarn install && cd ../../ && cd platforms/common && yarn install && cd ../../ && cd engines/common/genesis-core && yarn install && cd ../../../",
+    "build-assets": "npm ci && npm ci --prefix assets/common && npm ci --prefix platforms/common && npm ci --prefix engines/common/genesis-core",
     "ncu": "ncu && cd assets/common && ncu && cd ../../ && cd platforms/common && ncu && cd ../../ && cd engines/common/genesis-core && ncu && cd ../../../",
-    "ncu-update": "ncu -a && yarn upgrade && cd assets/common && ncu -a && yarn upgrade && cd ../../ && cd platforms/common && ncu -a && yarn upgrade && cd ../../ && cd engines/common/genesis-core && ncu -a && yarn upgrade && cd ../../../"
+    "ncu-update": "ncu -u && ncu -u --cwd assets/common && ncu -u --cwd platforms/common && ncu -u --cwd engines/common/genesis-core && npm install && npm install --prefix assets/common && npm install --prefix platforms/common && npm install --prefix engines/common/genesis-core"
   },
   "repository": {
     "type": "git",

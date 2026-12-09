@@ -14,7 +14,6 @@ namespace Genesis\Joomla\Assignments;
 use Genesis\Component\Assignments\AssignmentsInterface;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Version;
 
 /**
  * Class AssignmentsMenu
@@ -68,7 +67,7 @@ class AssignmentsMenu implements AssignmentsInterface
 
         $list = [];
 
-        $checked_out_default = Version::MAJOR_VERSION < 4 ? '0' : null;
+        $checked_out_default = null;
 
         foreach ($data as $menu) {
             $items = [];

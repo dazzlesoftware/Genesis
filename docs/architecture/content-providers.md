@@ -52,7 +52,7 @@ Rules:
    (`$genesis['platform']`, `genesis.platform` in Twig) or a service
    registered by it, such as `genesis.content`.
 2. **Capabilities, not platform names.** Shared code asks
-   `genesis.platform.has('modules')`, `has('widgets')`, `has('admin_color_mode')`
+   `genesis.platform.has('modules')`, `has('widgets')`, `has('outline_export')`
    instead of comparing `genesis.platform.name`. Features are declared in each
    adapter's `Platform::$features`.
 3. **Adapter methods for platform behaviour.** For example
@@ -76,20 +76,20 @@ Changes made while introducing content providers:
 |---|---|
 | `articlesscroller` branched on `wordpress is defined` / `joomla is defined` and called `wordpress.query_posts()` / `joomla.finder()` | Uses `genesis.content`; the CMS logic lives in the platform providers |
 | Icon picker lists exited unless `ABSPATH` (WordPress) was defined, so the icon picker failed on Joomla, Grav and phpBB | Guarded with `GENESIS_PLATFORM`; generator (`bin/generate-icon-libraries.mjs`) updated |
-| Admin header showed the dark mode toggle when `platform.name == 'wordpress'` | `genesis.platform.has('admin_color_mode')` |
+| Admin header showed the dark mode toggle when `platform.name == 'wordpress'` | Removed: the admin follows the colour mode of the host administration (`data-bs-theme`) and has no toggle of its own |
 | `Json\Filepicker` contained a WordPress `WP_Filesystem` branch | `Platform::storeUploadedFile()`, implemented by the WordPress adapter |
 | `Html\Export` imported `Joomla\CMS\Version` and wrote `joomla/mysql/custom.sql` itself | Platform exporters add files to `$export['archive']` |
 | `checkDependencies('platform: joomla')` always failed for the string form | Fixed |
 | phpBB package: engines are merged into `engines/genesis-core`, but the adapter only looked in `engines/phpbb` and `engines/common` | Adapter uses the split paths in development checkouts and `engines/` in packages |
 
 Remaining, intentionally kept: direct-access guards (`ABSPATH || _JEXEC || GRAV_ROOT || IN_PHPBB`)
-and platform detection in the loader; `function_exists('wp_*')` fallbacks in
-URL helpers; the Grav-only `taxonomy_categories` Twig function; admin
+and platform detection in the loader; the Grav-only `taxonomy_categories` Twig function; admin
 JavaScript that reads `window.GENESIS_PLATFORM` to build AJAX URLs (each CMS
 has a different admin router). The shared theme particles that loaded Joomla
 articles (`swiper-joomla.html.twig`, `latestnews-joomla.html.twig`, ...) use
-`genesis.content` now (see [Theme particles](#theme-particles)); the theme
-`popupmodule` and `search` particles still use Joomla module and search APIs.
+`genesis.content` now (see [Theme particles](#theme-particles)). Theme `search`
+particles render the platform's site search (`genesis.platform.searchForm()`);
+the theme `popupmodule` particle still reads the Joomla user (`joomla.factory('user')`).
 
 ## Content provider system
 
@@ -348,7 +348,8 @@ then article order), hits, id, selected order, random.
 
 ## Genesis Academy, Blog and Codex
 
-Determined from the component source (`G:\GitHub\Genesis\Joomla\<family>\com_<family>`):
+Determined from the component sources (the Academy, Blog and Codex components are maintained outside
+this repository):
 
 - The three components are identical apart from their names. Namespace
   `Joomla\Component\<Family>`, element `com_<family>`.

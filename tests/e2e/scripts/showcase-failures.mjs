@@ -16,7 +16,10 @@ const failures = (suite, trail = []) => {
       const last = results[results.length - 1];
       if (test.status === 'unexpected' || test.status === 'flaky') {
         const error = (last?.error?.message ?? last?.errors?.[0]?.message ?? '').replace(/\u001b\[[0-9;]*m/g, '');
-        const firstLines = error.split('\n').filter((line) => line.trim() !== '').slice(0, 3).join(' | ');
+        // The first two lines, then the findings of a toEqual([]) diff ("+   ..."): the lines that say what failed.
+        const lines = error.split('\n').filter((line) => line.trim() !== '');
+        const findings = lines.filter((line) => /^\s*\+\s{2,}\S/.test(line)).map((line) => line.trim().replace(/^\+\s+/, ''));
+        const firstLines = [...lines.slice(0, 2), ...findings.slice(0, 6)].join(' | ');
         found.push(`${test.status === 'flaky' ? 'FLAKY ' : ''}[${test.projectName}] ${[...names.slice(1), spec.title].join(' > ')}: ${firstLines}`);
       }
     }

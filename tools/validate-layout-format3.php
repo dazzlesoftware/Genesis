@@ -9,8 +9,16 @@ declare(strict_types=1);
  */
 
 $root = $argv[1] ?? null;
-$autoload = $argv[2] ?? __DIR__ . '/../vendor/autoload.php';
-if (!$root || !is_dir($root) || !is_file($autoload)) {
+// The root vendor folder has only the development tools: default to a platform package, which has the
+// Genesis classes and Symfony YAML (php bin/composer-install).
+$autoload = $argv[2] ?? null;
+foreach ($autoload === null ? ['grav/genesis', 'joomla/lib_genesis', 'wordpress/genesis', 'phpbb/genesis'] : [] as $package) {
+    if (is_file($candidate = __DIR__ . "/../platforms/{$package}/vendor/autoload.php")) {
+        $autoload = $candidate;
+        break;
+    }
+}
+if (!$root || !is_dir($root) || $autoload === null || !is_file($autoload)) {
     fwrite(STDERR, "Usage: php tools/validate-layout-format3.php <themes-directory> [autoload.php]\n");
     exit(1);
 }

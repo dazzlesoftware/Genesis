@@ -69,6 +69,32 @@ final class PlatformIsolationTest extends TestCase
         self::assertSame([], $offenders);
     }
 
+    /**
+     * Regression: shared classes called wp_rand() and wp_parse_url() behind function_exists(), so they behaved
+     * differently on WordPress, and the branch check above did not see it.
+     */
+    public function testSharedPhpDoesNotCallWordPressFunctions(): void
+    {
+        $offenders = [];
+        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($this->root . '/src/classes/Genesis', \FilesystemIterator::SKIP_DOTS));
+        foreach ($iterator as $file) {
+            if ($file->getExtension() !== 'php') {
+                continue;
+            }
+            $path = str_replace('\\', '/', $file->getPathname());
+            foreach (preg_split('/\R/', (string) file_get_contents($path)) ?: [] as $index => $line) {
+                if (preg_match('#^\s*(\*|//)#', $line)) {
+                    continue;
+                }
+                if (preg_match("/(?<![\\w>:$])\\\\?wp_[a-z_]+\\s*\\(|function_exists\\(\\s*'wp_/", $line)) {
+                    $offenders[] = substr($path, strlen($this->root) + 1) . ':' . ($index + 1);
+                }
+            }
+        }
+
+        self::assertSame([], $offenders, 'Shared classes use PHP functions or the platform adapter, not WordPress functions.');
+    }
+
     public function testContentProvidersLiveInTheirPlatformLayer(): void
     {
         self::assertFileExists($this->root . '/src/platforms/joomla/classes/Genesis/Joomla/Content/Provider/ArticlesProvider.php');

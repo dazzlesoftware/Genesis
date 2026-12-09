@@ -44,8 +44,7 @@ description: "Applies and reviews Genesis security: CSRF token checks per platfo
 
 ## Known weak spots (see `.ai/FINDINGS.md`)
 
-- `Platform::authorize()` returns `true` in the base class, so a new platform must override it.
-- Clearing the cache is a GET request with no token.
+- `Platform::authorize()` denies everything in the base class; each platform overrides it.
 - `markdown` does not escape markup.
 
 Do not widen a task to fix these without approval, but never make them worse.

@@ -381,8 +381,6 @@ Pulse is ready for, but does not implement, a streaming platform:
 
 - Core (engine) particles such as Pricing, Testimonials or Accordion keep their own light surfaces in dark mode; their
   Particle Styles accept hex colours only (one value for both modes). Use the Pulse particles or set their colours.
-- `genesis.platform.searchForm()` on Joomla builds a com_search form, which Joomla 4+ no longer has; Pulse's search
-  bar uses Smart Search directly and only falls back to that form when its action is emptied.
 - Grav without the Login plugin has no account service: the Account Menu shows the sign-in and register links entered
   in the particle, and Action Buttons treat every visitor as a guest. Without the SimpleSearch plugin Grav has no site
   search, and the Search Bar renders nothing (unless an action is set in the particle).

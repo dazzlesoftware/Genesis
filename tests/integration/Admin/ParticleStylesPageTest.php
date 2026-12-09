@@ -91,6 +91,11 @@ final class ParticleStylesPageTest extends IntegrationTestCase
         self::assertStringContainsString('Example heading', $html);
         self::assertStringContainsString('genesis-core.css', $html, 'The site stylesheets.');
         self::assertStringNotContainsString('g-style-preset-', $html, 'No preset saved.');
+        // Regression: the preview wrapped the particle in the legacy g-grid / g-block size-100 markup, which no
+        // page uses any more; it uses the Bootstrap container, row and column of a full-width block.
+        self::assertStringContainsString('<div class="container"><div class="row"><div class="col">', $html);
+        self::assertDoesNotMatchRegularExpression('/class="[^"]*\\bg-(grid|block)\\b(?!-)/', $html);
+        self::assertSame(1, substr_count($html, 'genesis-content g-particle'), 'One particle wrapper.');
 
         // Posted (unsaved) values: the type's preset and a colour.
         $this->nextRequest('default', 'nectarion');

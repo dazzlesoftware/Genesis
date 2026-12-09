@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<extension version="3.9" type="module" client="site" method="upgrade">
+<extension type="module" client="site" method="upgrade">
     <name>mod_genesis_particle</name>
     <version>@version@</version>
     <creationDate>@versiondate@</creationDate>

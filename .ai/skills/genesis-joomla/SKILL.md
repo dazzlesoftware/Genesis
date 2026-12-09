@@ -58,8 +58,11 @@ Keep Joomla code in these places only. Shared code must not call Joomla (see `ge
   removed legacy calls. `tests/php83/JoomlaApiCompatibilityTest.php` checks API use.
 - Keep stored identifiers (extension element names, `tpl_*` names, template style parameters), because
   installed sites depend on them.
-- Legacy code that still exists (manifest `version="3.9"`, `MAJOR_VERSION < 4` branches, the non-namespaced
-  `com_genesis` router) is recorded in `.ai/FINDINGS.md`. Modernise it only as a planned, tested change.
+- Genesis supports Joomla 5 and 6 only (`platforms/joomla/install.php`): no `Version::MAJOR_VERSION < 4`
+  branches, and manifests have no legacy `version` attribute on `<extension>`.
+- The site search is Smart Search (`com_finder`, field `q`, GET); `com_search` no longer exists.
+- `com_genesis` is still a non-namespaced component with a `RouterBase` router, not yet verified on Joomla 6
+  (`.ai/FINDINGS.md`). Modernise it only as a planned, tested change.
 
 ## Testing
 

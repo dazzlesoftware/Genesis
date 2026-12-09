@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8e926933bb02fe28d22048e631951252",
+    "content-hash": "db7e91048d7bffe9aa4c52c6289d6918",
     "packages": [
         {
             "name": "dazzlesoftware/toolbox",

@@ -19,7 +19,6 @@ use Genesis\Joomla\MenuHelper;
 use Genesis\Joomla\StyleHelper;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Component\ComponentHelper;
-use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
 use Joomla\Database\DatabaseInterface;
 use Joomla\CMS\Installer\Adapter\TemplateAdapter;
@@ -27,7 +26,6 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Table\Extension;
 use Joomla\CMS\Table\MenuType;
-use Joomla\CMS\Version;
 use Joomla\Component\Menus\Administrator\Table\MenuTypeTable; // Joomla 4
 use Joomla\Component\Templates\Administrator\Table\StyleTable; // Joomla 4
 use DazzleSoftware\Toolbox\File\YamlFile;
@@ -423,11 +421,10 @@ class ThemeInstaller extends AbstractInstaller
         $component_id = $this->getComponent();
 
         $table = MenuHelper::getMenu();
-        $date = new Date();
         $update = false;
 
-        $checked_out = Version::MAJOR_VERSION < 4 ? 0 : null;
-        $checked_out_time = Version::MAJOR_VERSION < 4 ? $date->toSql() : null;
+        $checked_out = null;
+        $checked_out_time = null;
 
         // Make sure we can store home menu even if the current home is checked out.
         $isHhome = $item['home'];

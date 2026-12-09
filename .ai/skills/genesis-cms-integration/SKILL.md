@@ -70,10 +70,11 @@ These come from `docs/architecture/content-providers.md` ("CMS platform isolatio
 
 ## Known exceptions (documented; do not add more)
 
-- `Component/Url/Url.php` uses `wp_parse_url` when it is available.
 - The Grav-only `taxonomy_categories` Twig function.
 - 31 theme `popupmodule` particles still call `joomla.factory('user')`.
-- Shared `wp_rand` fallbacks, a known violation listed in `.ai/FINDINGS.md`.
+- Shared classes must not call WordPress functions, even behind `function_exists()`:
+  `PlatformIsolationTest::testSharedPhpDoesNotCallWordPressFunctions` fails on any `wp_*()` call in
+  `src/classes`. Use PHP functions (`random_int`, `parse_url`) or the platform adapter.
 
 ## Related skills
 

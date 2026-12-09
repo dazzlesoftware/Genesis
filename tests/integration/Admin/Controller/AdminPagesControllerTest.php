@@ -95,7 +95,18 @@ final class AdminPagesControllerTest extends IntegrationTestCase
         $admin = $this->siteFile('cache/admin/twig/y.php', '<?php');
         $other = $this->siteFile('cache/other/z.txt', 'z');
 
-        $json = $this->adminJson('GET', 'cache');
+        // Regression: clearing the cache was a GET request, so it ran without the security token.
+        $this->assertAdminError(404, 'GET', 'cache', [], 'json');
+        self::assertFileExists($theme, 'GET does not clear the cache.');
+
+        $this->nextRequest();
+        $this->router = new \Genesis\Tests\Integration\Support\TestAdminRouter($this->genesis);
+        $this->router->validToken = false;
+        $this->assertAdminError(403, 'POST', 'cache', [], 'json', 'Invalid security token');
+        self::assertFileExists($theme, 'POST without a valid token does not clear the cache.');
+
+        $this->router->validToken = true;
+        $json = $this->adminJson('POST', 'cache');
 
         self::assertSame(['code' => 200, 'success' => true, 'html' => 'Cache was successfully cleared', 'title' => 'Cache Cleared'], $json);
         self::assertFileDoesNotExist($theme);

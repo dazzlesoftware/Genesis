@@ -23,6 +23,16 @@ use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 class Cache extends HtmlController
 {
     /**
+     * Clearing the cache changes state, so it is a POST request: the router checks the security
+     * token for it (a GET link could be triggered from another site).
+     */
+    protected array $httpVerbs = [
+        'POST' => [
+            '/' => 'index',
+        ],
+    ];
+
+    /**
      * @return JsonResponse
      */
     public function index(): JsonResponse
