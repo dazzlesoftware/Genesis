@@ -22,10 +22,10 @@
     "browserBaselineSource": "README.md lines 60-68"
   },
   "summary": {
-    "totalFiles": 353,
+    "totalFiles": 354,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 324,
+      "first_party_source": 325,
       "generated_bundle": 4,
       "platform_owned_integration": 6,
       "third_party_vendored": 14
@@ -37,12 +37,12 @@
       "platform_integration": 4,
       "recovered_theme": 37,
       "shared_browser_asset": 84,
-      "test": 116
+      "test": 117
     },
     "activeReferencedFiles": 253,
-    "unreferencedFiles": 100,
+    "unreferencedFiles": 101,
     "commonjsFiles": 10,
-    "esModuleFiles": 222,
+    "esModuleFiles": 223,
     "varFiles": 20,
     "legacyBrowserApiFiles": 5,
     "inlineCodeGenerationFiles": 0,
@@ -373,9 +373,9 @@
         "tests/js/README.md",
         "tests/js/frontend/swiper.test.js"
       ],
-      "bytes": 27630,
-      "lines": 701,
-      "sha256": "3e567febf1ca40e2fdb3aaf3f710b425d20c08ec0b314cee257e71f851e6621c",
+      "bytes": 27801,
+      "lines": 702,
+      "sha256": "c86ee817049ac66bff05034a6c3c53f622967d761857c794a9ddfc3f96079649",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -3347,8 +3347,9 @@
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 44,
+      "activeReferenceCount": 45,
       "consumers": [
+        "assets/common/application/swiper.js",
         "themes/aeonix/common/particles/swiper.html.twig",
         "themes/akari/common/particles/swiper.html.twig",
         "themes/alchemy/common/particles/swiper.html.twig",
@@ -3672,9 +3673,9 @@
         "themes/vortex/common/particles/swiper.html.twig",
         "themes/vortex/common/particles/testimonials.html.twig"
       ],
-      "bytes": 235573,
+      "bytes": 235686,
       "lines": 6088,
-      "sha256": "f9f137a81eb3cde02a279c1b35979d98b601c8ee45ec7a52aa5c89ed91cb1869",
+      "sha256": "7eaf5ccc4af375731fdadb04de58a7939142c27901bb0d7e03363293ba1eea9a",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -10489,6 +10490,31 @@
       }
     },
     {
+      "path": "tests/e2e/scripts/showcase-failures.mjs",
+      "area": "test",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 0,
+      "consumers": [],
+      "bytes": 2080,
+      "lines": 46,
+      "sha256": "512c2c648d2e2a4f863841606832c89f3f14b3503b7f3d95e6035bbb674065b0",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [],
+        "dataAttributes": [],
+        "storageKeys": []
+      }
+    },
+    {
       "path": "tests/e2e/scripts/showcase-report.mjs",
       "area": "test",
       "classification": "first_party_source",
@@ -13845,9 +13871,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 23406,
-      "lines": 403,
-      "sha256": "fbde6d33c6c0d677865aa9c52ba347e3ddfd508443842bd9cc596f57296f24a5",
+      "bytes": 24037,
+      "lines": 415,
+      "sha256": "f6ec4583420bfb24f29b9a7f414db584f092d6dec7e1f9f93683769f99d616af",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -13855,7 +13881,9 @@
         "prototype": true,
         "legacyBrowserApi": false,
         "inlineCodeGeneration": false,
-        "globals": [],
+        "globals": [
+          "matchMedia"
+        ],
         "customEvents": [],
         "dataAttributes": [
           "autoplay",
@@ -14203,9 +14231,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 14252,
+      "bytes": 14224,
       "lines": 283,
-      "sha256": "720065ccc0e85027bc3c710aa643eeaaa657630d40f7db58f742fddebf490052",
+      "sha256": "d74f0744c396345bc42b626382b3671b618002e8f1cb803cb591848cfa34a783",
       "signals": {
         "commonjs": false,
         "esModule": true,

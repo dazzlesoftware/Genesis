@@ -102,6 +102,8 @@ jobs:
         env:
           CI: '1'
           SHOWCASE_VIEWPORTS: ${{ env.MODE == 'full' && 'full' || 'standard' }}
+          # The runner has 4 CPUs; the default (50 %) ran 2 workers and took over three hours.
+          SHOWCASE_WORKERS: '4'
         run: npx playwright test -c playwright.showcase.config.ts --grep-invert @visual
       - name: Browser checks (Firefox, WebKit)
         if: env.MODE == 'full'
@@ -130,6 +132,10 @@ jobs:
         working-directory: tests/e2e
         run: |
           for r in artifacts/showcase/results*.json; do [ -f "$r" ] || continue; node scripts/showcase-report.mjs "$r" "${r%.json}.html"; done
+      - name: Failed tests as annotations
+        if: failure()
+        working-directory: tests/e2e
+        run: node scripts/showcase-failures.mjs artifacts/showcase/results*.json artifacts/showcase-visual/results.json
       - name: Upload the report, results and traces
         if: always()
         uses: actions/upload-artifact@v4

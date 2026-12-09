@@ -153,6 +153,18 @@ describe('GenesisSwiper options', () => {
         expect(nav.autoplay.enabled).toBe(false);
     });
 
+    it('does not autoplay when the visitor asks for reduced motion (WCAG 2.2.2)', async () => {
+        const original = window.matchMedia;
+        window.matchMedia = (query) => ({ matches: query === '(prefers-reduced-motion: reduce)', media: query, addEventListener() {}, removeEventListener() {} });
+        try {
+            html(`<div id="carousel" data-g-swiper data-autoplay="1">${slides(3)}</div>`);
+            await load();
+            expect(document.querySelector('#carousel').genesisSwiper.instance.params.autoplay.enabled).toBe(false);
+        } finally {
+            window.matchMedia = original;
+        }
+    });
+
     it('starts at the explicitly requested or selected slide', async () => {
         html(`<div id="a" data-g-swiper data-initial-slide="2">${slides(4)}</div>
               <div data-eventlist-id="e"><ul><li class="g-eventlist-item">1</li><li class="g-eventlist-item selected">2</li></ul>

@@ -16,6 +16,7 @@
       - Fixed the PHP test runner on hosts with PHP's default `max_input_vars` (1000): the settings forms of the larger themes post more fields, as sites need a higher limit for them too.
       - Fixed particle options on hosts with the PHP `yaml` extension, which reads an unquoted `yes`, `no` or `y` as a boolean: Pelagia's Topic List rejected its own "Featured ?" values, Axiom's Flipping Cards lost its Y axis, and the Yes/No labels of Bastion, Umber, Meridian and the Grav plugin settings showed as 1 or empty. A unit test keeps such words quoted.
       - Fixed the order of outlines found in configuration folders (outline lists, assignment matching): by name on every file system; Linux returned directory order, which could decide between outlines with the same score.
+      - Fixed motion for visitors who ask for less of it (`prefers-reduced-motion`, WCAG 2.2.2): Swiper carousels (`data-g-swiper`, e.g. Omicron's Slider) no longer autoplay, and Dynamic Tabs show the selected panel without the fade or slide animation.
 
 2. [Joomla](#joomla)
 

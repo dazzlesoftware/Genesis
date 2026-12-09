@@ -5634,7 +5634,7 @@
       return (adjacent == null ? void 0 : adjacent.matches(".swiper-pagination")) ? adjacent : null;
     }
     create() {
-      var _a, _b, _c, _d, _e, _f, _g, _h;
+      var _a, _b, _c, _d, _e, _f, _g, _h, _i;
       const { dataset } = this.element;
       const role = dataset.gSwiperRole || "";
       const slides = this.element.querySelectorAll(".swiper-slide").length;
@@ -5643,8 +5643,8 @@
       const slidesPerView = Math.max(1, number((_a = dataset.slidesPerView) != null ? _a : isPrimarySlides ? 1 : inferredItems, 1));
       const navigation = role === "main" ? false : enabled((_b = dataset.navigation) != null ? _b : this.findDataset(["carouselNav", "nav"]), true);
       const pagination = enabled((_c = dataset.pagination) != null ? _c : this.findDataset(["dots"]));
-      const autoplay = role === "navigation" ? false : enabled((_d = dataset.autoplay) != null ? _d : this.findDataset(["autoplay"]));
-      const requestedLoop = enabled((_e = dataset.loop) != null ? _e : this.findDataset(["loop"]), true);
+      const autoplay = role === "navigation" || ((_d = window.matchMedia) == null ? void 0 : _d.call(window, "(prefers-reduced-motion: reduce)").matches) ? false : enabled((_e = dataset.autoplay) != null ? _e : this.findDataset(["autoplay"]));
+      const requestedLoop = enabled((_f = dataset.loop) != null ? _f : this.findDataset(["loop"]), true);
       const effect = dataset.effect === "fade" && slidesPerView === 1 ? "fade" : "slide";
       const buttonText = (selector2) => {
         var _a2, _b2;
@@ -5660,7 +5660,7 @@
         },
         autoHeight: enabled(dataset.autoHeight, true),
         autoplay: autoplay ? {
-          delay: Math.max(1e3, number((_f = dataset.autoplayDelay) != null ? _f : this.findDataset(["autoplayInterval", "timeout", "delay"]), 5e3)),
+          delay: Math.max(1e3, number((_g = dataset.autoplayDelay) != null ? _g : this.findDataset(["autoplayInterval", "timeout", "delay"]), 5e3)),
           disableOnInteraction: false,
           pauseOnMouseEnter: enabled(dataset.pauseOnHover, true)
         } : false,
@@ -5677,8 +5677,8 @@
         loop: requestedLoop && slides > slidesPerView,
         navigation: navigation ? {
           addIcons: false,
-          nextEl: (_g = this.navigationElement) == null ? void 0 : _g.querySelector(".swiper-button-next"),
-          prevEl: (_h = this.navigationElement) == null ? void 0 : _h.querySelector(".swiper-button-prev")
+          nextEl: (_h = this.navigationElement) == null ? void 0 : _h.querySelector(".swiper-button-next"),
+          prevEl: (_i = this.navigationElement) == null ? void 0 : _i.querySelector(".swiper-button-prev")
         } : false,
         observer: true,
         observeParents: true,

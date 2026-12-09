@@ -181,7 +181,8 @@ class GenesisSwiper {
             ? false
             : enabled(dataset.navigation ?? this.findDataset(['carouselNav', 'nav']), true);
         const pagination = enabled(dataset.pagination ?? this.findDataset(['dots']));
-        const autoplay = role === 'navigation'
+        // No autoplay when the visitor asks for reduced motion (WCAG 2.2.2), as swiper-legacy-init.js.
+        const autoplay = role === 'navigation' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
             ? false
             : enabled(dataset.autoplay ?? this.findDataset(['autoplay']));
         const requestedLoop = enabled(dataset.loop ?? this.findDataset(['loop']), true);

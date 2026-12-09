@@ -11910,6 +11910,12 @@ textarea {
     transform: none;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .g-tabs-transition-fade .g-dynamic-tab-panel.active,
+  .g-tabs-transition-slide .g-dynamic-tab-panel.active {
+    animation: none;
+  }
+}
 @media (max-width: 47.99rem) {
   .g-dynamic-tabs-layout {
     flex-direction: column;

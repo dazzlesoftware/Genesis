@@ -10536,6 +10536,12 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
     transform: none;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  [data-genesis-container] .g-tabs-transition-fade .g-dynamic-tab-panel.active,
+  [data-genesis-container] .g-tabs-transition-slide .g-dynamic-tab-panel.active {
+    animation: none;
+  }
+}
 @media (max-width: 47.99rem) {
   [data-genesis-container] .g-dynamic-tabs-layout {
     flex-direction: column;

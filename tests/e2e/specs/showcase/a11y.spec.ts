@@ -15,6 +15,9 @@ for (const showcase of showcasePages()) {
     // axe in Firefox and WebKit takes several times as long as in Chromium: the largest pages (carousels with every
     // scenario, theme sliders) went past the two minutes.
     if (browserName !== 'chromium') test.slow();
+    // axe's time grows with the page: Omicron's Slideshow (220 scenarios, 2.5 MB) needs about two minutes alone in
+    // Chromium on a fast workstation, more on CI. Allow 3 s per scenario above the two-minute default.
+    test.setTimeout(Math.max(testInfo.timeout, showcase.scenarios.length * 3_000 * (browserName === 'chromium' ? 1 : 3)));
     await openShowcasePage(page, showcase);
     // A particle that renders nothing in every scenario (e.g. Messages without messages) has nothing to scan.
     if (!(await page.locator('[data-showcase-scenario-section]').count())) {
