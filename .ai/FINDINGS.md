@@ -22,9 +22,6 @@ mentions it.
 - The e2e screenshot baselines are taken on Joomla 5. On Joomla 6.2.2, `admin-particle-defaults-dark.png`
   differs by 2% in every browser: Joomla 6's admin template puts the first field row of the particle forms
   16px higher. Not a Genesis defect; Joomla 6 needs its own baselines if it is tested routinely.
-- *Verified, WebKit only.* `admin-a11y.spec.ts` "block settings open a named dialog": after 40 Tab presses
-  stay in the dialog, one Shift+Tab moves the focus out of it, in every WebKit run on Joomla 5 and 6
-  (Chromium and Firefox pass). The dialog's focus trap may not handle Shift+Tab the way WebKit reports it.
 - WordPress has Router FIXMEs and `MultiLantuageInterface.php` (typo). The theme-update hooks hard-code
   `argon` and `neon`.
 

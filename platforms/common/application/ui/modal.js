@@ -59,7 +59,21 @@ let stored = new WeakMap(),
         afterClose: null
     };
 
-const FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex], [contenteditable="true"]';
+const FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, iframe, details > summary:first-of-type, [tabindex], [contenteditable="true"]';
+
+// The controls Tab visits in a dialog, in document order: visible, enabled and not taken out with tabindex="-1", with
+// one stop per radio group (its checked radio, or its first), as browsers do.
+const tabStops = function(node) {
+    let elements = Array.prototype.filter.call(node.querySelectorAll(FOCUSABLE), function(element) {
+        return !element.disabled && element.getAttribute('tabindex') !== '-1' && (element.offsetWidth || element.offsetHeight || element.getClientRects().length);
+    });
+
+    return elements.filter(function(element) {
+        if (element.type !== 'radio' || !element.name) { return true; }
+        let group = elements.filter((other) => other.type === 'radio' && other.name === element.name && other.form === element.form);
+        return element === (group.find((other) => other.checked) || group[0]);
+    });
+};
 
 // Moves the focus into the opened dialog, unless a control inside it already has it: a dialog's own code (the menu
 // item search, for example) may focus a field before this timer runs on a slow machine.
@@ -407,38 +421,38 @@ class Modal {
         return true;
     }
 
-    // Keeps Tab and Shift+Tab inside the topmost dialog (aria-modal).
+    // Keeps Tab and Shift+Tab inside the topmost dialog (aria-modal). The dialog moves the focus itself, through
+    // tabStops() in document order: the browser's own order can skip controls the list has (Safari leaves links out
+    // by default), and a Shift+Tab the browser handled then left the dialog. A Tab the focused control used itself
+    // (defaultPrevented) is left alone.
     trapFocus(event) {
+        if (event.defaultPrevented) { return true; }
         let id = this.getLast();
         if (id === false) { return true; }
         let content = this.getByID(id);
         if (!content || !content[0]) { return true; }
-        let node = content[0],
-            focusable = Array.prototype.filter.call(node.querySelectorAll(FOCUSABLE), function(element) {
-                return !element.disabled && element.getAttribute('tabindex') !== '-1' && (element.offsetWidth || element.offsetHeight || element.getClientRects().length);
-            });
-        if (!focusable.length) {
-            event.preventDefault();
+        let node = content[0], stops = tabStops(node), active = document.activeElement;
+        event.preventDefault();
+        if (!stops.length) {
             node.focus();
             return false;
         }
-        let first = focusable[0], last = focusable[focusable.length - 1], active = document.activeElement;
-        if (!node.contains(active)) {
-            event.preventDefault();
-            (event.shiftKey ? last : first).focus();
-            return false;
+
+        let index = stops.indexOf(active), next;
+        if (index !== -1) {
+            next = index + (event.shiftKey ? -1 : 1);
+        } else if (active !== node && node.contains(active)) {
+            // A focused element that is not a stop (a container with tabindex="-1"): continue from where it is.
+            let following = stops.findIndex((stop) => active.compareDocumentPosition(stop) & Node.DOCUMENT_POSITION_FOLLOWING);
+            following = following === -1 ? stops.length : following;
+            next = event.shiftKey ? following - 1 : following;
+        } else {
+            // The dialog box itself, or the focus is outside the dialog.
+            next = event.shiftKey ? stops.length - 1 : 0;
         }
-        if (event.shiftKey && (active === first || active === node)) {
-            event.preventDefault();
-            last.focus();
-            return false;
-        }
-        if (!event.shiftKey && active === last) {
-            event.preventDefault();
-            first.focus();
-            return false;
-        }
-        return true;
+
+        stops[(next + stops.length) % stops.length].focus();
+        return false;
     }
 
     closeByEscape() {

@@ -3401,7 +3401,19 @@
     afterOpen: null,
     afterClose: null
   };
-  var FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, [tabindex], [contenteditable="true"]';
+  var FOCUSABLE = 'a[href], button, input:not([type="hidden"]), select, textarea, iframe, details > summary:first-of-type, [tabindex], [contenteditable="true"]';
+  var tabStops = function(node) {
+    let elements = Array.prototype.filter.call(node.querySelectorAll(FOCUSABLE), function(element) {
+      return !element.disabled && element.getAttribute("tabindex") !== "-1" && (element.offsetWidth || element.offsetHeight || element.getClientRects().length);
+    });
+    return elements.filter(function(element) {
+      if (element.type !== "radio" || !element.name) {
+        return true;
+      }
+      let group = elements.filter((other) => other.type === "radio" && other.name === element.name && other.form === element.form);
+      return element === (group.find((other) => other.checked) || group[0]);
+    });
+  };
   var focusDialog = function(content) {
     if (!content.contains(document.activeElement)) {
       content.focus();
@@ -3670,8 +3682,14 @@
       }
       return true;
     }
-    // Keeps Tab and Shift+Tab inside the topmost dialog (aria-modal).
+    // Keeps Tab and Shift+Tab inside the topmost dialog (aria-modal). The dialog moves the focus itself, through
+    // tabStops() in document order: the browser's own order can skip controls the list has (Safari leaves links out
+    // by default), and a Shift+Tab the browser handled then left the dialog. A Tab the focused control used itself
+    // (defaultPrevented) is left alone.
     trapFocus(event) {
+      if (event.defaultPrevented) {
+        return true;
+      }
       let id = this.getLast();
       if (id === false) {
         return true;
@@ -3680,31 +3698,24 @@
       if (!content || !content[0]) {
         return true;
       }
-      let node = content[0], focusable = Array.prototype.filter.call(node.querySelectorAll(FOCUSABLE), function(element) {
-        return !element.disabled && element.getAttribute("tabindex") !== "-1" && (element.offsetWidth || element.offsetHeight || element.getClientRects().length);
-      });
-      if (!focusable.length) {
-        event.preventDefault();
+      let node = content[0], stops = tabStops(node), active = document.activeElement;
+      event.preventDefault();
+      if (!stops.length) {
         node.focus();
         return false;
       }
-      let first = focusable[0], last3 = focusable[focusable.length - 1], active = document.activeElement;
-      if (!node.contains(active)) {
-        event.preventDefault();
-        (event.shiftKey ? last3 : first).focus();
-        return false;
+      let index = stops.indexOf(active), next;
+      if (index !== -1) {
+        next = index + (event.shiftKey ? -1 : 1);
+      } else if (active !== node && node.contains(active)) {
+        let following = stops.findIndex((stop) => active.compareDocumentPosition(stop) & Node.DOCUMENT_POSITION_FOLLOWING);
+        following = following === -1 ? stops.length : following;
+        next = event.shiftKey ? following - 1 : following;
+      } else {
+        next = event.shiftKey ? stops.length - 1 : 0;
       }
-      if (event.shiftKey && (active === first || active === node)) {
-        event.preventDefault();
-        last3.focus();
-        return false;
-      }
-      if (!event.shiftKey && active === last3) {
-        event.preventDefault();
-        first.focus();
-        return false;
-      }
-      return true;
+      stops[(next + stops.length) % stops.length].focus();
+      return false;
     }
     closeByEscape() {
       let id = this.getLast();

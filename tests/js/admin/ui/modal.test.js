@@ -387,9 +387,76 @@ describe('ui/modal: dialog semantics and focus', () => {
         expect(tab(true).defaultPrevented).toBe(true);
         expect(document.activeElement).toBe(close);
 
+        // Between the ends too, the dialog moves the focus itself (the browser's order can leave the dialog).
         content[0].querySelector('#apply').focus();
-        expect(tab().defaultPrevented).toBe(false); // the browser moves to the next control
+        expect(tab().defaultPrevented).toBe(true);
+        expect(document.activeElement).toBe(close);
+        expect(tab(true).defaultPrevented).toBe(true);
+        expect(document.activeElement.id).toBe('apply');
         outside.remove();
+    });
+
+    // Regression: Safari (WebKit) leaves links out of its Tab order. The trap only handled the first and last control
+    // of its list and let the browser handle the others, so Shift+Tab from the control after the dialog's tab links
+    // (not "first" for the trap, but first for WebKit) moved the focus to the page behind the dialog.
+    describe('moves the focus itself, in document order', () => {
+        const visible = (root) => {
+            for (const element of root.querySelectorAll('a, input, button, select, summary, [tabindex]')) {
+                Object.defineProperty(element, 'offsetWidth', { configurable: true, value: 10 });
+            }
+        };
+        const tab = (shiftKey = false) => {
+            const event = new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true });
+            document.activeElement.dispatchEvent(event);
+            return event;
+        };
+        const ids = (count, shiftKey = false) => Array.from({ length: count }, () => (tab(shiftKey), document.activeElement.id || document.activeElement.className));
+
+        it('visits links, summaries and the controls between them in both directions', () => {
+            const content = modal.open({ content: '<h4>Settings</h4><a href="#a" id="tab-a">A</a><a href="#b" id="tab-b">B</a>'
+                + '<i id="pencil" tabindex="0"></i><details open><summary id="section">More</summary><input id="field"></details>' });
+            visible(content[0]);
+
+            content[0].querySelector('#pencil').focus();
+            expect(ids(2, true)).toEqual(['tab-b', 'tab-a']);
+            tab(true); // wraps to the last control, the close button
+            expect(document.activeElement.classList.contains('genesis-dialog-close')).toBe(true);
+            expect(ids(4)).toEqual(['tab-a', 'tab-b', 'pencil', 'section']);
+            expect(ids(1)).toEqual(['field']);
+        });
+
+        it('continues from a focused container that is not a stop', () => {
+            const content = modal.open({ content: '<h4>Settings</h4><input id="one"><div id="box" tabindex="-1"><input id="two"></div><input id="three">' });
+            visible(content[0]);
+            const box = content[0].querySelector('#box');
+
+            box.focus();
+            expect(ids(1)).toEqual(['two']);
+            box.focus();
+            expect(ids(1, true)).toEqual(['one']);
+        });
+
+        it('stops once on a radio group: its checked radio, or the first', () => {
+            const content = modal.open({ content: '<h4>Mode</h4><input id="before">'
+                + '<input type="radio" name="mode" id="light"><input type="radio" name="mode" id="dark" checked><input id="after">'
+                + '<input type="radio" name="size" id="small"><input type="radio" name="size" id="large">' });
+            visible(content[0]);
+
+            content[0].querySelector('#before').focus();
+            expect(ids(3)).toEqual(['dark', 'after', 'small']);
+        });
+
+        it('leaves a Tab that the focused control used itself', () => {
+            const content = modal.open({ content: '<h4>Code</h4><textarea id="code"></textarea><input id="next">' });
+            visible(content[0]);
+            const code = content[0].querySelector('#code');
+            Object.defineProperty(code, 'offsetWidth', { configurable: true, value: 10 });
+            code.addEventListener('keydown', (event) => event.preventDefault());
+
+            code.focus();
+            tab();
+            expect(document.activeElement).toBe(code);
+        });
     });
 
     it('takes the focus when it opens, but leaves it on a field the dialog code focused first (slow machines)', () => {

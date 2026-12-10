@@ -8299,9 +8299,9 @@
         "tests/js/helpers.js",
         "tests/js/setup.js"
       ],
-      "bytes": 16848,
-      "lines": 505,
-      "sha256": "60b39c92af10eba3cd35e97d3e058436f953f93c3a5e580244165fbc3c16cfea",
+      "bytes": 18066,
+      "lines": 519,
+      "sha256": "c970c1e2a5e920afb4f3b3b987af77fe5829c5dca554b40b8c78ce0550c4a0c4",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -9746,9 +9746,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 753379,
-      "lines": 18139,
-      "sha256": "8d372f9fa266e4706685ce44340a7b576e10a4ec4a707968e4baa657e412bf25",
+      "bytes": 754270,
+      "lines": 18150,
+      "sha256": "a3b07ddcff0f5515efe73b53e1aa6c62e2b83a9ff4e055219fb5b0b12c22aed2",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -10128,9 +10128,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 753379,
-      "lines": 18139,
-      "sha256": "8d372f9fa266e4706685ce44340a7b576e10a4ec4a707968e4baa657e412bf25",
+      "bytes": 754270,
+      "lines": 18150,
+      "sha256": "a3b07ddcff0f5515efe73b53e1aa6c62e2b83a9ff4e055219fb5b0b12c22aed2",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -12575,9 +12575,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 19920,
-      "lines": 428,
-      "sha256": "90d3c763965e27a58c82f34e6c3d0c365f295e18ef392db9a36a9bd5067a6bfb",
+      "bytes": 23702,
+      "lines": 495,
+      "sha256": "63a5dcd052fcb090215d185d6b02098b286ded2bb91c48aa54eb0af42fe319ee",
       "signals": {
         "commonjs": false,
         "esModule": true,
