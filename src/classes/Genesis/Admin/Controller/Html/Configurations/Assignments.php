@@ -63,6 +63,7 @@ class Assignments extends HtmlController
         $assignments->save($this->request->post->getArray('assignments'));
 
         // Fire save event.
+        // The deprecated subclass, so listeners type-hinting either name receive it.
         $event = new AssigmentsEvent();
         $event->genesis = $this->container;
         $event->theme = $this->container['theme'];

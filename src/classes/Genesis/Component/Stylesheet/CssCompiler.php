@@ -51,6 +51,8 @@ abstract class CssCompiler implements CssCompilerInterface
     protected array $files = [];
     /** @var bool */
     protected bool $production;
+    /** @var string 'rtl' compiles a mirrored copy (name-rtl.css) for right-to-left pages. */
+    protected string $direction = 'ltr';
 
     public function __construct()
     {
@@ -170,12 +172,29 @@ abstract class CssCompiler implements CssCompilerInterface
 
 
     /**
+     * @param string $direction  'ltr' or 'rtl': right-to-left pages use a mirrored copy of the stylesheets.
+     * @return $this
+     */
+    public function setDirection(string $direction): static
+    {
+        $this->direction = $direction === 'rtl' ? 'rtl' : 'ltr';
+
+        return $this;
+    }
+
+    public function getDirection(): string
+    {
+        return $this->direction;
+    }
+
+    /**
      * @param string $name
      * @return string
      */
     public function getCssUrl(string $name): string
     {
-        $out = $name . ($this->configuration !== 'default' ? '_'. $this->configuration : '');
+        $out = $name . ($this->configuration !== 'default' ? '_'. $this->configuration : '')
+            . ($this->direction === 'rtl' ? '-rtl' : '');
 
         return "{$this->target}/{$out}.css";
     }

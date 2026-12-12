@@ -30,6 +30,11 @@ composer build-prod               # release packages (version from CHANGELOG.md)
   `php bin/composer-install` (or the `bin/tools/*/composer-install-all` wrappers, which call it and then
   install the root development tools). It installs the platform packages without dev packages and links
   each package's `src/` to the shared `src/` (a junction on Windows).
+- **Running a site from the repository:** `php bin/dev-links joomla|wordpress|grav <site root> [theme ...]`
+  links a local site's Genesis package, engines, assets and themes to the repository (`--remove` puts the
+  installed folders back); `php bin/dev-links repo` makes only the repository links. The adapters detect linked
+  `engines`/`assets` folders (`Folder::isLink()`, which also sees Windows junctions) and then load the
+  platform's and the common engine and assets. Install the packages once first; local sites bind to 127.0.0.1.
 - **Wrappers:** `bin/tools/unix/package-build.sh` and `bin\tools\windows\package-build.bat` accept every
   target (`dev`, `prod`, and `joomla-`, `wordpress-`, `grav-`, `phpbb-` with `-dev` or `-prod`).
 

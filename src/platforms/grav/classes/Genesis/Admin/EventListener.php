@@ -22,7 +22,7 @@ use Grav\Common\Grav;
 use Grav\Common\Uri;
 use Grav\Framework\Flex\Flex;
 use Genesis\Component\Event\Event;
-use Genesis\Admin\Events\AssigmentsEvent;
+use Genesis\Admin\Events\AssignmentsEvent;
 use Genesis\Admin\Events\LayoutEvent;
 use Genesis\Admin\Events\MenuEvent;
 use Genesis\Admin\Events\SettingsEvent;
@@ -125,7 +125,7 @@ class EventListener implements EventSubscriberInterface
     /**
      * @param Event $event
      */
-    public function onAssignmentsSave(AssigmentsEvent $event): void
+    public function onAssignmentsSave(AssignmentsEvent $event): void
     {
     }
 

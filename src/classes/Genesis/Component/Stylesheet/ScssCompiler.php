@@ -185,6 +185,10 @@ class ScssCompiler extends CssCompiler
             $css = '/* ' . $scss . ' */';
         }
 
+        if ($this->direction === 'rtl') {
+            $css = RtlCss::flip($css, $this->production);
+        }
+
         // Extract map from css and save it as separate file.
         $sourceMapMarker = '/*# sourceMappingURL=';
         $pos = strrpos($css, $sourceMapMarker);
@@ -394,7 +398,12 @@ WARN;
 
         $this->functions->setCompiler($compiler);
 
-        if ($this->production) {
+        if ($this->direction === 'rtl') {
+            // Expanded: the compressed style removes the comments, and with them Bootstrap's RTL directives
+            // (rtl:ignore, rtl:raw, ...). RtlCss compacts the mirrored output in production. No source map:
+            // it would not match the mirrored file.
+            $compiler->setOutputStyle(OutputStyle::EXPANDED);
+        } elseif ($this->production) {
             $compiler->setOutputStyle(OutputStyle::COMPRESSED);
         } else {
             $compiler->setOutputStyle(OutputStyle::EXPANDED);

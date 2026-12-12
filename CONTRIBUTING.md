@@ -15,6 +15,20 @@ npm ci                               # JavaScript tests and tooling
 npm ci --prefix assets/common        # front-end asset build
 ```
 
+To work on a local site (Joomla, WordPress or Grav, on 127.0.0.1) without building packages, install the
+Genesis package and a theme once, then link the site to the repository:
+
+```bash
+php bin/dev-links wordpress /path/to/site argon      # or joomla, grav; any number of themes
+php bin/dev-links wordpress /path/to/site argon --remove
+```
+
+The site then loads the engines, assets, platform package and themes from the repository, and the platform
+adapters use the development setup (the platform's and the common engine and assets). The folders the links
+replace are kept as `<folder>.genesis-backup` and put back by `--remove`. On Windows the links are directory
+junctions, so no administrator rights or developer mode are needed. `php bin/dev-links repo` makes only the
+links inside the repository (`platforms/*/genesis/{engines,assets}`, `themes/*/*/common`; git-ignored).
+
 ## Before you open a pull request
 
 Run the checks that cover your change:
@@ -22,7 +36,7 @@ Run the checks that cover your change:
 ```bash
 php tests/phpunit.phar -c phpunit.xml.dist          # unit suite (also checks for legacy branding)
 npx vitest run                                       # JavaScript tests
-php tests/phpunit.phar -c phpunit.integration.xml.dist --exclude-group theme-particles,showcase
+php bin/test --current --suite=integration         # integration suite (adds the OPcache settings it needs)
 node bin/audit-javascript.mjs                        # when JavaScript changed: update the inventory,
 node bin/audit-javascript.mjs --check                # then verify it (CI runs --check)
 php bin/check-legacy-branding.php                    # legacy branding (also part of the unit suite)

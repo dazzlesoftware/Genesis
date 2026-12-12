@@ -16,16 +16,16 @@
       "Chrome 60+",
       "Firefox 60+",
       "Safari 12+",
-      "Microsoft Edge",
+      "Microsoft Edge 79+",
       "Internet Explorer unsupported"
     ],
-    "browserBaselineSource": "README.md lines 60-68"
+    "browserBaselineSource": "esbuild target in platforms/common/gulpfile.js and assets/common/gulpfile.js"
   },
   "summary": {
-    "totalFiles": 356,
+    "totalFiles": 357,
     "classifications": {
       "build_tool": 5,
-      "first_party_source": 327,
+      "first_party_source": 328,
       "generated_bundle": 4,
       "platform_owned_integration": 6,
       "third_party_vendored": 14
@@ -37,12 +37,12 @@
       "platform_integration": 4,
       "recovered_theme": 37,
       "shared_browser_asset": 84,
-      "test": 119
+      "test": 120
     },
-    "activeReferencedFiles": 253,
+    "activeReferencedFiles": 254,
     "unreferencedFiles": 103,
     "commonjsFiles": 10,
-    "esModuleFiles": 225,
+    "esModuleFiles": 226,
     "varFiles": 19,
     "legacyBrowserApiFiles": 5,
     "inlineCodeGenerationFiles": 0,
@@ -4127,9 +4127,9 @@
         "tests/js/README.md",
         "tests/php83/JavaScriptInventoryTest.php"
       ],
-      "bytes": 11696,
-      "lines": 236,
-      "sha256": "d81ffa402dbf5f63f29c18e4d87cbe350ff656c68eb6d2545c8f3be4969c7c5d",
+      "bytes": 12660,
+      "lines": 254,
+      "sha256": "db93435c81aa79c79cc04ba848edd09f75b67f5f056ffa2e0a20a0fc3d6dd856",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -4239,9 +4239,9 @@
         "tests/php83/FrontendCoreModulesTest.php",
         "tests/php83/GenesisCoreArchitectureTest.php"
       ],
-      "bytes": 10983,
-      "lines": 326,
-      "sha256": "225a8eae2f0410917c4cb9a60b51e15cd6721d0a220f762de2679d1fa8c55ff0",
+      "bytes": 11441,
+      "lines": 336,
+      "sha256": "a30344ccd9c3df57b4b9b286bf7b6b922d1ea7594e8b34dd400c4bf6b96ea4ec",
       "signals": {
         "commonjs": true,
         "esModule": false,
@@ -10411,21 +10411,50 @@
       }
     },
     {
+      "path": "tests/e2e/scripts/joomla-variant-baselines.mjs",
+      "area": "test",
+      "classification": "first_party_source",
+      "owner": "Genesis",
+      "generatedFrom": null,
+      "entryPoint": false,
+      "activeReferenceCount": 2,
+      "consumers": [
+        "tests/e2e/README.md",
+        "tests/e2e/scripts/run.mjs"
+      ],
+      "bytes": 2651,
+      "lines": 61,
+      "sha256": "1e93c614021a3a5520f8b1350f537a2ee0d810873cc9c3143d17a6f910714215",
+      "signals": {
+        "commonjs": false,
+        "esModule": true,
+        "var": false,
+        "prototype": false,
+        "legacyBrowserApi": false,
+        "inlineCodeGeneration": false,
+        "globals": [],
+        "customEvents": [],
+        "dataAttributes": [],
+        "storageKeys": []
+      }
+    },
+    {
       "path": "tests/e2e/scripts/run.mjs",
       "area": "test",
       "classification": "first_party_source",
       "owner": "Genesis",
       "generatedFrom": null,
       "entryPoint": false,
-      "activeReferenceCount": 3,
+      "activeReferenceCount": 4,
       "consumers": [
         "package.json",
         "tests/e2e/README.md",
-        "tests/e2e/package.json"
+        "tests/e2e/package.json",
+        "tests/e2e/scripts/joomla-variant-baselines.mjs"
       ],
-      "bytes": 11754,
-      "lines": 213,
-      "sha256": "6ed76ccbf2d57f92334a4a6bd9f421053466263085fbf1a850cc013361c05e94",
+      "bytes": 12207,
+      "lines": 220,
+      "sha256": "eda9e1b466e7b21cd61063bba2d941ec2ee305e101379436bf91b5d52f43a81c",
       "signals": {
         "commonjs": false,
         "esModule": true,

@@ -86,8 +86,8 @@ $installedTemplates = @(
         Get-Item -LiteralPath $candidate
     }
 )
-if (-not (Test-Path -LiteralPath (Join-Path $joomla 'administrator\components\com_genesis\genesis.php') -PathType Leaf)) {
-    throw 'The deployed Joomla Genesis component is missing genesis.php.'
+if (-not (Test-Path -LiteralPath (Join-Path $joomla 'administrator\components\com_genesis\services\provider.php') -PathType Leaf)) {
+    throw 'The deployed Joomla Genesis component is missing services/provider.php.'
 }
 if ($installedTemplates.Count -ne $themeArchives.Count) {
     throw "Expected $($themeArchives.Count) installed Genesis templates; found $($installedTemplates.Count)."

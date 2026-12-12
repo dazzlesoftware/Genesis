@@ -309,7 +309,7 @@ abstract class Genesis extends Container
         // @deprecated 1.0.0
         $instance['configurations'] = $instance->factory(static function ($c) {
             if (\GENESIS_DEBUGGER) {
-                Debugger::addMessage('Depredated call: genesis.configurations');
+                Debugger::addMessage('Deprecated call: genesis.configurations');
             }
 
             static $collection;

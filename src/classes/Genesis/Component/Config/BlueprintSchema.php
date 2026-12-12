@@ -19,7 +19,6 @@ use DazzleSoftware\Toolbox\Blueprints\BlueprintSchema as BlueprintSchemaBase;
  * Blueprint schema handles the internal logic of blueprints.
  *
  * @author Dazzle Software https://dazzlesoftware.org
- * @license MIT
  */
 class BlueprintSchema extends BlueprintSchemaBase
 {

@@ -29,33 +29,15 @@ ul.menu {
 
 .list-striped li,
 .list-striped dd,
-.row-striped .row,
-.row-striped .row-fluid {
+.row-striped .row {
 	padding: $leading-margin / 2;
-}
-
-.row-striped .row-fluid {
-	width: 97%;
-}
-
-.row-striped .row-fluid [class*="span"] {
-	min-height: 10px;
-}
-
-.row-striped .row-fluid [class*="span"] {
-	margin-left: $leading-margin / 2;
-}
-
-.row-striped .row-fluid [class*="span"]:first-child {
-	margin-left: 0;
 }
 
 .list-condensed li {
 	padding: $leading-margin / 3;
 }
 
-.row-condensed .row,
-.row-condensed .row-fluid {
+.row-condensed .row {
 	padding: $leading-margin / 3;
 }
 
@@ -81,14 +63,6 @@ ul.menu {
 
 .row-odd {
 	background-color: transparent;
-}
-
-.row-fluid .row-reveal {
-	visibility: hidden;
-}
-
-.row-fluid:hover .row-reveal {
-	visibility: visible;
 }
 
 hr.hr-condensed {

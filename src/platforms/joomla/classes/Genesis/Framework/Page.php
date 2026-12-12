@@ -27,8 +27,6 @@ class Page extends Base\Page
     public string $outline;
     /** @var string */
     public string $language = 'en';
-    /** @var string */
-    public string $direction = 'ltr';
 
     // Joomla specific properties.
     /** @var string */

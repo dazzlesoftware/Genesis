@@ -641,14 +641,14 @@ class Importer
      */
     protected function yamlFiles(string $folder): array
     {
-        if (!is_dir($folder) || is_link($folder)) {
+        if (!is_dir($folder) || Folder::isLink($folder)) {
             return [];
         }
 
         $files = [];
         foreach ((array) scandir($folder) as $entry) {
             $path = "{$folder}/{$entry}";
-            if (is_string($entry) && \preg_match('/^[A-Za-z0-9_-]+\.yaml$/', $entry) && is_file($path) && !is_link($path)) {
+            if (is_string($entry) && \preg_match('/^[A-Za-z0-9_-]+\.yaml$/', $entry) && is_file($path) && !Folder::isLink($path)) {
                 $files[] = $path;
             }
         }

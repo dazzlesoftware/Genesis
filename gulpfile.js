@@ -313,10 +313,20 @@ exports.watch = gulp.series(watchScripts, function(done) {
     done();
 });
 
-exports.css = css;
+// Right-to-left copies of the engine stylesheets (genesis-core-rtl.css, ...): bin/builder/generate-rtl-css.php.
+function rtl(done) {
+    require('child_process').execFile('php', ['bin/builder/generate-rtl-css.php'], { cwd: __dirname }, function(error, stdout, stderr) {
+        if (stdout) process.stdout.write(stdout);
+        if (stderr) process.stderr.write(stderr);
+        done(error || undefined);
+    });
+}
+
+exports.css = gulp.series(css, rtl);
+exports.rtl = rtl;
 exports.js = js;
 exports.minify = minify;
-exports.all = gulp.series(css, js, minify);
+exports.all = gulp.series(css, rtl, js, minify);
 // Kept for existing scripts; `gulp` alone (the default task) does the same.
 exports.defaults = exports.all;
 // `gulp --install` (and its aliases, above) registers its own default task that installs dependencies.

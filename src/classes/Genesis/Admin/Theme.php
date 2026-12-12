@@ -73,19 +73,19 @@ class Theme extends AbstractTheme
 
         // Initialize admin streams.
 
-        /** @var Platform $patform */
-        $patform = $genesis['platform'];
+        /** @var Platform $platform */
+        $platform = $genesis['platform'];
 
         /** @var UniformResourceLocator $locator */
         $locator = $genesis['locator'];
 
-        $enginePaths = $patform->getEnginePaths('genesis-core')[''];
+        $enginePaths = $platform->getEnginePaths('genesis-core')[''];
         if (\strpos($this->path, '://') !== false) {
             $relpath = $this->path;
         } else {
             $relpath = Folder::getRelativePath($this->path);
         }
-        $patform->set(
+        $platform->set(
             'streams.genesis-admin.prefixes', [
                 ''        => ['genesis-theme://admin', $relpath, $relpath . '/common', 'genesis-engine://admin'],
                 'assets/' => array_merge([$relpath, $relpath . '/common'], $enginePaths, ['genesis-assets://'])
@@ -93,7 +93,7 @@ class Theme extends AbstractTheme
         );
 
         // Add admin paths.
-        foreach ($patform->get('streams.genesis-admin.prefixes') as $prefix => $paths) {
+        foreach ($platform->get('streams.genesis-admin.prefixes') as $prefix => $paths) {
             $locator->addPath('genesis-admin', $prefix, $paths);
         }
 
@@ -115,11 +115,11 @@ class Theme extends AbstractTheme
     {
         $genesis = static::genesis();
 
-        /** @var Platform $patform */
-        $patform = $genesis['platform'];
+        /** @var Platform $platform */
+        $platform = $genesis['platform'];
 
         // Initialize theme cache stream.
-        return $patform->getCachePath() . '/admin' . ($path ? '/' . $path : '');
+        return $platform->getCachePath() . '/admin' . ($path ? '/' . $path : '');
     }
 
     /**

@@ -1,5 +1,8 @@
 # Test coverage programme – progress checklist
 
+> **Historical record.** This is the work log of the 2026-12 test coverage programme, kept as it was
+> written. It is not maintained; for the current tests see `tests/README.md` and `docs/testing/`.
+
 Working checklist for `GenesisFramework.txt` (comprehensive automated test coverage).
 Kept in the repository so work can resume in any session. Update it as stages complete.
 

@@ -8,7 +8,7 @@
     "env:up": "node scripts/run.mjs --only-env",
     "env:down": "docker compose -f ../../docker/testing/compose.yaml down -v",
     "test": "playwright test",
-    "report": "playwright show-report artifacts/html-report",
+    "report": "playwright show-report artifacts/html-report-readonly",
     "typecheck": "tsc -p .",
     "showcase": "playwright test -c playwright.showcase.config.ts",
     "showcase:report": "node scripts/showcase-report.mjs",

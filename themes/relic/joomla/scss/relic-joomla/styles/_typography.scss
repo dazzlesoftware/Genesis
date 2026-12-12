@@ -6,22 +6,19 @@
 
 .list-striped li,
 .list-striped dd,
-.row-striped .row,
-.row-striped .row-fluid {
+.row-striped .row {
     border-bottom: 1px solid $border-color-light;
 }
 
 .list-striped li:nth-child(odd),
 .list-striped dd:nth-child(odd),
-.row-striped .row:nth-child(odd),
-.row-striped .row-fluid:nth-child(odd) {
+.row-striped .row:nth-child(odd) {
     background-color: lighten($off-white, 2%);
 }
 
 .list-striped li:hover,
 .list-striped dd:hover,
-.row-striped .row:hover,
-.row-striped .row-fluid:hover {
+.row-striped .row:hover {
     background-color: darken($off-white, 2%);
 }
 

@@ -111,9 +111,25 @@ final class SecurityHardeningSourceTest extends TestCase
         self::assertStringContainsString("current_user_can('manage_options')", $admin);
     }
 
+    public function testEveryPlatformGrantsTheAdminActionsToItsAdministrators(): void
+    {
+        // The base denies everything: a platform that falls through to it has an admin where nothing can be
+        // created or saved (WordPress after the base became deny-by-default: no outline create, no saves).
+        self::assertMatchesRegularExpression('/function authorize\([^)]*\): bool\s*\{\s*return false;/', $this->source('src/classes/Genesis/Framework/Base/Platform.php'));
+        foreach (['joomla', 'wordpress', 'grav', 'phpbb'] as $platform) {
+            $authorize = $this->method("src/platforms/{$platform}/classes/Genesis/Framework/Platform.php", 'authorize');
+            self::assertStringNotContainsString('parent::authorize', $authorize, "{$platform}: authorize() must not fall through to the base");
+        }
+
+        // WordPress: the capability of the admin menu page (add_menu_page ... 'manage_options'), for every action.
+        $wordpress = $this->method('src/platforms/wordpress/classes/Genesis/Framework/Platform.php', 'authorize');
+        self::assertStringContainsString("current_user_can('manage_options')", $wordpress);
+        self::assertStringNotContainsString("if (\$action ===", $wordpress, 'WordPress: no action may be left to a default.');
+    }
+
     public function testOnlyJoomlaLetsUsersWithoutTheFileManagerPickImages(): void
     {
-        // Base: nobody (authorize() answers true for unknown actions, so this is a method of its own).
+        // Base: nobody (a method of its own: platforms grant authorize() actions to their administrators).
         self::assertMatchesRegularExpression('/canPickImages\(\): bool\s*\{\s*return false;/', $this->source('src/classes/Genesis/Framework/Base/Platform.php'));
         foreach (['wordpress', 'grav', 'phpbb'] as $platform) {
             self::assertStringNotContainsString('function canPickImages', $this->source("src/platforms/{$platform}/classes/Genesis/Framework/Platform.php"), $platform);
@@ -164,7 +180,7 @@ final class SecurityHardeningSourceTest extends TestCase
 
     public function testJoomlaModuleManagersOnlyReachTheModuleEditorViews(): void
     {
-        $entry = $this->source('platforms/joomla/com_genesis/admin/genesis.php');
+        $entry = $this->source('platforms/joomla/com_genesis/admin/src/Dispatcher/Dispatcher.php');
 
         // The old check let module managers reach every JSON view (and every HTML page as JSON).
         self::assertStringNotContainsString("getCmd('format', 'html')) === 'json')", $entry);
@@ -173,6 +189,8 @@ final class SecurityHardeningSourceTest extends TestCase
         self::assertStringContainsString("\$genesis['request']->getMethod()", $entry, 'Use the method the admin router uses (overrides included).');
         self::assertMatchesRegularExpression('/new NotAllowed\([^;]+403\)/', $entry);
         self::assertMatchesRegularExpression('/if \(isset\(\$forbidden\)\) \{\s*throw \$forbidden;\s*\}\s*\/\/ Dispatch to the controller\./', $entry);
+        // Joomla's own check (core.manage on com_genesis only) would refuse template and module managers.
+        self::assertMatchesRegularExpression('/protected function checkAccess\(\): void\s*\{\s*\}/', $entry);
 
         $router = $this->method('src/classes/Genesis/Component/Router/Router.php', 'execute');
         self::assertStringContainsString("\$format === 'json' && empty(\$this->container['admin.restricted'])", $router);

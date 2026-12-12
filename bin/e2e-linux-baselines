@@ -9,7 +9,8 @@
 #
 # The frontend visual tests and the admin colour mode screenshots (admin-color-modes.spec.ts).
 # Only *missing* baselines are written (--update-snapshots=missing): review the new images before
-# committing them (tests/e2e/README.md, "Visual baselines").
+# committing them (tests/e2e/README.md, "Visual baselines"). With a Joomla 6 site (GENESIS_JOOMLA_TAG=6-...),
+# the Joomla screenshots that differ from the shared baselines get Joomla 6 baselines (joomla6/).
 set -euo pipefail
 cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
@@ -20,7 +21,7 @@ docker network inspect "$network" >/dev/null 2>&1 || { echo "Docker network $net
 e2e="$(pwd -W 2>/dev/null || pwd)/tests/e2e"
 MSYS_NO_PATHCONV=1 docker run --rm --network "$network" --ipc=host \
   -v "$e2e:/src" \
-  -e E2E_PLATFORMS -e E2E_BROWSERS -e E2E_VIEWPORTS \
+  -e E2E_PLATFORMS -e E2E_BROWSERS -e E2E_VIEWPORTS -e GENESIS_JOOMLA_TAG \
   "$image" bash -euc '
     apt-get update -qq >/dev/null && apt-get install -y -qq socat >/dev/null
     for pair in 18081:joomla 18082:wordpress 18083:grav 18084:grav2 18085:phpbb; do
@@ -29,6 +30,8 @@ MSYS_NO_PATHCONV=1 docker run --rm --network "$network" --ipc=host \
     mkdir -p /work && cd /src && tar --exclude=node_modules --exclude=artifacts -cf - . | (cd /work && tar -xf -)
     cd /work && npm ci --silent
     npx playwright test --grep "visual regression|: (light|dark) screenshot" --update-snapshots=missing --workers=4 "$@" || true
+    # Joomla 6 (GENESIS_JOOMLA_TAG=6-...): baselines of its own for the screenshots that differ.
+    node scripts/joomla-variant-baselines.mjs linux artifacts/results.json || true
     mkdir -p /src/specs/__screenshots__/linux
     cp -rn specs/__screenshots__/linux/. /src/specs/__screenshots__/linux/ 2>/dev/null || true
     echo "Linux baselines: $(find /src/specs/__screenshots__/linux -name "*.png" | wc -l) files in tests/e2e/specs/__screenshots__/linux"

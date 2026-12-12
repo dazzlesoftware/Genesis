@@ -48,7 +48,7 @@ Run from the repository root. PHPUnit 9.6 is bundled as `tests/phpunit.phar` (it
 | `src/classes`, `src/platforms` | `php83` + `integration` on one PHP version, then `php bin/test` before finishing |
 | A particle, blueprint or theme | `integration` with `--filter` on the particle, `themes` for the affected theme, the showcase (`genesis-particle-testing`) |
 | Admin or frontend JavaScript | `npm run test:js`, `npm run audit-js` (see `genesis-javascript`) |
-| SCSS of a theme | `php bin/validate-joomla-scss.php --strict-warnings` (and wordpress, grav) |
+| SCSS of a theme | `php bin/validate-joomla-scss.php --strict-warnings` (and wordpress, grav, phpbb); each also compiles the engine entry points |
 | Build or packaging | `php83` (`PackageContentsTest` needs packages in `dist/`) |
 | Anything user-visible | Also the browser checks of `genesis-playwright` |
 

@@ -16,10 +16,14 @@
     <exclude-pattern>*/node_modules/*</exclude-pattern>
     <exclude-pattern>*/third-party/*</exclude-pattern>
     <exclude-pattern>*/vendor/*</exclude-pattern>
+    <!-- The packages' links to src/ (bin/composer-install): src/ is checked itself. -->
+    <exclude-pattern>*/platforms/grav/genesis/src/*</exclude-pattern>
+    <exclude-pattern>*/platforms/joomla/lib_genesis/src/*</exclude-pattern>
+    <exclude-pattern>*/platforms/phpbb/genesis/src/*</exclude-pattern>
+    <exclude-pattern>*/platforms/wordpress/genesis/src/*</exclude-pattern>
     <exclude-pattern>*/Parsedown.php</exclude-pattern>
     <exclude-pattern>*/ParsedownExtra.php</exclude-pattern>
     <exclude-pattern>*/ParsedownTrait.php</exclude-pattern>
-    <exclude-pattern>src/classes/Genesis/Component/FontAwesome/*</exclude-pattern>
 
     <rule ref="PSR12"/>
 </ruleset>

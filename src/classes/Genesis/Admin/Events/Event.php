@@ -16,7 +16,7 @@ use Genesis\Component\Controller\RestfulControllerInterface;
 use Genesis\Framework\Genesis;
 
 /**
- * Class AssigmentsEvent
+ * Base class of the admin events.
  * @package Genesis\Admin\Events
  */
 class Event extends BaseEvent

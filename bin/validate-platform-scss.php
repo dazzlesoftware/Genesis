@@ -48,6 +48,18 @@ $toString = static function (Value $value): string {
     return trim($value->toCssString(), '\'"');
 };
 
+// [entry point, import paths]: the engine entry points (the static genesis-core stylesheet, the
+// per-outline responsive one, custom.scss and the platform stylesheet), then the theme entry points
+// (the theme's Grav stylesheet compiles the Grav engine one).
+$entryPoints = [];
+foreach (['genesis-core.scss', 'genesis-core-responsive.scss', 'custom.scss'] as $file) {
+    $entryPoints[] = [$root . '/engines/common/genesis-core/scss/' . $file, $enginePaths];
+}
+// Only where it is compiled on its own (gulpfile.js): Grav's engine stylesheet is imported by the themes.
+if (is_dir($root . "/engines/{$platform}/genesis-core/css-compiled")) {
+    $entryPoints[] = [$root . "/engines/{$platform}/genesis-core/scss/{$platform}.scss", $enginePaths];
+}
+
 foreach ($themeDirectories as $themeDirectory) {
     $theme = basename($themeDirectory);
     $commonScss = $themeDirectory . "/common/scss/{$theme}.scss";
@@ -62,111 +74,113 @@ foreach ($themeDirectories as $themeDirectory) {
         $themeDirectory . "/{$platform}/scss",
         ...$enginePaths,
     ];
+    $entryPoints[] = [$commonScss, $importPaths];
+    $entryPoints[] = [$platformScss, $importPaths];
+}
 
-    foreach ([$commonScss, $platformScss] as $entryPoint) {
-        if (!is_file($entryPoint)) {
-            continue;
+foreach ($entryPoints as [$entryPoint, $importPaths]) {
+    if (!is_file($entryPoint)) {
+        continue;
+    }
+
+    try {
+        $compiler = new Compiler();
+        if ($strictWarnings && method_exists($compiler, 'setVerbose')) {
+            // Report every deprecation instead of scssphp's per-type cap so
+            // one strict validation pass identifies the complete backlog.
+            $compiler->setVerbose(true);
         }
+        $logger = new class implements LoggerInterface {
+            /** @var list<string> */
+            public array $warnings = [];
 
-        try {
-            $compiler = new Compiler();
-            if ($strictWarnings && method_exists($compiler, 'setVerbose')) {
-                // Report every deprecation instead of scssphp's per-type cap so
-                // one strict validation pass identifies the complete backlog.
-                $compiler->setVerbose(true);
+            public function warn(
+                string $message,
+                ?Deprecation $deprecation = null,
+                ?FileSpan $span = null,
+                ?Trace $trace = null
+            ): void {
+                $type = $deprecation !== null ? 'DEPRECATION WARNING' : 'WARNING';
+
+                if ($span === null) {
+                    $formatted = "{$type}: {$message}";
+                } elseif ($trace !== null) {
+                    $formatted = "{$type}: {$message}\n\n" . $span->highlight();
+                } else {
+                    $formatted = $type . ' on ' . $span->message("\n{$message}");
+                }
+
+                if ($trace !== null) {
+                    $formatted .= "\n" . rtrim($trace->getFormattedTrace());
+                }
+
+                $this->warnings[] = $formatted;
             }
-            $logger = new class implements LoggerInterface {
-                /** @var list<string> */
-                public array $warnings = [];
 
-                public function warn(
-                    string $message,
-                    ?Deprecation $deprecation = null,
-                    ?FileSpan $span = null,
-                    ?Trace $trace = null
-                ): void {
-                    $type = $deprecation !== null ? 'DEPRECATION WARNING' : 'WARNING';
-
-                    if ($span === null) {
-                        $formatted = "{$type}: {$message}";
-                    } elseif ($trace !== null) {
-                        $formatted = "{$type}: {$message}\n\n" . $span->highlight();
-                    } else {
-                        $formatted = $type . ' on ' . $span->message("\n{$message}");
-                    }
-
-                    if ($trace !== null) {
-                        $formatted .= "\n" . rtrim($trace->getFormattedTrace());
-                    }
-
-                    $this->warnings[] = $formatted;
-                }
-
-                public function debug(string $message, SourceSpan $span): void
-                {
-                }
-            };
-            $compiler->setLogger($logger);
-            $compiler->setImportPaths($importPaths);
-
-            // Genesis resolves these values at runtime. The validator only needs
-            // valid modern Sass values to exercise every import and expression.
-            $compiler->registerFunction(
-                'url',
-                static fn(array $arguments): Value => new SassString(
-                    'url(' . $arguments[0]->toCssString() . ')',
-                    false
-                ),
-                ['url']
-            );
-            $compiler->registerFunction(
-                'get-font-url',
-                static fn(array $arguments): Value => SassBoolean::create(false),
-                ['font']
-            );
-            $compiler->registerFunction(
-                'get-font-family',
-                static fn(array $arguments): Value => new SassString($toString($arguments[0]), false),
-                ['family']
-            );
-            $compiler->registerFunction(
-                'get-local-fonts',
-                static fn(array $arguments): Value => SassList::createEmpty(),
-                ['list...']
-            );
-            $compiler->registerFunction(
-                'get-local-font-weights',
-                static fn(array $arguments): Value => SassList::createEmpty(),
-                ['font']
-            );
-            $compiler->registerFunction(
-                'get-local-font-url',
-                static fn(array $arguments): Value => SassBoolean::create(false),
-                ['font', 'weight']
-            );
-
-            $compiler->compileFile($entryPoint);
-            ++$compiled;
-            $relative = str_replace('\\', '/', substr($entryPoint, strlen($root) + 1));
-
-            if ($logger->warnings) {
-                $warningFailures[$relative] = $logger->warnings;
-                echo '[WARN] ' . $relative . ' (' . count($logger->warnings) . ')' . PHP_EOL;
-                foreach ($logger->warnings as $warning) {
-                    echo '       ' . str_replace(PHP_EOL, PHP_EOL . '       ', $warning) . PHP_EOL;
-                }
-            } else {
-                echo '[PASS] ' . $relative . PHP_EOL;
+            public function debug(string $message, SourceSpan $span): void
+            {
             }
-        } catch (Throwable $exception) {
-            $relative = str_replace('\\', '/', substr($entryPoint, strlen($root) + 1));
-            $failures[$relative] = $exception->getMessage();
-            echo "[FAIL] {$relative}: {$exception->getMessage()}" . PHP_EOL;
+        };
+        $compiler->setLogger($logger);
+        $compiler->setImportPaths($importPaths);
+
+        // Genesis resolves these values at runtime. The validator only needs
+        // valid modern Sass values to exercise every import and expression.
+        $compiler->registerFunction(
+            'url',
+            static fn(array $arguments): Value => new SassString(
+                'url(' . $arguments[0]->toCssString() . ')',
+                false
+            ),
+            ['url']
+        );
+        $compiler->registerFunction(
+            'get-font-url',
+            static fn(array $arguments): Value => SassBoolean::create(false),
+            ['font']
+        );
+        $compiler->registerFunction(
+            'get-font-family',
+            static fn(array $arguments): Value => new SassString($toString($arguments[0]), false),
+            ['family']
+        );
+        $compiler->registerFunction(
+            'get-local-fonts',
+            static fn(array $arguments): Value => SassList::createEmpty(),
+            ['list...']
+        );
+        $compiler->registerFunction(
+            'get-local-font-weights',
+            static fn(array $arguments): Value => SassList::createEmpty(),
+            ['font']
+        );
+        $compiler->registerFunction(
+            'get-local-font-url',
+            static fn(array $arguments): Value => SassBoolean::create(false),
+            ['font', 'weight']
+        );
+
+        $compiler->compileFile($entryPoint);
+        ++$compiled;
+        $relative = str_replace('\\', '/', substr($entryPoint, strlen($root) + 1));
+
+        if ($logger->warnings) {
+            $warningFailures[$relative] = $logger->warnings;
+            echo '[WARN] ' . $relative . ' (' . count($logger->warnings) . ')' . PHP_EOL;
+            foreach ($logger->warnings as $warning) {
+                echo '       ' . str_replace(PHP_EOL, PHP_EOL . '       ', $warning) . PHP_EOL;
+            }
+        } else {
+            echo '[PASS] ' . $relative . PHP_EOL;
         }
+    } catch (Throwable $exception) {
+        $relative = str_replace('\\', '/', substr($entryPoint, strlen($root) + 1));
+        $failures[$relative] = $exception->getMessage();
+        echo "[FAIL] {$relative}: {$exception->getMessage()}" . PHP_EOL;
     }
 }
 
-$platformName = $platform === 'wordpress' ? 'WordPress' : ucfirst($platform);
+$platformName = ['wordpress' => 'WordPress', 'phpbb' => 'phpBB'][$platform] ?? ucfirst($platform);
 echo PHP_EOL . "Compiled {$compiled} {$platformName} SCSS entry points successfully." . PHP_EOL;
 
 if ($failures) {

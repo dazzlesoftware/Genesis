@@ -24,7 +24,6 @@ use DazzleSoftware\Toolbox\DI\Container;
  * The Platform Configuration class contains configuration information.
  *
  * @author Dazzle Software https://dazzlesoftware.org
- * @license MIT
  */
 abstract class Platform
 {

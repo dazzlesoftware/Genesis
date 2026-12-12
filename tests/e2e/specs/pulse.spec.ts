@@ -1,5 +1,6 @@
 import { test, expect } from '../support/fixtures';
 import { E2E_THEME, ADMIN_USER, ADMIN_PASSWORD } from '../support/platforms';
+import { baselineName } from '../support/baselines';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -559,7 +560,7 @@ test.describe('Pulse screenshots', () => {
         if (key === 'homePreset') {
           await page.addStyleTag({ content: '.pulse-media-card-meta, .pulse-featured-meta { display: none !important; }' });
         }
-        await expect(page).toHaveScreenshot(`pulse-${key}-${mode}.png`, { fullPage: true, mask: [page.locator('.pulse-footer-note'), page.locator('video')] });
+        await expect(page).toHaveScreenshot(baselineName(testInfo, `pulse-${key}-${mode}.png`), { fullPage: true, mask: [page.locator('.pulse-footer-note'), page.locator('video')] });
       });
     }
   }

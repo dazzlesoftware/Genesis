@@ -935,8 +935,8 @@ class plgSystemGenesis extends CMSPlugin implements SubscriberInterface
             $streams = $genesis['streams'];
             $streams->register();
 
-            /** @var Platform $patform */
-            $patform = $genesis['platform'];
+            /** @var Platform $platform */
+            $platform = $genesis['platform'];
             /** @var UniformResourceLocator $locator */
             $locator = $genesis['locator'];
             /** @var Config $global */
@@ -947,7 +947,7 @@ class plgSystemGenesis extends CMSPlugin implements SubscriberInterface
             $locator->addPath('genesis-theme', '', $details->getPaths(), false, true);
 
             // Initialize theme cache stream.
-            $cachePath = $patform->getCachePath() . '/' . $name;
+            $cachePath = $platform->getCachePath() . '/' . $name;
             Folder::create($cachePath);
             $locator->addPath('genesis-cache', 'theme', array($cachePath), true, true);
 

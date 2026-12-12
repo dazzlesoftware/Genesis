@@ -24,8 +24,6 @@ class Page extends Base\Page
     public string $outline;
     /** @var string */
     public string $language;
-    /** @var string */
-    public string $direction;
 
     /**
      * Page constructor.

@@ -19,6 +19,7 @@ use Genesis\Joomla\Import\MenuStore;
 use Genesis\Joomla\Import\SqlRunner;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 use Symfony\Component\Yaml\Yaml;
+use Genesis\Component\Filesystem\Folder;
 
 /**
  * Joomla outline import: imports an archive of Html\Export that Html\Import extracted.
@@ -208,7 +209,7 @@ class Importer
     protected function readYaml(string $path): mixed
     {
         $file = "{$this->folder}/{$path}";
-        if (!is_file($file) || is_link($file)) {
+        if (!is_file($file) || Folder::isLink($file)) {
             return null;
         }
 
@@ -228,7 +229,7 @@ class Importer
     protected function readSql(): array
     {
         $file = "{$this->folder}/joomla/mysql/custom.sql";
-        if (!is_file($file) || is_link($file)) {
+        if (!is_file($file) || Folder::isLink($file)) {
             return [];
         }
 

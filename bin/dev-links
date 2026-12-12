@@ -1,0 +1,210 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Development links: run a local CMS site from this repository, so changes to engines, assets, themes and the
+ * platform packages show without building and installing packages. For a local development site only (bound
+ * to 127.0.0.1); test sites and production use the built packages.
+ *
+ *   php bin/dev-links repo                                 the links inside the repository (below)
+ *   php bin/dev-links joomla <site root> [theme ...]       link a Joomla 5/6 site (and the themes' templates)
+ *   php bin/dev-links wordpress <site root> [theme ...]    link a WordPress site (wp-content/plugins, themes)
+ *   php bin/dev-links grav <site root> [theme ...]         link a Grav site (user/plugins, user/themes)
+ *   add --remove to delete the links (a folder the link replaced is put back)
+ *
+ * Inside the repository (git-ignored):
+ *   platforms/{wordpress,grav}/genesis/{engines,assets} -> engines/, assets/
+ *   themes/<theme>/<platform>/common                      -> themes/<theme>/common
+ * The adapters see linked engines/assets folders as a development setup and load the platform's and the
+ * common engine and assets from them (Platform::getEnginesPaths(), getAssetsPaths()).
+ *
+ * In the site, the Genesis package must be installed first (its database records and the plugins); the
+ * folders below are then replaced by links, and the folders they replace are kept as "<folder>.genesis-backup".
+ * Run php bin/composer-install first: the platform packages need their vendor folders and src links.
+ *
+ * Links are symbolic links, or directory junctions on Windows (no administrator rights or developer mode).
+ *
+ * @package   Genesis
+ * @author    Dazzle Software https://dazzlesoftware.org
+ * @copyright Copyright (C) 2026 Dazzle Software, LLC
+ * @license   GNU/GPLv3 and later
+ */
+
+const BACKUP_SUFFIX = '.genesis-backup';
+
+// GENESIS_DEV_LINKS_ROOT: another repository root (the tests use a temporary copy of the folder structure).
+$root = str_replace('\\', '/', (string) realpath(getenv('GENESIS_DEV_LINKS_ROOT') ?: __DIR__ . '/..'));
+$args = array_values(array_filter(array_slice($argv, 1), static fn (string $arg): bool => $arg !== '--remove'));
+$remove = in_array('--remove', $argv, true);
+$mode = $args[0] ?? '';
+
+/** [platform => [site folder => repository folder]], the theme folder ({theme}) per theme. */
+$sites = [
+    'joomla' => [
+        'links' => [
+            'media/genesis/engines' => 'engines',
+            'media/genesis/assets' => 'assets',
+            'libraries/genesis' => 'platforms/joomla/lib_genesis',
+        ],
+        'theme' => ['templates/tpl_{theme}', 'themes/{theme}/joomla'],
+        'marker' => 'libraries/src/Version.php',
+    ],
+    'wordpress' => [
+        'links' => ['wp-content/plugins/genesis' => 'platforms/wordpress/genesis'],
+        'theme' => ['wp-content/themes/{theme}', 'themes/{theme}/wordpress'],
+        'marker' => 'wp-includes/version.php',
+    ],
+    'grav' => [
+        'links' => ['user/plugins/genesis' => 'platforms/grav/genesis'],
+        'theme' => ['user/themes/{theme}', 'themes/{theme}/grav'],
+        'marker' => 'system/defines.php',
+    ],
+];
+
+function fail(string $message): never
+{
+    fwrite(STDERR, $message . PHP_EOL);
+    exit(1);
+}
+
+/** As Genesis\Component\Filesystem\Folder::isLink(): PHP's is_link() is false for a junction on Windows. */
+function isLink(string $path): bool
+{
+    if (PHP_OS_FAMILY !== 'Windows') {
+        return is_link($path);
+    }
+
+    // is_dir() first: is_link() and lstat() fill the stat cache with the link's own entry, after which
+    // is_dir() of the same path answers false for a junction.
+    $trimmed = rtrim($path, '/\\');
+    $isDir = is_dir($path);
+    $isLink = is_link($trimmed);
+    // A junction has no file type in lstat(); a folder has S_IFDIR.
+    $stat = $isDir && !$isLink ? @lstat($trimmed) : false;
+    clearstatcache(true, $trimmed);
+    clearstatcache(true, $path);
+
+    return $isLink || ($stat !== false && ($stat['mode'] & 0170000) === 0);
+}
+
+function removeLink(string $path): void
+{
+    clearstatcache(true);
+    // A directory junction or a directory symlink on Windows is removed with rmdir(), never its target.
+    if (!(PHP_OS_FAMILY === 'Windows' ? @rmdir($path) || @unlink($path) : @unlink($path))) {
+        fail("Could not remove the link {$path}.");
+    }
+}
+
+/** Links $link to $target (absolute). An existing folder is kept as a backup, an old link replaced. */
+function makeLink(string $link, string $target): void
+{
+    if (!is_dir($target)) {
+        fail("Missing {$target}.");
+    }
+    if (isLink($link)) {
+        if (realpath($link) === realpath($target)) {
+            echo "  = {$link}\n";
+            return;
+        }
+        removeLink($link);
+    } elseif (file_exists($link)) {
+        if (file_exists($link . BACKUP_SUFFIX)) {
+            fail("{$link} is a folder and {$link}" . BACKUP_SUFFIX . ' already exists: move one of them away first.');
+        }
+        if (!rename($link, $link . BACKUP_SUFFIX)) {
+            fail("Could not rename {$link}.");
+        }
+        echo "  kept {$link}" . BACKUP_SUFFIX . "\n";
+    } elseif (!is_dir(dirname($link)) && !mkdir(dirname($link), 0775, true)) {
+        fail('Could not create ' . dirname($link) . '.');
+    }
+
+    @symlink($target, $link);
+    if (!file_exists($link) && PHP_OS_FAMILY === 'Windows') {
+        exec('mklink /J ' . escapeshellarg(str_replace('/', '\\', $link)) . ' ' . escapeshellarg(str_replace('/', '\\', $target)) . ' 2>NUL');
+    }
+    clearstatcache(true);
+    if (!isLink($link) || realpath($link) !== realpath($target)) {
+        fail("Could not link {$link} to {$target}.");
+    }
+    echo "  + {$link} -> {$target}\n";
+}
+
+/** Removes a link made by makeLink() and puts the folder it replaced back. Never deletes a real folder. */
+function unmakeLink(string $link): void
+{
+    if (isLink($link)) {
+        removeLink($link);
+        echo "  - {$link}\n";
+    } elseif (file_exists($link)) {
+        echo "  ! {$link} is not a link: left alone\n";
+        return;
+    }
+    if (file_exists($link . BACKUP_SUFFIX) && rename($link . BACKUP_SUFFIX, $link)) {
+        echo "  restored {$link}\n";
+    }
+}
+
+/** @return array<string, string> [link => target] inside the repository. */
+function repositoryLinks(string $root): array
+{
+    $links = [];
+    foreach (['wordpress', 'grav'] as $platform) {
+        foreach (['engines', 'assets'] as $folder) {
+            $links["{$root}/platforms/{$platform}/genesis/{$folder}"] = "{$root}/{$folder}";
+        }
+    }
+    foreach (glob($root . '/themes/*/*/genesis/theme.yaml') ?: [] as $file) {
+        $platformFolder = dirname($file, 2);
+        $theme = dirname($platformFolder);
+        if (is_dir($theme . '/common') && basename($platformFolder) !== 'common') {
+            $links[$platformFolder . '/common'] = $theme . '/common';
+        }
+    }
+    ksort($links);
+
+    return $links;
+}
+
+if (!in_array($mode, ['repo', 'joomla', 'wordpress', 'grav'], true)) {
+    fail("Usage: php bin/dev-links repo | joomla|wordpress|grav <site root> [theme ...] [--remove]\n(see the comment at the top of bin/dev-links)");
+}
+
+echo ($remove ? 'Removing' : 'Creating') . " the repository links\n";
+foreach (repositoryLinks($root) as $link => $target) {
+    $remove ? unmakeLink($link) : makeLink($link, $target);
+}
+
+if ($mode !== 'repo') {
+    $site = $args[1] ?? '';
+    $siteRoot = $site !== '' ? realpath($site) : false;
+    if ($siteRoot === false || !is_dir($siteRoot)) {
+        fail("Missing site root: php bin/dev-links {$mode} <site root> [theme ...]");
+    }
+    $siteRoot = str_replace('\\', '/', $siteRoot);
+    if (!is_file($siteRoot . '/' . $sites[$mode]['marker'])) {
+        fail("{$siteRoot} is not a {$mode} site ({$sites[$mode]['marker']} not found).");
+    }
+
+    $links = [];
+    foreach ($sites[$mode]['links'] as $link => $target) {
+        $links["{$siteRoot}/{$link}"] = "{$root}/{$target}";
+    }
+    foreach (array_slice($args, 2) as $theme) {
+        if (!preg_match('/^[a-z0-9_-]+$/', $theme)) {
+            fail("Invalid theme name: {$theme}");
+        }
+        [$link, $target] = str_replace('{theme}', $theme, $sites[$mode]['theme']);
+        $links["{$siteRoot}/{$link}"] = "{$root}/{$target}";
+    }
+
+    echo ($remove ? 'Removing' : 'Creating') . " the {$mode} site links\n";
+    foreach ($links as $link => $target) {
+        $remove ? unmakeLink($link) : makeLink($link, $target);
+    }
+}
+
+echo "Done.\n";

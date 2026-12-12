@@ -39,8 +39,9 @@ description: "Writes Genesis PHP the project's way: PHP 8.3-8.5 compatibility, s
   - Admin controller classes are named from the route segment with `ucfirst` (`Json\Filepicker`).
   - Service keys are lower case with dots (`admin.theme`, `theme.path`).
   - Event names are dotted (`admin.layout.save`).
-- **Existing typos:** `AssigmentsEvent` and `MultiLantuageInterface` are spelled wrongly, but they are public
-  names. Keep them unless a backward-compatible rename is part of the task.
+- **Deprecated misspelled names:** `AssigmentsEvent` and `MultiLantuageInterface` are kept as deprecated
+  subtypes of `AssignmentsEvent` and `MultiLanguageInterface`, for code that type-hints the old names. Use the
+  new names; do not remove the old ones without a deprecation period.
 
 ## Container and services
 

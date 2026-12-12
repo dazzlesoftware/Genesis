@@ -16,7 +16,7 @@ use Genesis\Framework\Genesis;
 use Genesis\Component\Event\Event;
 
 /**
- * Class AssigmentsEvent
+ * The admin.init.theme event: the admin theme was initialised.
  * @package Genesis\Admin\Events
  */
 class InitThemeEvent extends Event

@@ -116,15 +116,14 @@ table.table-bordered {
 .list-striped li:nth-child(odd),
 .list-striped dd:nth-child(odd),
 .row-striped .row:nth-child(odd),
-.row-striped .row-fluid:nth-child(odd),
 .cat-list-row0 {
 	background-color: darken($pagesurround-background, 10%);
 }
 .list-striped li:hover,
 .list-striped dd:hover,
 .row-striped .row:hover,
-.row-striped .row-fluid:hover,
-.cat-list-row0:hover, .cat-list-row1:hover {
+.cat-list-row0:hover,
+.cat-list-row1:hover {
 	background-color: darken($pagesurround-background, 15%);
 }
 

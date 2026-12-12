@@ -286,8 +286,8 @@ abstract class ThemeInstaller
             $genesis->register(new ErrorServiceProvider());
         }
 
-        /** @var Platform $patform */
-        $patform = $genesis['platform'];
+        /** @var Platform $platform */
+        $platform = $genesis['platform'];
 
         /** @var UniformResourceLocator $locator */
         $locator = $genesis['locator'];
@@ -297,7 +297,7 @@ abstract class ThemeInstaller
         $locator->addPath('genesis-theme', '', $details->getPaths(), false, true);
 
         // Initialize theme cache stream and clear theme cache.
-        $cachePath = $patform->getCachePath() . '/' . $name;
+        $cachePath = $platform->getCachePath() . '/' . $name;
         if (is_dir($cachePath)) {
             Folder::delete($cachePath);
         }

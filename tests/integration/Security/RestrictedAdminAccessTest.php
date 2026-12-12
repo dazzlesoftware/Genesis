@@ -11,7 +11,7 @@ use Genesis\Tests\Integration\Support\IntegrationTestCase;
 /**
  * Restricted admin access for module managers. Joomla users who may only manage modules open the Genesis admin from the
  * particle module editor: they reach the few JSON views it needs, nothing else, and HTML pages are
- * not returned as JSON for them. The Joomla entry point (com_genesis/admin/genesis.php) applies the
+ * not returned as JSON for them. The Joomla entry point (com_genesis/admin/src/Dispatcher/Dispatcher.php) applies the
  * gate: tests/php83/SecurityHardeningSourceTest checks it, tests/e2e exercises it in Joomla.
  */
 final class RestrictedAdminAccessTest extends IntegrationTestCase

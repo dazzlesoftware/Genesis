@@ -34,7 +34,9 @@ description: "Applies and reviews Genesis security: CSRF token checks per platfo
   or to blueprint `dynamicData` function names.
 - Use content provider queries for content. They apply the CMS access levels (Joomla view levels, WordPress
   `read_private_posts`); do not bypass them with raw SQL (`genesis-content-providers`).
-- `|raw` and `markdown` output HTML. Use them only for trusted, intentionally HTML values.
+- `|raw` and `markdown` output HTML. Use them only for trusted, intentionally HTML values; for text from an
+  untrusted source, use `markdown(true, {safe: true})`, which outputs HTML as text, neutralises script links
+  and does not pass Twig through.
 - No remote CDN assets (`CompromisedCdnTest`). Vendor third-party files.
 - Never commit credentials, tokens, personal data or production data. The Docker test credentials are
   test-only values.
@@ -43,8 +45,11 @@ description: "Applies and reviews Genesis security: CSRF token checks per platfo
 
 ## Known weak spots (see `.ai/FINDINGS.md`)
 
-- `Platform::authorize()` denies everything in the base class; each platform overrides it.
-- `markdown` does not escape markup.
+- `Platform::authorize()` denies everything in the base class by design; each platform grants its actions.
+- `markdown` trusts its input unless `{safe: true}` is passed.
+- `BlueprintForm::dynamicData()` calls the PHP function or static method a blueprint names (`data-*@`), so
+  blueprint YAML is code. Blueprints are read only from theme and engine files (`genesis-blueprints://`);
+  never load one from an upload, an outline import or other user-supplied data.
 
 Do not widen a task to fix these without approval, but never make them worse.
 

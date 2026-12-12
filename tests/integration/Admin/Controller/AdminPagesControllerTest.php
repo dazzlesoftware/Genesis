@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Genesis\Tests\Integration\Admin\Controller;
 
-use Genesis\Admin\Events\AssigmentsEvent;
+use Genesis\Admin\Events\AssignmentsEvent;
 use Genesis\Tests\Integration\Support\DrivesAdmin;
 use Genesis\Tests\Integration\Support\IntegrationTestCase;
 use Genesis\Tests\Integration\Support\RendersAdmin;
@@ -54,7 +54,7 @@ final class AdminPagesControllerTest extends IntegrationTestCase
     public function testSaveAssignmentsAndFireTheEvent(): void
     {
         $events = [];
-        $this->genesis['events']->addListener('admin.assignments.save', static function (AssigmentsEvent $event) use (&$events) {
+        $this->genesis['events']->addListener('admin.assignments.save', static function (AssignmentsEvent $event) use (&$events) {
             $events[] = $event->assignments;
         });
 

@@ -17,6 +17,6 @@ install_extension() { printf '  %s\n' "${1##*/}"; "$php_executable" "$joomla_roo
 printf 'Deploying Genesis Joomla builds\nSource:  %s\nTarget:  %s\nVariant: %s\n' "$dist" "$joomla_root" "$build_suffix"
 printf 'Installing/updating Genesis package through the Joomla CLI...\n'; install_extension "${package_archives[0]}"
 printf 'Installing/updating %d template packages...\n' "${#theme_archives[@]}"; for archive in "${theme_archives[@]}"; do install_extension "$archive"; done
-[[ -f "$joomla_root/administrator/components/com_genesis/genesis.php" ]] || die "The deployed Joomla Genesis component is missing genesis.php."
+[[ -f "$joomla_root/administrator/components/com_genesis/services/provider.php" ]] || die "The deployed Joomla Genesis component is missing services/provider.php."
 for slug in "${theme_slugs[@]}"; do [[ -d "$templates/tpl_$slug" ]] || die "Expected installed template directory for '$slug': $templates/tpl_$slug"; done
 printf '\nDeployment verification passed:\n  Genesis package: %s\n  Templates: %d\n' "${package_archives[0]##*/}" "${#theme_slugs[@]}"

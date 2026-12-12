@@ -29,7 +29,6 @@ use DazzleSoftware\Toolbox\DI\Container;
  * The Platform Configuration class contains configuration information.
  *
  * @author Dazzle Software https://dazzlesoftware.org
- * @license MIT
  */
 class Platform extends BasePlatform
 {
@@ -184,7 +183,7 @@ class Platform extends BasePlatform
      */
     public function getEnginesPaths(): array
     {
-        if (is_link(GENESIS_PATH . '/engines')) {
+        if (Folder::isLink(GENESIS_PATH . '/engines')) {
             // Development environment.
             return ['' => [$this->genesis_dir . "/engines/{$this->name}", $this->genesis_dir . '/engines/common']];
         }
@@ -197,7 +196,7 @@ class Platform extends BasePlatform
      */
     public function getAssetsPaths(): array
     {
-        if (is_link(GENESIS_PATH . '/assets')) {
+        if (Folder::isLink(GENESIS_PATH . '/assets')) {
             // Development environment.
             return ['' => ['genesis-theme://', $this->genesis_dir . "/assets/{$this->name}", $this->genesis_dir . '/assets/common']];
         }
@@ -260,7 +259,7 @@ class Platform extends BasePlatform
         $paths = ['#[\\\/]wp-content[\\\/](cache|plugins)[\\\/]genesis[\\\/]#', '#[\\\/]wp-content[\\\/]themes[\\\/]#'];
 
         // But if we have symlinked git repository, we need to catch errors from there, too.
-        if (is_link(GENESIS_PATH)) {
+        if (Folder::isLink(GENESIS_PATH)) {
            $paths = array_merge($paths, ['#[\\\/](assets|engines|platforms)[\\\/](common|wordpress)[\\\/]#', '#[\\\/]src[\\\/](classes|vendor)[\\\/]#', '#[\\\/]themes[\\\/]#']);
         }
 
@@ -404,14 +403,9 @@ class Platform extends BasePlatform
      */
     public function authorize(string $action, string|int|null $id = null): bool
     {
-        if ($action === 'filemanager.manage') {
-            // File manager can read/write/delete arbitrary files under GENESIS_ROOT, so require
-            // the site-administrator capability rather than falling through to the base class's
-            // unconditional true.
-            return (bool) \current_user_can('manage_options');
-        }
-
-        return parent::authorize($action, $id);
+        // Every action, the file manager included: the capability of the Genesis admin page itself
+        // (add_menu_page() in admin/init.php). The base class grants nothing.
+        return \function_exists('current_user_can') && \current_user_can('manage_options');
     }
 
     /**

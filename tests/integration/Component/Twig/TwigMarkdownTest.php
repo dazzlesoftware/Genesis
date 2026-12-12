@@ -121,6 +121,39 @@ final class TwigMarkdownTest extends IntegrationTestCase
         self::assertSame('a &amp; b', $this->render('{{ "a & b"|markdown(false, {extra: true}) }}'));
     }
 
+    public function testSafeModeForUntrustedText(): void
+    {
+        // The filter trusts its input like |raw does; {safe: true} is for text from untrusted sources:
+        // HTML is output as text and script links are neutralised, Markdown still works.
+        self::assertSame('<p>&lt;b&gt;x&lt;/b&gt; <strong>ok</strong></p>', $this->render('{{ text|markdown(true, {safe: true}) }}', ['text' => '<b>x</b> **ok**']));
+        self::assertSame(
+            "<p>&lt;div&gt;\n&lt;script&gt;x()&lt;/script&gt;\n&lt;/div&gt;</p>",
+            $this->render('{{ text|markdown(true, {safe: true}) }}', ['text' => "<div>\n<script>x()</script>\n</div>"])
+        );
+        self::assertSame('<p>&lt;img src=x onerror=alert(1)&gt;</p>', $this->render('{{ text|markdown(true, {safe: true}) }}', ['text' => '<img src=x onerror=alert(1)>']));
+
+        foreach (['javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'vbscript:x'] as $url) {
+            $html = $this->render('{{ text|markdown(true, {safe: true}) }}', ['text' => "[a]({$url})"]);
+            self::assertStringNotContainsStringIgnoringCase('href="' . strtok($url, ':') . ':', $html, $url);
+            $html = $this->render('{{ text|markdown(false, {safe: true, extra: true}) }}', ['text' => "[a]({$url})"]);
+            self::assertStringNotContainsStringIgnoringCase('href="' . strtok($url, ':') . ':', $html, $url . ' (extra)');
+        }
+        self::assertStringContainsString('href="https://example.com/?a=1&amp;b=2"', $this->render('{{ text|markdown(true, {safe: true}) }}', ['text' => '[a](https://example.com/?a=1&b=2)']));
+
+        // Twig-like text is not passed through unchanged in safe mode: that would bypass the escaping.
+        self::assertSame(
+            '<p>{{ &lt;script&gt;alert(1)&lt;/script&gt; }}</p>',
+            $this->render('{{ text|markdown(true, {safe: true}) }}', ['text' => '{{ <script>alert(1)</script> }}'])
+        );
+        self::assertSame(
+            '<p>a {{ &lt;script&gt;x()&lt;/script&gt; }} b</p>',
+            $this->render('{{ text|markdown(true, {safe: true}) }}', ['text' => 'a {{ <script>x()</script> }} b'])
+        );
+
+        // Without the option, trusted HTML is kept (unchanged behaviour).
+        self::assertSame('<p><b>x</b></p>', $this->render('{{ "<b>x</b>"|markdown }}'));
+    }
+
     public function testSpecialCharacters(): void
     {
         // Entities are kept and a bare "&" is encoded; Parsedown 1.8 also encodes ">" in text

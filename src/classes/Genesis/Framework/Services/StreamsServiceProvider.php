@@ -16,7 +16,7 @@ use Genesis\Debugger;
 use Genesis\Framework\Base\Platform;
 use Genesis\Framework\Genesis;
 use Pimple\Container;
-use DazzleSoftware\Toolbox\DI\ServiceProviderInterface;
+use Pimple\ServiceProviderInterface;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 
 /**

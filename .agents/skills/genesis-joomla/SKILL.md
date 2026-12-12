@@ -24,7 +24,7 @@ Keep Joomla code in these places only. Shared code must not call Joomla (see `ge
 | `mod_genesis_particle` | Renders a particle as a module |
 | `lib_genesis` | The framework library (Composer `vendor/`, `src/`) |
 | `genesis_core` | Engine files installed to `media/genesis/engines` |
-| `com_genesis` | The admin UI entry (`admin/genesis.php`, ACL check) and a small site part |
+| `com_genesis` | A namespaced component (`DazzleSoftware\Component\Genesis`, `admin/services/provider.php`): the admin UI entry (`admin/src/Dispatcher/Dispatcher.php`, ACL check) and the particle menu item (`site/src/Dispatcher/Dispatcher.php`, `site/src/Service/Router.php`) |
 
 - `platforms/joomla/install.php` requires Joomla 5.0+ and PHP 8.3+.
 - Update XML is in `platforms/joomla/updates/`.
@@ -62,8 +62,10 @@ Keep Joomla code in these places only. Shared code must not call Joomla (see `ge
 - Genesis supports Joomla 5 and 6 only (`platforms/joomla/install.php`): no `Version::MAJOR_VERSION < 4`
   branches, and manifests have no legacy `version` attribute on `<extension>`.
 - The site search is Smart Search (`com_finder`, field `q`, GET); `com_search` no longer exists.
-- `com_genesis` is still a non-namespaced component with a `RouterBase` router, not yet verified on Joomla 6
-  (`.ai/FINDINGS.md`). Modernise it only as a planned, tested change.
+- `com_genesis` is namespaced (`<namespace>` in `admin/genesis.xml`); its dispatchers replace the old
+  `genesis.php` entry files, which an upgrade removes. The administrator dispatcher overrides `checkAccess()`:
+  template and module managers are let in, not only the managers of `com_genesis`. The particle menu item
+  type is still read from `site/views/custom/tmpl/default.xml`.
 
 ## Testing
 

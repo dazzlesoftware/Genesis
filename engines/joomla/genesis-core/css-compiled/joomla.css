@@ -26,33 +26,15 @@ ul.menu ul {
 
 .list-striped li,
 .list-striped dd,
-.row-striped .row,
-.row-striped .row-fluid {
+.row-striped .row {
   padding: 0.75rem;
-}
-
-.row-striped .row-fluid {
-  width: 97%;
-}
-
-.row-striped .row-fluid [class*=span] {
-  min-height: 10px;
-}
-
-.row-striped .row-fluid [class*=span] {
-  margin-left: 0.75rem;
-}
-
-.row-striped .row-fluid [class*=span]:first-child {
-  margin-left: 0;
 }
 
 .list-condensed li {
   padding: 0.5rem;
 }
 
-.row-condensed .row,
-.row-condensed .row-fluid {
+.row-condensed .row {
   padding: 0.5rem;
 }
 
@@ -78,14 +60,6 @@ ul.menu ul {
 
 .row-odd {
   background-color: transparent;
-}
-
-.row-fluid .row-reveal {
-  visibility: hidden;
-}
-
-.row-fluid:hover .row-reveal {
-  visibility: visible;
 }
 
 hr.hr-condensed {

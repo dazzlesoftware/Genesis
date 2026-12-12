@@ -123,7 +123,8 @@ They exist only inside the throw-away containers. Never reuse them anywhere else
 - Browsers: Chromium, Firefox, WebKit (Playwright builds).
 - Viewports: desktop 1440x900, tablet 768x1024, mobile 390x844 (touch; `isMobile` on Chromium/WebKit,
   Firefox does not support `isMobile` and runs the same size with touch).
-- `specs/frontend.spec.ts` and `specs/phpbb-board.spec.ts` (phpBB only) run in all projects; `specs/admin*.spec.ts` run at the desktop viewport only.
+- `specs/frontend.spec.ts`, `specs/phpbb-board.spec.ts` (phpBB only) and the Pulse specs run in all projects;
+  `specs/admin*.spec.ts` run at the desktop viewport only.
 
 ## What is tested
 
@@ -136,6 +137,10 @@ They exist only inside the throw-away containers. Never reuse them anywhere else
 | `admin-mutations.spec.ts` (`@mutating`) | outline create / duplicate / delete (persisted after reload); layout manager drag & drop of a particle, save, order persisted after reload; assignments toggle + save + reload; particle setting (copyright owner) edit + save, persisted after reload and shown on the frontend; styles colour change + save, persisted and applied on the frontend (computed style). Everything changed is restored / deleted. |
 | `admin-import-export.spec.ts` (`@mutating`) | outline export from the Outlines page (zip download: manifest, outline list, base outline files, only the archive folders; Joomla's `custom.sql`), then the same file imported on the Import page (success message; the Grav "pages" option shown unchecked on Grav only). WordPress / Grav / Grav 2: the same outlines afterwards. Joomla: one new template style per exported style (same titles, layout manager opens them), existing outlines kept; the new styles are deleted at the end. WordPress: the "import the widgets as copies" option is shown unchecked (WordPress only), and the site's own widgets come back unchanged, without new widgets (the import summary lists only "unchanged"). |
 | `admin-layout-manager.spec.ts` (`@mutating`) | layout rearrangement without drag and drop (keyboard, actions menu, click-to-move, Move To, reorder tree), column widths, Add particle; the particle lifecycle (Custom HTML added to the frontend outline, configured, saved, shown on the frontend, removed, gone from the frontend); the frontend renders the saved order |
+| `admin-a11y.spec.ts` | axe-core scans of every Genesis admin page and of the dynamically created parts (the settings dialog, its dropdowns, tooltips); the keyboard: block settings open a named dialog, the focus moves in, Tab and Shift+Tab stay in it, Escape returns the focus; every layout block action is reachable and named; tooltips are exposed as tooltips; an invalid form value is announced and the field marked invalid. Nothing is saved |
+| `admin-joomla-import.spec.ts` (Joomla, `@mutating`) | the Joomla options of the outline import, with archives made from the site's own export: menus (existing items matched, not duplicated; a new menu whose ids and alias collide with the site's; alias items and items of a missing component), menu assignments (items of the imported menu and an unknown item), the SQL option. The archive is imported twice (no duplicates the second time); a refused SQL file changes nothing and answers 400; a POST without the security token is refused. Everything created is deleted |
+| `pulse.spec.ts` (opt-in: Joomla with `GENESIS_E2E_THEME=pulse`) | the Pulse theme on Joomla (`docker/testing/provision/joomla-theme-pulse.sh`: one template style per layout preset): app shell, header, Smart Search, sidebar (rail, icon-only, offcanvas below 992px, nested items), dark/light/auto appearance without a flash, reduced motion, home sections with Joomla articles, video previews, carousels and components, authentication pages, sign in and out (`@mutating`), category and article pages, the error page, overflow at several widths, axe-core WCAG 2.2 A/AA, Chromium screenshots |
+| `pulse-platforms.spec.ts` (opt-in: WordPress, Grav, Grav 2, phpBB with `GENESIS_E2E_THEME=pulse`) | Pulse under the default outline: the platform's search, the sign-in link for guests, sign in and out (`@mutating`), dark and light modes applied to the platform content and persisted, the offcanvas sidebar below 992px |
 | `content-sources.spec.ts` (opt-in: `GENESIS_E2E_CONTENT_SOURCES=1`) | the "Content Sources" page of Joomla (`joomla.articles`; `academy.posts`, `blog.posts`, `codex.posts` with `GENESIS_JOOMLA_EXTRAS` on Joomla 6, `GENESIS_JOOMLA_TAG=6-php8.3-apache`) and WordPress (`wordpress.post`, `wordpress.page`): an Articles Scroller per provider shows the CMS items in the configured order and limit, linked to item pages that open, and a title with markup and quotes is text. The fixtures (`docker/testing/provision/joomla-content-sources.sh`, `wordpress.sh`) add an outline, so they are opt-in: the admin screenshots of the other specs stay as reviewed. Grav and phpBB register no content provider |
 
 The particle showcase (`specs/showcase/`, static pages served on 127.0.0.1, no Docker) has its own configuration
@@ -169,6 +174,15 @@ differs between operating systems) and are compared with
 - Rendering differs between operating systems; baselines are only comparable on the OS they were made on.
 - Linux baselines (CI) can be made on Windows or macOS with `bin/e2e-linux-baselines` (Playwright's
   Linux image on the environments' Docker network; start the environments with `bin/e2e --only-env`).
+- **Joomla 6** (`GENESIS_JOOMLA_TAG=6-php8.3-apache`) shares the Joomla 5 baselines. A screenshot that
+  Joomla 6 renders differently (its admin template) has a Joomla 6 baseline next to the shared one,
+  `<project>/joomla6/<page>.png`, which Joomla 6 runs use (`support/baselines.ts`). On a Joomla 6 run,
+  `--update-baselines` writes the Joomla 6 baselines of the screenshots that differ from the run's images
+  (never replacing one) and lists them; the run then fails until they are reviewed. A difference that is a
+  Genesis defect on Joomla 6 is fixed, not baselined. For Linux, start a Joomla 6 site
+  (`GENESIS_JOOMLA_TAG=6-php8.3-apache E2E_PLATFORMS=joomla bin/e2e --only-env`) and run
+  `GENESIS_JOOMLA_TAG=6-php8.3-apache E2E_PLATFORMS=joomla bin/e2e-linux-baselines`
+  (`scripts/joomla-variant-baselines.mjs` writes them in both cases).
 
 ## Known issues found by the suite
 
@@ -183,7 +197,8 @@ the Genesis plugin disabled), so provisioning uses the Menu table instead.
 
 ## Artifacts (git-ignored: `tests/e2e/artifacts/`)
 
-`html-report-readonly/`, `html-report-mutating/` (open with `npx playwright show-report <dir>`),
+`html-report-readonly/`, `html-report-mutating/` (open with `npm run report` for the read-only phase, or
+`npx playwright show-report artifacts/html-report-mutating`),
 `results-*.json`, `junit-*.xml`, `test-results-*/` (traces, screenshots and diffs of failures),
 `logs/` (provisioning output, `compose.log` (also phpBB's PHP errors), Joomla `administrator/logs`, Grav `logs/` as
 `grav-logs/` and `grav2-logs/`).

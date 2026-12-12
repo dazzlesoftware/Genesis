@@ -13,10 +13,8 @@
 
 {% block page_layout %}
     {% do genesis.theme.joomla(true) %}
-    <div class="platform-content row-fluid">
-        <div class="span12">
-            <jdoc:include type="message" />
-            <jdoc:include type="component" />
-        </div>
+    <div class="platform-content">
+        <jdoc:include type="message" />
+        <jdoc:include type="component" />
     </div>
 {% endblock %}

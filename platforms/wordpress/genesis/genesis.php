@@ -78,16 +78,25 @@ function genesis_maybe_reset_theme_update_cache(): void
 
 function genesis_has_installed_theme_updates(): bool
 {
-    $genesis_themes = array('argon', 'neon');
-    $installed_themes = wp_get_themes();
-
-    foreach ($genesis_themes as $slug) {
-        if (isset($installed_themes[$slug])) {
+    foreach (array_keys(wp_get_themes()) as $slug) {
+        if (genesis_is_genesis_theme((string) $slug)) {
             return true;
         }
     }
 
     return false;
+}
+
+/**
+ * Whether the installed theme is a Genesis theme (and Genesis child theme): it has genesis/theme.yaml.
+ */
+function genesis_is_genesis_theme(string $slug): bool
+{
+    if ($slug === '' || $slug !== basename($slug)) {
+        return false;
+    }
+
+    return is_file(get_theme_root($slug) . '/' . $slug . '/genesis/theme.yaml');
 }
 
 function genesis_refresh_wporg_theme_updates(): void
@@ -247,7 +256,7 @@ function genesis_is_managed_theme_update(array $hook_extra): bool
         return false;
     }
 
-    return in_array($hook_extra['theme'], array('argon', 'neon'), true);
+    return is_string($hook_extra['theme']) && genesis_is_genesis_theme($hook_extra['theme']);
 }
 
 function genesis_get_filesystem(): \WP_Filesystem_Base|false

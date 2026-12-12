@@ -40,7 +40,8 @@ class Router extends BaseRouter
         $this->path = $path ?: ['configurations', 'default', 'layout'];
         $this->resource = array_shift($this->path);
 
-        // FIXME: make it better by detecting admin-ajax.php..
+        // The admin requests its JSON from the same page (admin.php?page=layout-manager) with the
+        // ajax_suffix "&action=genesis" (setTemplate()), not through admin-ajax.php.
         $ajax = ($request->get['action'] === 'genesis');
         $this->format = $ajax ? 'json' : 'html';
 
@@ -77,7 +78,7 @@ class Router extends BaseRouter
      */
     public function setTemplate(): static
     {
-        // FIXME: in here use pages.php, but in AJAX we need admin-ajax.php.
+        // Pages and their AJAX requests both use the admin page URL; AJAX adds ajax_suffix.
         $this->container['base_url'] = $this->makeUri(\admin_url( 'admin.php?page=layout-manager' ));
 
         $this->container['ajax_suffix'] = '&action=genesis';

@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { adminTest, expect } from '../support/fixtures';
+import { baselineName } from '../support/baselines';
 import { gotoHeader, gotoNav, openGenesis, openStylesPanel, waitForIdle, waitForStable } from '../support/genesis';
 import type { Platform } from '../support/platforms';
 
@@ -219,12 +220,12 @@ adminTest.describe('Genesis admin colour modes', () => {
           await axe(page, { include: '#genesis-container' });
         });
 
-        adminTest(`${screen.name}: ${mode} screenshot`, async ({ page, platform }) => {
+        adminTest(`${screen.name}: ${mode} screenshot`, async ({ page, platform }, testInfo) => {
           await screen.open(page, platform);
           await expect(page.locator('html')).toHaveAttribute('data-bs-theme', mode);
           await settle(page);
           await page.mouse.move(0, 0);
-          await expect(page).toHaveScreenshot(`admin-${screen.name}-${mode}.png`, {
+          await expect(page).toHaveScreenshot(baselineName(testInfo, `admin-${screen.name}-${mode}.png`), {
             // The Joomla version and the footer's release date change with every build.
             mask: [page.locator('#footer .g-version, #footer .g-version-date, .theme-version, #status')],
           });

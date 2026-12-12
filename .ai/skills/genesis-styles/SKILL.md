@@ -46,8 +46,16 @@ Particle colour defaults and presets: `genesis-particle-styles`. Building the st
 - **Bootstrap first:** use Bootstrap components, utilities and the grid before writing custom CSS. Do not add
   a second grid system or re-implement a Bootstrap utility.
 - **No `!important`** and no literal colours where a token or theme variable exists.
-- **RTL:** there is no RTL build step; only a few hand-written `rtl` rules exist. Prefer logical properties
-  (`margin-inline-start`) in new CSS.
+- **RTL:** right-to-left pages (`Page::isRtl()`, from the language on every platform) get mirrored stylesheets.
+  `Genesis\Component\Stylesheet\RtlCss` mirrors CSS the RTLCSS way (left/right properties and values,
+  four-value shorthands, radii, shadows, transforms) and applies Bootstrap's `/* rtl:... */` directives
+  (`rtl:ignore`, `rtl:remove`, `rtl:begin:ignore`, `rtl:raw:`, value replacement). Theme SCSS compiles into
+  `<name>-rtl.css` on demand (`Theme::css($name, 'rtl')`, `CssCompiler::setDirection()`); the prebuilt engine
+  stylesheets have committed `-rtl.css` copies written by `php bin/builder/generate-rtl-css.php` (`gulp css`
+  runs it; `RtlCssTest` fails when they are stale). `HtmlBlock::getStyles()` picks them. Rules whose selectors
+  name a direction (`[dir=rtl]`, `.dir-rtl`, `:dir(rtl)`) are kept as written, so do not write RTL overrides
+  for what mirroring already does; use `/* rtl:ignore */` for things that must not mirror (icons that point a
+  fixed way, positioning computed by JavaScript). Logical properties (`margin-inline-start`) need no mirroring.
 
 ## Theme SCSS entry points
 
@@ -63,13 +71,14 @@ Particle colour defaults and presets: `genesis-particle-styles`. Building the st
 php bin/validate-joomla-scss.php --strict-warnings
 php bin/validate-wordpress-scss.php --strict-warnings
 php bin/validate-grav-scss.php --strict-warnings
-bin/tools/unix/scss-validate-all.sh          # all three (Windows: bin\tools\windows\scss-validate-all.bat)
+php bin/validate-phpbb-scss.php --strict-warnings
+bin/tools/unix/scss-validate-all.sh          # all four (Windows: bin\tools\windows\scss-validate-all.bat)
 ```
 
-- The validators compile every theme's entry points with scssphp. They exit with code 1 on a failure, and
-  with 2 on warnings when `--strict-warnings` is set.
-- They do not cover phpBB styles or the engine entry points. After changing engine SCSS, rebuild with the asset
-  build and check the showcase.
+- The validators compile the engine entry points (`genesis-core.scss`, `genesis-core-responsive.scss`,
+  `custom.scss` and the platform stylesheet where it is compiled on its own) and every theme's entry points
+  with scssphp. They exit with code 1 on a failure, and with 2 on warnings when `--strict-warnings` is set.
+- After changing engine SCSS, also rebuild the compiled CSS with the asset build and check the showcase.
 
 ## Definition of done
 

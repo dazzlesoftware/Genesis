@@ -195,13 +195,31 @@ const countBy = key => Object.fromEntries(
         .map(([name, values]) => [name, values.length])
 );
 
+// The browser baseline is the esbuild target of the admin and frontend bundles; both must agree.
+const browserTargetSources = ['platforms/common/gulpfile.js', 'assets/common/gulpfile.js'];
+const browserTargets = browserTargetSources.map(file => {
+    const match = readFileSync(resolve(root, file), 'utf8').match(/target:\s*\[([^\]]*)\]/);
+    if (!match) {
+        throw new Error(`No esbuild target in ${file}.`);
+    }
+    return [...match[1].matchAll(/'([a-z]+)(\d+)'/g)].map(([, browser, version]) => [browser, Number(version)]);
+});
+if (JSON.stringify(browserTargets[0]) !== JSON.stringify(browserTargets[1])) {
+    throw new Error(`The esbuild targets differ: ${browserTargetSources.join(' and ')}.`);
+}
+const browserNames = { chrome: 'Chrome', edge: 'Microsoft Edge', firefox: 'Firefox', safari: 'Safari', ios: 'Safari on iOS', opera: 'Opera' };
+const browserBaseline = [
+    ...browserTargets[0].map(([browser, version]) => `${browserNames[browser] ?? browser} ${version}+`),
+    'Internet Explorer unsupported'
+];
+
 const inventory = {
     schemaVersion: 1,
     scope: {
         included: ['tracked and non-ignored *.js, *.mjs, and *.cjs'],
         excludedDirectories: ['node_modules', 'vendor', 'dist', 'cache', 'package', 'css-compiled'],
-        browserBaseline: ['Chrome 60+', 'Firefox 60+', 'Safari 12+', 'Microsoft Edge', 'Internet Explorer unsupported'],
-        browserBaselineSource: 'README.md lines 60-68'
+        browserBaseline,
+        browserBaselineSource: `esbuild target in ${browserTargetSources.join(' and ')}`
     },
     summary: {
         totalFiles: entries.length,

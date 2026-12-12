@@ -11,24 +11,13 @@ declare(strict_types=1);
 
 namespace Genesis\Admin\Events;
 
-use Genesis\Component\Controller\RestfulControllerInterface;
-use Genesis\Framework\Assignments;
-use Genesis\Framework\Genesis;
-use Genesis\Framework\Theme;
-use Genesis\Component\Event\Event;
-
 /**
- * Class AssigmentsEvent
+ * The old, misspelled name of AssignmentsEvent, kept for listeners that type-hint it: the
+ * admin.assignments.save event is an instance of this class, so it matches both names.
+ *
+ * @deprecated Type-hint AssignmentsEvent.
  * @package Genesis\Admin\Events
  */
-class AssigmentsEvent extends Event
+class AssigmentsEvent extends AssignmentsEvent
 {
-    /** @var Genesis */
-    public Genesis $genesis;
-    /** @var Theme */
-    public Theme $theme;
-    /** @var RestfulControllerInterface */
-    public RestfulControllerInterface $controller;
-    /** @var Assignments */
-    public Assignments $assignments;
 }

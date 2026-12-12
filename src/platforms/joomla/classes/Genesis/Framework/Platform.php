@@ -42,7 +42,6 @@ use DazzleSoftware\Toolbox\DI\Container;
  * The Platform Configuration class contains configuration information.
  *
  * @author Dazzle Software https://dazzlesoftware.org
- * @license MIT
  */
 
 class Platform extends BasePlatform
@@ -189,7 +188,7 @@ class Platform extends BasePlatform
      */
     public function getEnginesPaths(): array
     {
-        if (is_link(GENESIS_ROOT . '/media/genesis/engines')) {
+        if (Folder::isLink(GENESIS_ROOT . '/media/genesis/engines')) {
             // Development environment.
             return ['' => ["media/genesis/engines/{$this->name}", 'media/genesis/engines/common']];
         }
@@ -201,7 +200,7 @@ class Platform extends BasePlatform
      */
     public function getAssetsPaths(): array
     {
-        if (is_link(GENESIS_ROOT . '/media/genesis/assets')) {
+        if (Folder::isLink(GENESIS_ROOT . '/media/genesis/assets')) {
             // Development environment.
             return ['' => ['genesis-theme://', "media/genesis/assets/{$this->name}", 'media/genesis/assets/common']];
         }

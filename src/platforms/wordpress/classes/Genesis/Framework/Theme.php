@@ -26,9 +26,11 @@ use Timber\Loader;
 use Timber\PostQuery;
 use Timber\User;
 use Twig\Environment;
+use Twig\Extension\CoreExtension;
 use Twig\Loader\FilesystemLoader;
 use Twig\Loader\LoaderInterface;
 use WP_Query;
+use Genesis\Component\Filesystem\Folder;
 
 /**
  * Class Theme
@@ -88,9 +90,11 @@ class Theme extends AbstractTheme
     {
         parent::extendTwig($twig, $loader);
 
-        // FIXME: Get timezone from WP.
-        //$timezone = 'UTC';
-        //$twig->getExtension(CoreExtension::class)->setTimezone(new \DateTimeZone($timezone));
+        // Dates in the site's time zone (Settings > General), as Timber does for its own environment:
+        // WordPress runs PHP in UTC, so the date filter printed UTC times in Genesis templates.
+        /** @var CoreExtension $core */
+        $core = $twig->getExtension(CoreExtension::class);
+        $core->setTimezone(\wp_timezone());
 
         return $twig;
     }
@@ -524,7 +528,7 @@ class Theme extends AbstractTheme
         $locator = $genesis['locator'];
 
         $installed = is_dir($locator->findResource('genesis-theme://config/default', true, true));
-        $linked = is_link($locator->findResource('genesis-theme://'));
+        $linked = Folder::isLink((string) $locator->findResource('genesis-theme://'));
         if (!$installed && !$linked) {
             $this->install();
         }

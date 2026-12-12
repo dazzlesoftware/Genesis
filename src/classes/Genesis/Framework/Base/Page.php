@@ -24,6 +24,8 @@ abstract class Page
     protected Genesis $container;
     /** @var Config */
     protected Config $config;
+    /** @var string 'ltr' or 'rtl': the direction of the page language (the platforms set it). */
+    public string $direction = 'ltr';
 
     /**
      * Page constructor.
@@ -33,6 +35,14 @@ abstract class Page
     {
         $this->container = $container;
         $this->config = $container['config'];
+    }
+
+    /**
+     * Whether the page language is written right to left: the page then uses the mirrored stylesheets.
+     */
+    public function isRtl(): bool
+    {
+        return $this->direction === 'rtl';
     }
 
     /**

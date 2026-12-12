@@ -12,7 +12,7 @@ declare(strict_types=1);
 namespace Genesis\WordPress\Assignments;
 
 use Genesis\Component\Assignments\AssignmentsInterface;
-use Genesis\WordPress\MultiLanguage\MultiLantuageInterface;
+use Genesis\WordPress\MultiLanguage\MultiLanguageInterface;
 use Genesis\WordPress\MultiLanguage\PolyLang;
 use Genesis\WordPress\MultiLanguage\WordPress;
 use Genesis\WordPress\MultiLanguage\Wpml;
@@ -28,8 +28,8 @@ class AssignmentsLanguage implements AssignmentsInterface
     /** @var int */
     public int $priority = 1;
 
-    /** @var MultiLantuageInterface */
-    protected ?MultiLantuageInterface $adapter = null;
+    /** @var MultiLanguageInterface */
+    protected ?MultiLanguageInterface $adapter = null;
 
     /**
      * Returns list of rules which apply to the current page.
@@ -64,9 +64,9 @@ class AssignmentsLanguage implements AssignmentsInterface
     }
 
     /**
-     * @return MultiLantuageInterface|PolyLang|WordPress|Wpml
+     * @return MultiLanguageInterface|PolyLang|WordPress|Wpml
      */
-    protected function getAdapter(): MultiLantuageInterface
+    protected function getAdapter(): MultiLanguageInterface
     {
         if (!$this->adapter) {
             if (Wpml::enabled()) {

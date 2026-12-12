@@ -12,23 +12,12 @@ declare(strict_types=1);
 namespace Genesis\WordPress\MultiLanguage;
 
 /**
- * Interface MultiLantuageInterface
+ * The old, misspelled name of MultiLanguageInterface, kept for code that type-hints it: the
+ * adapters implement it too.
+ *
+ * @deprecated Use MultiLanguageInterface.
  * @package Genesis\WordPress\MultiLanguage
  */
-interface MultiLantuageInterface
+interface MultiLantuageInterface extends MultiLanguageInterface
 {
-    /**
-     * @return bool
-     */
-    public static function enabled(): bool;
-
-    /**
-     * @return string
-     */
-    public function getCurrentLanguage(): string;
-
-    /**
-     * @return array
-     */
-    public function getLanguageOptions(): array;
 }

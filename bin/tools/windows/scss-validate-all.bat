@@ -15,6 +15,7 @@ set "FAILED=0"
 call :validate "Joomla" "bin\validate-joomla-scss.php"
 call :validate "WordPress" "bin\validate-wordpress-scss.php"
 call :validate "Grav" "bin\validate-grav-scss.php"
+call :validate "phpBB" "bin\validate-phpbb-scss.php"
 
 echo.
 if not "%FAILED%"=="0" (
@@ -22,7 +23,7 @@ if not "%FAILED%"=="0" (
     exit /b 1
 )
 
-echo All Joomla, WordPress, and Grav SCSS entry points compiled without warnings.
+echo All Joomla, WordPress, Grav and phpBB SCSS entry points compiled without warnings.
 exit /b 0
 
 :validate

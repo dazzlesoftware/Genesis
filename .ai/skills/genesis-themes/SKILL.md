@@ -73,7 +73,7 @@ searches `genesis-theme://engine` first. It overrides an engine particle by ship
 3. **Generate, don't copy.** Generate the Grav adapter, the WordPress child theme and the particle style
    defaults with the scripts above.
 4. **Validate the SCSS on every platform:**
-   `php bin/validate-joomla-scss.php --strict-warnings`, then the `wordpress` and `grav` validators.
+   `php bin/validate-joomla-scss.php --strict-warnings`, then the `wordpress`, `grav` and `phpbb` validators.
 5. **Test:** `php bin/test --suite=themes --filter=<theme>/` and
    `php bin/showcase build --themes=<theme>` followed by `npm run showcase` (`genesis-particle-testing`).
    Theme thumbnails and synchronisation are checked by `tests/php83` (`ThemeThumbnailTest`,

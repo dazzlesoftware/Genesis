@@ -14,6 +14,7 @@ namespace Genesis\Component\Outline;
 use Genesis\Component\Filesystem\PathGuard;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 use Symfony\Component\Yaml\Yaml;
+use Genesis\Component\Filesystem\Folder;
 
 /**
  * Reads and writes the files of an outline export archive (Html\Export, Html\Import and the
@@ -127,7 +128,7 @@ class OutlineArchive
     public function readManifest(string $folder): array
     {
         $file = $folder . '/export.yaml';
-        if (!is_file($file) || is_link($file)) {
+        if (!is_file($file) || Folder::isLink($file)) {
             throw new \RuntimeException('Invalid export file.', 400);
         }
 
@@ -154,7 +155,7 @@ class OutlineArchive
             return;
         }
 
-        if (is_link($dir)) {
+        if (Folder::isLink($dir)) {
             throw new \RuntimeException('Invalid export file.', 400);
         }
 
@@ -165,7 +166,7 @@ class OutlineArchive
 
         /** @var \SplFileInfo $file */
         foreach ($iterator as $file) {
-            if (is_link($file->getPathname()) || \preg_match('/[\x00-\x1f\x7f]/', $file->getFilename())) {
+            if (Folder::isLink($file->getPathname()) || \preg_match('/[\x00-\x1f\x7f]/', $file->getFilename())) {
                 throw new \RuntimeException('Invalid export file.', 400);
             }
         }
@@ -185,7 +186,7 @@ class OutlineArchive
         foreach ($configDirs as $dir) {
             foreach ($this->entries($dir) as $entry) {
                 $path = $dir . '/' . $entry;
-                if ($entry !== 'menu' && static::isName($entry) && is_dir($path) && !is_link($path)) {
+                if ($entry !== 'menu' && static::isName($entry) && is_dir($path) && !Folder::isLink($path)) {
                     $names[$entry] = true;
                 }
             }
@@ -198,7 +199,7 @@ class OutlineArchive
 
             foreach ($configDirs as $dir) {
                 $outlineDir = $dir . '/' . $name;
-                if (!is_dir($outlineDir) || is_link($outlineDir)) {
+                if (!is_dir($outlineDir) || Folder::isLink($outlineDir)) {
                     continue;
                 }
 
@@ -247,7 +248,7 @@ class OutlineArchive
         $menus = [];
         foreach ($configDirs as $dir) {
             $menuDir = $dir . '/menu';
-            if (is_link($menuDir)) {
+            if (Folder::isLink($menuDir)) {
                 continue;
             }
             foreach ($this->entries($menuDir) as $entry) {
@@ -256,7 +257,7 @@ class OutlineArchive
                 }
 
                 $path = $menuDir . '/' . $entry;
-                if (is_link($path) || !is_file($path)) {
+                if (Folder::isLink($path) || !is_file($path)) {
                     continue;
                 }
 
@@ -461,7 +462,7 @@ class OutlineArchive
         $this->createFolder($targetConfigDir);
         foreach ($this->entries($targetConfigDir) as $entry) {
             $path = $targetConfigDir . '/' . $entry;
-            if ($entry !== 'menu' && (is_dir($path) || is_link($path))) {
+            if ($entry !== 'menu' && (is_dir($path) || Folder::isLink($path))) {
                 $this->deleteRecursive($path);
             }
         }
@@ -489,7 +490,7 @@ class OutlineArchive
         $prepared = [];
         foreach ($this->entries($sourceDir) as $entry) {
             $outlineDir = $sourceDir . '/' . $entry;
-            if ($entry === 'menu' || !static::isName($entry) || !is_dir($outlineDir) || is_link($outlineDir)) {
+            if ($entry === 'menu' || !static::isName($entry) || !is_dir($outlineDir) || Folder::isLink($outlineDir)) {
                 continue;
             }
 
@@ -531,7 +532,7 @@ class OutlineArchive
     public function readOutlineList(string $sourceDir): array
     {
         $file = $sourceDir . '/outlines.yaml';
-        if (!is_file($file) || is_link($file)) {
+        if (!is_file($file) || Folder::isLink($file)) {
             return [];
         }
 
@@ -567,7 +568,9 @@ class OutlineArchive
         $prepared = [];
         foreach ($this->entries($sourceDir) as $entry) {
             $path = $sourceDir . '/' . $entry;
-            if (!\preg_match('/^([a-z0-9_-]+)\.ya?ml$/i', $entry, $match) || !is_file($path) || is_link($path)) {
+            if (
+                !\preg_match('/^([a-z0-9_-]+)\.ya?ml$/i', $entry, $match) || !is_file($path) || Folder::isLink($path)
+            ) {
                 continue;
             }
 
@@ -603,7 +606,7 @@ class OutlineArchive
         $copied = 0;
         foreach (static::FILE_STREAMS as $stream) {
             $streamDir = $sourceDir . '/' . $stream;
-            if (!is_dir($streamDir) || is_link($streamDir)) {
+            if (!is_dir($streamDir) || Folder::isLink($streamDir)) {
                 continue;
             }
 
@@ -615,7 +618,7 @@ class OutlineArchive
             /** @var \SplFileInfo $file */
             foreach ($iterator as $file) {
                 $full = $file->getPathname();
-                if (!$file->isFile() || is_link($full)) {
+                if (!$file->isFile() || Folder::isLink($full)) {
                     continue;
                 }
 
@@ -756,7 +759,10 @@ class OutlineArchive
     {
         foreach ($this->entries($sourceDir) as $entry) {
             $path = $sourceDir . '/' . $entry;
-            if ($entry !== 'menu' && static::isName($entry) && is_dir($path) && !is_link($path) && $this->collectYamlFiles($path)) {
+            if (
+                $entry !== 'menu' && static::isName($entry) && is_dir($path) && !Folder::isLink($path)
+                && $this->collectYamlFiles($path)
+            ) {
                 return true;
             }
         }
@@ -773,13 +779,15 @@ class OutlineArchive
     protected function readPositionFiles(string $positionsDir): array
     {
         $result = [];
-        if (is_link($positionsDir)) {
+        if (Folder::isLink($positionsDir)) {
             return $result;
         }
 
         foreach ($this->entries($positionsDir) as $entry) {
             $path = $positionsDir . '/' . $entry;
-            if (!\preg_match('/^([A-Za-z0-9_-]+)\.ya?ml$/', $entry, $match) || !is_file($path) || is_link($path)) {
+            if (
+                !\preg_match('/^([A-Za-z0-9_-]+)\.ya?ml$/', $entry, $match) || !is_file($path) || Folder::isLink($path)
+            ) {
                 continue;
             }
 
@@ -791,10 +799,10 @@ class OutlineArchive
 
             $modules = [];
             $moduleDir = $positionsDir . '/' . $name;
-            if (is_dir($moduleDir) && !is_link($moduleDir)) {
+            if (is_dir($moduleDir) && !Folder::isLink($moduleDir)) {
                 foreach ($this->entries($moduleDir) as $moduleEntry) {
                     $modulePath = $moduleDir . '/' . $moduleEntry;
-                    if (\preg_match('/^([A-Za-z0-9_-]+)\.ya?ml$/', $moduleEntry, $moduleMatch) && is_file($modulePath) && !is_link($modulePath)) {
+                    if (\preg_match('/^([A-Za-z0-9_-]+)\.ya?ml$/', $moduleEntry, $moduleMatch) && is_file($modulePath) && !Folder::isLink($modulePath)) {
                         $modules[$moduleMatch[1]] = $this->parseConfiguration((string) file_get_contents($modulePath)) ?? [];
                     }
                 }
@@ -928,14 +936,14 @@ class OutlineArchive
     protected function collectYamlFiles(string $dir, int $maxDepth = 3, string $prefix = ''): array
     {
         $result = [];
-        if (is_link($dir)) {
+        if (Folder::isLink($dir)) {
             return $result;
         }
 
         foreach ($this->entries($dir) as $entry) {
             $path = $dir . '/' . $entry;
             $rel = $prefix === '' ? $entry : $prefix . '/' . $entry;
-            if (is_link($path)) {
+            if (Folder::isLink($path)) {
                 continue;
             }
 
@@ -968,7 +976,7 @@ class OutlineArchive
      */
     protected function deleteRecursive(string $path): void
     {
-        if (is_link($path)) {
+        if (Folder::isLink($path)) {
             if (!@unlink($path)) {
                 @rmdir($path);
             }

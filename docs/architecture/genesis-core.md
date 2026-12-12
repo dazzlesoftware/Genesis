@@ -123,6 +123,22 @@ configured width at each tier and 100% below `sm`, which is what the Styles
 panel describes. `mobile-menu-breakpoint` is a navigation setting and is not a
 grid tier.
 
+### Right-to-left languages
+
+Pages in a right-to-left language (`Page::isRtl()`: Joomla's document direction, WordPress `is_rtl()`, the
+Grav language, phpBB's `DIRECTION`) load mirrored stylesheets, as Bootstrap's `bootstrap.rtl.css` is built:
+
+| Stylesheet | Right-to-left copy |
+| --- | --- |
+| `genesis-core.css` and the platform engine stylesheets (prebuilt) | `<name>-rtl.css` next to them, written by `php bin/builder/generate-rtl-css.php` (`gulp css` runs it) |
+| `genesis-core-responsive`, the theme stylesheets and `custom.scss` (compiled per outline) | `<name>[_<outline>]-rtl.css`, compiled when a right-to-left page first needs it |
+
+`Genesis\Component\Stylesheet\RtlCss` mirrors the CSS the way RTLCSS does, including Bootstrap's
+`/* rtl:... */` directives, and keeps rules whose selectors name a direction (`[dir=rtl]`, `.dir-rtl`).
+`HtmlBlock::getStyles()` picks the copies; stylesheets without one (icon fonts, external URLs) are used as
+they are. The right-to-left theme stylesheets compile in the expanded style, so that the directives survive,
+and are compacted in production.
+
 ## Removed and retained functionality
 
 ### Removed
@@ -427,11 +443,6 @@ utilities per theme.
   `offcanvas-{bp}`, `dropdown-menu-{bp}-*`, `table-responsive-{bp}`) remain in
   the static stylesheet at the default breakpoints. No template uses them
   today.
-- **Joomla 3 / Bootstrap 2 compatibility rules** in
-  `engines/joomla/genesis-core/scss/joomla/theme/breakpoints/_bootstrap.scss`
-  (`.row-fluid`, `[class*="span"]`, mobile `.row` and `.container-fluid`
-  resets) are not part of Genesis Core and were left unchanged; they look
-  obsolete for Joomla 5 and 6.
 - **Joomla upgrades** leave `genesis_nucleus` installed as a child of
   `pkg_genesis`; see the manual removal step above.
 - **Pre-existing test failures.** 12 PHPUnit tests in the JavaScript and

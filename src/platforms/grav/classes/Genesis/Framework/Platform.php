@@ -22,12 +22,12 @@ use Grav\Common\User\Interfaces\UserInterface;
 use Grav\Common\Utils;
 use DazzleSoftware\Toolbox\DI\Container;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
+use Genesis\Component\Filesystem\Folder;
 
 /**
  * The Platform Configuration class contains configuration information.
  *
  * @author Dazzle Software https://dazzlesoftware.org
- * @license MIT
  */
 
 class Platform extends BasePlatform
@@ -150,7 +150,7 @@ class Platform extends BasePlatform
         /** @var UniformResourceLocator $locator */
         $locator = $grav['locator'];
 
-        if (is_link($locator('plugin://genesis/engines'))) {
+        if (Folder::isLink((string) $locator('plugin://genesis/engines'))) {
             // Development environment.
             return ['' => ["plugin://genesis/engines/{$this->name}", 'plugin://genesis/engines/common']];
         }
@@ -167,7 +167,7 @@ class Platform extends BasePlatform
         /** @var UniformResourceLocator $locator */
         $locator = $grav['locator'];
 
-        if (is_link($locator('plugin://genesis/assets'))) {
+        if (Folder::isLink((string) $locator('plugin://genesis/assets'))) {
             // Development environment.
             return ['' => ['genesis-theme://', "plugin://genesis/assets/{$this->name}", 'plugin://genesis/assets/common']];
         }

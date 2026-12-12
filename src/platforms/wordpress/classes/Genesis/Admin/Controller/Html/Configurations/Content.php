@@ -116,7 +116,7 @@ class Content extends HtmlController
         $this->params += [
             'particle' => $blueprints,
             'data' =>  $config->get($prefix),
-            'id' => "{$group}.{$id}", // FIXME?
+            'id' => "{$group}.{$id}",
             'parent' => "configurations/{$outline}/content",
             'route'  => "configurations.{$outline}.content.{$prefix}",
             'skip' => ['enabled']

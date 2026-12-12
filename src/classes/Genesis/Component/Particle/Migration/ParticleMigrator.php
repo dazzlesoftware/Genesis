@@ -18,6 +18,7 @@ use Genesis\Framework\Services\ConfigServiceProvider;
 use DazzleSoftware\Toolbox\File\YamlFile;
 use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
 use Pimple\Container;
+use Genesis\Component\Filesystem\Folder;
 
 /**
  * The `particle_migrations` service: applies the registered particle settings migrations to the
@@ -201,7 +202,7 @@ class ParticleMigrator
         $written = [];
         foreach ((array) glob($folder . '/*.yaml') as $filename) {
             $type = basename((string) $filename, '.yaml');
-            if (!\preg_match('/^[A-Za-z0-9_-]+$/', $type) || is_link((string) $filename)) {
+            if (!\preg_match('/^[A-Za-z0-9_-]+$/', $type) || Folder::isLink((string) $filename)) {
                 continue;
             }
 

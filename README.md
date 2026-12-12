@@ -146,8 +146,9 @@ bin\tools\windows\package-build.bat dev
 ```
 
 These commands install every Composer and Node dependency set, compile the
-shared assets, run the tests on PHP 8.3, 8.4 and 8.5 (see `tests/README.md`), validate all Joomla/WordPress/Grav theme
-SCSS entry points, and write development packages to `dist/`.
+shared assets, run the tests on PHP 8.3, 8.4 and 8.5 (see `tests/README.md`), validate all Joomla/WordPress/Grav/phpBB
+theme SCSS entry points, and write development packages to `dist/`. To run a local site from the repository
+instead of installed packages, see `php bin/dev-links` in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Build options
 
@@ -220,7 +221,7 @@ when supplying a custom installation path.
 
 ```bash
 php tests/phpunit.phar -c phpunit.xml.dist           # unit suite
-php tests/phpunit.phar -c phpunit.integration.xml.dist --exclude-group theme-particles,showcase
+php bin/test --current --suite=integration          # integration suite, with the PHP settings it needs
 npx vitest run                                        # JavaScript tests
 php bin/test                                          # static and integration suites on PHP 8.3, 8.4, 8.5
 ```

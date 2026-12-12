@@ -18,7 +18,6 @@ use Symfony\Component\Yaml\Yaml;
  * Data validation.
  *
  * @author Dazzle Software https://dazzlesoftware.org
- * @license MIT
  */
 class Validation
 {

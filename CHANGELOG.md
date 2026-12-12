@@ -36,6 +36,17 @@
       - Removed the unused browserify pipeline of the Genesis Core gulpfile and its packages, the `yarn.lock` files (npm is used everywhere; the `build-assets` and `ncu-update` scripts use npm and run on Windows), and two layout converters that could not run (`tools/upgrade-all-layouts-to-format3.php`, `tools/migrate-expanded-layout-columns.php`); `tools/validate-layout-format3.php` finds an autoloader by itself.
       - Fixed `hebe.json`, which linked the Joomla templates as `tmpl_*` and the WordPress parent themes without the `wp_` prefix.
       - Fixed documentation: content providers (capabilities, theme search, component sources) and the particle counts of the design-system docs.
+      - Added right-to-left stylesheets: pages in a right-to-left language (Arabic, Hebrew, Persian, ...) on Joomla, WordPress, Grav and phpBB load mirrored copies of the Genesis Core, theme and custom stylesheets, as Bootstrap's `bootstrap.rtl.css` is built (Bootstrap's `rtl:` directives included). The theme copies (`<name>-rtl.css`) compile when a right-to-left page first needs them; `bin/builder/generate-rtl-css.php` writes those of the prebuilt engine stylesheets (`gulp css` runs it). Menus, columns, alignments, offcanvas panels and form controls were laid out left to right before.
+      - Added `{{ text|markdown({safe: true}) }}` for text that is not trusted: HTML is escaped, `javascript:` and other unsafe links are removed and Twig-like text is not run.
+      - Added `php bin/dev-links` (repository links and a local Joomla, WordPress or Grav site run from the repository) and `bin/validate-phpbb-scss.php`; the SCSS validators also compile the Genesis Core entry points, and `scss-validate-all` includes phpBB.
+      - Fixed development links on Windows: directory junctions (made by `bin/composer-install` and `bin/dev-links` without administrator rights) were not seen as links, so the development setup of the engines and assets was not used, and deleting a folder that held one deleted the files of the linked folder.
+      - Changed: `AssigmentsEvent` and `MultiLantuageInterface` are renamed `AssignmentsEvent` and `MultiLanguageInterface`; the old names still work and are deprecated.
+      - Changed: the Particle Styles generator is PHP (`bin/builder/generate-particle-styles.php`, PowerShell no longer needed), and `generate-theme-particle-styles.php` finds the autoloader of any platform. The Content Carousel Pro Styles section was regenerated: its full-width description was out of date.
+      - Removed the class-level `@license MIT` tags of seven framework classes, which contradicted the GPL file header.
+      - Fixed the JavaScript inventory's browser baseline: it is read from the esbuild targets (now with Edge 79) and the audit fails when they disagree.
+      - Fixed `composer phpcs` on Windows, which stopped at the packages' `src` links; they are excluded (the shared `src/` is checked itself).
+      - Added Joomla 6 screenshot baselines for the end-to-end tests where Joomla 6 renders differently; Joomla 6 runs use them and share the others (`tests/e2e/README.md`).
+      - Fixed documentation: the integration test command, the end-to-end specs and report path, the test fixtures, the tools README, and the history records moved to `docs/testing/history/`.
 
 2. [Joomla](#joomla)
 
@@ -45,6 +56,8 @@
       - Fixed the site search of the theme search particles: it submitted to `com_search`, which Joomla 4 and later no longer have; it uses Smart Search (`com_finder`).
       - Fixed the Joomla stylesheet of every theme carrying the Bootstrap 2 grid of Joomla 3: its `[class*="span"]` rule floated, and added a 20px margin to, any element with "span" in a class name between the md breakpoints, which moved the price of the Aquila, Atelier and Meridian pricing tables on tablets. The Bootstrap 2 rules are removed; the Joomla pages checked (home, article, login, password reset, search, blog at 390 to 1440 pixels) render identically otherwise.
       - Removed the Joomla 3 code paths (`Version::MAJOR_VERSION < 4`) and the legacy `version` attribute of the extension and template manifests; Genesis requires Joomla 5 or later.
+      - Changed: `com_genesis` is a namespaced Joomla component (`services/provider.php`, dispatchers and router in `src/`) instead of the legacy `genesis.php` and `router.php` entry points; updating the package removes them, and menu items and URLs are unchanged.
+      - Removed the remaining Bootstrap 2 grid styles of Joomla 3: the `.row-fluid` selectors of the Joomla engine and theme stylesheets, the `row-fluid`/`span12` wrapper of the component output, and the unused `assets/joomla/css/bootstrap-genesis.css`.
 
 3. [WordPress](#wordpress)
 
@@ -53,6 +66,9 @@
       - Security: removed the private theme updaters of Argon and Neon, which offered theme updates from a domain Genesis does not control.
       - Fixed the plugin readme links.
       - Fixed the Argon Child and Neon Child themes, which named `argon` and `neon` as their parent instead of the installed `wp_argon` and `wp_neon`, so WordPress reported the parent theme as missing.
+      - Fixed the Genesis admin, where administrators could no longer create outlines, save or edit menus: WordPress's permission check fell through to the shared default, which now grants nothing. Every admin action requires the `manage_options` capability, as the admin page does.
+      - Fixed dates and times that Genesis templates print with Twig's `date` filter: they were in UTC instead of the site's time zone.
+      - Fixed theme updates: the `config` (outlines) and `custom` folders of every installed Genesis theme are kept when the theme updates; only Argon and Neon were recognised, so other themes lost them.
 
 ## Security and maintenance review (unreleased)
 

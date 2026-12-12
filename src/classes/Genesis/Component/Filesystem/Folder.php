@@ -16,10 +16,36 @@ namespace Genesis\Component\Filesystem;
  * Folder helper class.
  *
  * @author Dazzle Software https://dazzlesoftware.org
- * @license MIT
  */
 abstract class Folder
 {
+    /**
+     * Whether the path is a symbolic link, or a directory junction on Windows (PHP's is_link() is false for
+     * junctions there: they are the links made without administrator rights, by bin/composer-install and
+     * bin/dev-links). A path below a link is not a link itself.
+     *
+     * @param string $path
+     * @return bool
+     */
+    public static function isLink(string $path): bool
+    {
+        if (PHP_OS_FAMILY !== 'Windows') {
+            return is_link($path);
+        }
+
+        // is_dir() first: is_link() and lstat() fill the stat cache with the link's own entry, after which
+        // is_dir() of the same path answers false for a junction.
+        $trimmed = \rtrim($path, '/\\');
+        $isDir = is_dir($path);
+        $isLink = is_link($trimmed);
+        // A junction has no file type in lstat(); a folder has S_IFDIR.
+        $stat = $isDir && !$isLink ? @lstat($trimmed) : false;
+        clearstatcache(true, $trimmed);
+        clearstatcache(true, $path);
+
+        return $isLink || ($stat !== false && ($stat['mode'] & 0170000) === 0);
+    }
+
     /**
      * Recursively find the last modified time under given path.
      *
@@ -373,9 +399,10 @@ abstract class Folder
      */
     protected static function doDelete(string $folder, bool $include_target = true): bool
     {
-        // Special case for symbolic links.
-        if ($include_target && is_link($folder)) {
-            return @unlink($folder);
+        // A link (or a junction on Windows) is removed, never the folder it points to. Links inside the
+        // folder are removed the same way (the recursion below), so their targets are kept.
+        if ($include_target && self::isLink($folder)) {
+            return @unlink($folder) || @rmdir($folder);
         }
 
         // Go through all items in filesystem and recursively remove everything.

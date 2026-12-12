@@ -1,10 +1,13 @@
 # Testing programme – progress log
 
+> **Historical record.** This is the work log of the 2026-12 test coverage programme, kept as it was
+> written. It is not maintained; for the current tests see `tests/README.md` and `docs/testing/`.
+
 Persistent state of the test coverage programme (`GenesisFramework.txt`, continued by
-`GenesisTests.txt`). Reload this file and `CHECKLIST.md` after a context break and continue
+`GenesisTests.txt`). Reload this file and `test-coverage-checklist.md` after a context break and continue
 from **Next task**.
 
-Related: `CHECKLIST.md` (stage checklist), `KNOWN_ISSUES.md`, `FEATURE_INVENTORY.md`,
+Related: `test-coverage-checklist.md` (stage checklist), `KNOWN_ISSUES.md`, `FEATURE_INVENTORY.md`,
 `FEATURE_COVERAGE_MATRIX.md`, `HISTORICAL_REGRESSIONS.md`.
 
 ## Work streams

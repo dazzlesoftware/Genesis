@@ -255,7 +255,7 @@ WordPress `admin.php?page=layout-manager&view=<route>` + `wp_ajax_genesis`, Grav
 | `ADM-PAGE-styles` | J/WP/G/phpBB | Styles: presets, style variables, compile CSS, reset | src/classes/Genesis/Admin/Controller/Html/Configurations/Styles.php; platforms/common/templates/pages/configurations/styles/*.html.twig, layouts/css-warnings.html.twig |
 | `ADM-PAGE-themes` | J/WP/G/phpBB | Installed themes list | src/classes/Genesis/Admin/Controller/Html/Themes.php; platforms/common/templates/pages/themes/themes.html.twig |
 | `ADM-ROUTER-grav` | G | Grav admin routes (admin/genesis/..., nonce) | src/platforms/grav/classes/Genesis/Admin/Router.php, EventListener.php |
-| `ADM-ROUTER-joomla` | J | Joomla admin routes (view=..., format=json, theme/outline params, ACL) | src/platforms/joomla/classes/Genesis/Admin/Router.php, platforms/joomla/com_genesis/admin/genesis.php |
+| `ADM-ROUTER-joomla` | J | Joomla admin routes (view=..., format=json, theme/outline params, ACL) | src/platforms/joomla/classes/Genesis/Admin/Router.php, platforms/joomla/com_genesis/admin/src/Dispatcher/Dispatcher.php |
 | `ADM-ROUTER-phpbb` | phpBB | phpBB ACP module routes | src/platforms/phpbb/classes/Genesis/Admin/Router.php, platforms/phpbb/genesis/acp/* |
 | `ADM-ROUTER-wordpress` | WP | WordPress admin routes (admin.php?page=layout-manager, wp_ajax_genesis, nonce) | src/platforms/wordpress/classes/Genesis/Admin/Router.php, platforms/wordpress/genesis/admin/init.php |
 | `ADM-TPL-error` | J/WP/G/phpBB | Admin error / notification pages | platforms/common/templates/error.html.twig, pages/custom/notification.html.twig |
@@ -556,9 +556,9 @@ WordPress `admin.php?page=layout-manager&view=<route>` + `wp_ajax_genesis`, Grav
 | `BUILD-js-audit` | all | JavaScript inventory audit | bin/audit-javascript.mjs, JAVASCRIPT-INVENTORY.json |
 | `BUILD-language` | all | Language file conversion | bin/language-convert |
 | `BUILD-phing` | all | Phing packaging per platform (Joomla pkg, WP plugin, Grav plugin, phpBB ext, themes) | bin/build, bin/builder/build*.xml, build.ini, classes, generate-checksums.php |
-| `BUILD-scss-validate` | all | SCSS validation scripts | bin/validate-{platform,joomla,wordpress,grav}-scss.php |
+| `BUILD-scss-validate` | all | SCSS validation scripts | bin/validate-{platform,joomla,wordpress,grav,phpbb}-scss.php |
 | `BUILD-test-runner` | all | Multi-PHP test runner and CI | bin/test, bin/tools/*/php-tests.*, .github/workflows/tests.yaml |
-| `BUILD-theme-generators` | all | Generate platform theme folders and particle styles | bin/generate-grav-themes.php, bin/generate-wordpress-child-themes.php, bin/builder/generate-particle-styles.ps1 |
+| `BUILD-theme-generators` | all | Generate platform theme folders and particle styles | bin/generate-grav-themes.php, bin/generate-wordpress-child-themes.php, bin/builder/generate-particle-styles.php |
 
 ## Theme
 

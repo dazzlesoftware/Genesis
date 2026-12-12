@@ -11,7 +11,8 @@
  *   6. stops and deletes the environments (docker compose down -v) unless --keep
  *
  * Options: --build  --keep  --only-env (start + provision, then exit)  --skip-env (use running environments)
- *          --update-baselines (create missing visual baselines: --update-snapshots=missing)
+ *          --update-baselines (create missing visual baselines: --update-snapshots=missing; on Joomla 6,
+ *                              GENESIS_JOOMLA_TAG=6-..., also Joomla 6 baselines of the screenshots that differ)
  * Anything after "--" is passed to both Playwright phases (e.g. -- --project=grav-chromium-desktop).
  * Environment filters understood by playwright.config.ts: E2E_PLATFORMS, E2E_BROWSERS, E2E_VIEWPORTS, E2E_WORKERS.
  * E2E_PLATFORMS also limits the environments that are started and provisioned (and the packages required).
@@ -23,6 +24,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeJoomlaVariantBaselines } from './joomla-variant-baselines.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const e2eDir = path.resolve(here, '..');
@@ -191,6 +193,10 @@ try {
   const mutating = run('npx', ['playwright', 'test', '--pass-with-no-tests', '--grep', '@mutating', '--workers=1', ...passthrough], { cwd: e2eDir, allowFailure: true });
   delete env.E2E_PHASE;
   exitCode = readonly || mutating ? 1 : 0;
+  const reports = ['results-readonly.json', 'results-mutating.json'].map((f) => path.join(artifacts, f));
+  if (flags.has('--update-baselines') && selected.includes('joomla') && writeJoomlaVariantBaselines(reports).length) {
+    exitCode = 1;
+  }
 } catch (error) {
   console.error(`\n${error.message}`);
   exitCode = 1;
@@ -210,3 +216,4 @@ try {
   }
 }
 process.exit(exitCode);
+

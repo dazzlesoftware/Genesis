@@ -34,21 +34,29 @@ trait ParsedownTrait
             'auto_line_breaks' => false,
             'auto_url_links' => false,
             'escape_markup' => false,
-            'special_chars' => false
+            'special_chars' => false,
+            // For text from untrusted sources: HTML is output as text, and links and images that
+            // use a script scheme (javascript:, data: other than images) are neutralised.
+            'safe' => false,
         ];
 
-        $this->BlockTypes['{'][] = 'TwigTag';
-        // Twig inside a paragraph ("text {{ a > b }} more") is kept as it is: Parsedown 1.8 encodes
-        // ">" and '"' in text, which made such expressions invalid Twig.
-        $this->InlineTypes['{'][] = 'TwigTag';
-        if (!\str_contains($this->inlineMarkerList, '{')) {
-            $this->inlineMarkerList .= '{';
+        // Twig in the text is output unchanged, so it must not be kept in untrusted text ('safe'):
+        // "{{ <script>...</script> }}" would bypass the escaping.
+        if (!$defaults['safe']) {
+            $this->BlockTypes['{'][] = 'TwigTag';
+            // Twig inside a paragraph ("text {{ a > b }} more") is kept as it is: Parsedown 1.8 encodes
+            // ">" and '"' in text, which made such expressions invalid Twig.
+            $this->InlineTypes['{'][] = 'TwigTag';
+            if (!\str_contains($this->inlineMarkerList, '{')) {
+                $this->inlineMarkerList .= '{';
+            }
         }
         $this->special_chars = ['>' => 'gt', '<' => 'lt', '"' => 'quot'];
 
         $this->setBreaksEnabled($defaults['auto_line_breaks']);
         $this->setUrlsLinked($defaults['auto_url_links']);
-        $this->setMarkupEscaped($defaults['escape_markup']);
+        $this->setMarkupEscaped($defaults['escape_markup'] || $defaults['safe']);
+        $this->setSafeMode((bool) $defaults['safe']);
         $this->setSpecialChars($defaults['special_chars']);
     }
 

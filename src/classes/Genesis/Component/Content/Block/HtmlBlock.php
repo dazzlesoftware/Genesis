@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace Genesis\Component\Content\Block;
 
+use DazzleSoftware\Toolbox\ResourceLocator\UniformResourceLocator;
+use Genesis\Framework\Base\Page as BasePage;
 use Genesis\Framework\Document;
 use Genesis\Framework\Genesis;
 use Genesis\Framework\Theme;
@@ -75,12 +77,16 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
         /** @var Document $document */
         $document = $genesis['document'];
 
+        $rtl = static::isRtlPage($genesis);
+
         foreach ($styles as $key => $style) {
             if (isset($style['href'])) {
                 $url = $style['href'];
                 if ($theme && \preg_match('|\.scss$|', $url)) {
-                    // Compile SCSS files.
-                    $url = $theme->css(Genesis::basename($url, '.scss'));
+                    // Compile SCSS files (mirrored for right-to-left pages).
+                    $url = $theme->css(Genesis::basename($url, '.scss'), $rtl ? 'rtl' : 'ltr');
+                } elseif ($rtl) {
+                    $url = static::rtlStylesheet($genesis, $url);
                 }
                 // Deal with streams and relative paths.
                 $url = $document::url($url, null, null, false);
@@ -90,6 +96,40 @@ class HtmlBlock extends ContentBlock implements HtmlBlockInterface
         }
 
         return $styles;
+    }
+
+    /**
+     * Whether the page language is written right to left (Page::isRtl() of the platform).
+     */
+    protected static function isRtlPage(Genesis $genesis): bool
+    {
+        // The page needs the outline configuration: there is no page without one (as in the administrator).
+        if (!isset($genesis['page'], $genesis['configuration'])) {
+            return false;
+        }
+        $page = $genesis['page'];
+
+        return $page instanceof BasePage && $page->isRtl();
+    }
+
+    /**
+     * The mirrored copy of a prebuilt stylesheet in a stream (genesis-engine://css-compiled/genesis-core.css:
+     * genesis-core-rtl.css next to it), or the stylesheet itself when it has none.
+     */
+    protected static function rtlStylesheet(Genesis $genesis, string $url): string
+    {
+        if (!\preg_match('#^[a-z][a-z0-9+.-]*://#i', $url) || !\preg_match('/(?<!-rtl)\.css$/i', $url)) {
+            return $url;
+        }
+
+        /** @var UniformResourceLocator $locator */
+        $locator = $genesis['locator'];
+        $rtl = \substr($url, 0, -4) . '-rtl.css';
+        if (!$locator->isStream($url) || !$locator->findResource($rtl)) {
+            return $url;
+        }
+
+        return $rtl;
     }
 
     /**

@@ -20,6 +20,7 @@ use Genesis\Component\File\CompiledYamlFile;
 use Genesis\Component\Filesystem\Folder;
 use Genesis\Component\Genesis\GenesisTrait;
 use Genesis\Component\Layout\Layout;
+use Genesis\Component\Stylesheet\CssCompiler;
 use Genesis\Component\Stylesheet\CssCompilerInterface;
 use Genesis\Component\Stylesheet\ScssCompiler;
 use Genesis\Debugger;
@@ -257,30 +258,44 @@ trait ThemeTrait
      * If file does not exist, it will be created by using CSS compiler.
      *
      * @param string $name
+     * @param string $direction  'rtl': the mirrored stylesheet for right-to-left pages (name-rtl.css).
      * @return string
      */
-    public function css(string $name): string
+    public function css(string $name, string $direction = 'ltr'): string
     {
-        if (!isset($this->cssCache[$name])) {
+        $direction = $direction === 'rtl' ? 'rtl' : 'ltr';
+        $key = $direction === 'rtl' ? "{$name}-rtl" : $name;
+
+        if (!isset($this->cssCache[$key])) {
             $compiler = $this->compiler();
-
-            if ($compiler->needsCompile($name, [$this, 'getCssVariables'])) {
-                if (\GENESIS_DEBUGGER) {
-                    Debugger::startTimer("css-{$name}", "Compiling CSS: {$name}");
-                    Debugger::addMessage("Compiling CSS: {$name}");
-                }
-
-                $compiler->compileFile($name);
-
-                if (\GENESIS_DEBUGGER) {
-                    Debugger::stopTimer("css-{$name}");
-                }
+            $rtl = $direction === 'rtl' && $compiler instanceof CssCompiler;
+            if ($rtl) {
+                $compiler->setDirection('rtl');
             }
 
-            $this->cssCache[$name] = $compiler->getCssUrl($name);
+            try {
+                if ($compiler->needsCompile($name, [$this, 'getCssVariables'])) {
+                    if (\GENESIS_DEBUGGER) {
+                        Debugger::startTimer("css-{$key}", "Compiling CSS: {$key}");
+                        Debugger::addMessage("Compiling CSS: {$key}");
+                    }
+
+                    $compiler->compileFile($name);
+
+                    if (\GENESIS_DEBUGGER) {
+                        Debugger::stopTimer("css-{$key}");
+                    }
+                }
+
+                $this->cssCache[$key] = $compiler->getCssUrl($name);
+            } finally {
+                if ($rtl) {
+                    $compiler->setDirection('ltr');
+                }
+            }
         }
 
-        return $this->cssCache[$name];
+        return $this->cssCache[$key];
     }
 
     /**

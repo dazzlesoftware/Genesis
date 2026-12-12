@@ -214,18 +214,62 @@ final class FolderTest extends IntegrationTestCase
         Folder::delete($this->site . '/del');
     }
 
+    /** A symbolic link, or on Windows without the privilege a directory junction (as bin/composer-install). */
+    private function link(string $target, string $link): void
+    {
+        if (!@symlink($target, $link) && PHP_OS_FAMILY === 'Windows') {
+            exec('mklink /J ' . escapeshellarg(str_replace('/', '\\', $link)) . ' ' . escapeshellarg(str_replace('/', '\\', $target)) . ' 2>NUL');
+        }
+        clearstatcache(true);
+        if (!file_exists($link)) {
+            self::markTestSkipped('No link could be created here.');
+        }
+    }
+
+    public function testIsLink(): void
+    {
+        $this->siteFile('target/sub/a.txt', 'a');
+        $this->link($this->site . '/target', $this->site . '/link');
+
+        // Regression: PHP's is_link() is false for a junction on Windows, so the development setup (linked
+        // engines and assets) was not detected and Folder::delete() went into the junction.
+        self::assertTrue(Folder::isLink($this->site . '/link'));
+        self::assertTrue(Folder::isLink($this->site . '/link/'));
+        self::assertTrue(is_dir($this->site . '/link'), 'The check leaves no stale stat cache entry.');
+        self::assertFalse(Folder::isLink($this->site . '/target'));
+        self::assertFalse(Folder::isLink($this->site . '/link/sub'), 'A folder below a link is not a link.');
+        self::assertFalse(Folder::isLink($this->site . '/target/sub/a.txt'));
+        self::assertFalse(Folder::isLink($this->site . '/missing'));
+
+        // The site cleanup removes files and folders, not links.
+        @rmdir($this->site . '/link') || @unlink($this->site . '/link');
+    }
+
     public function testDeleteRemovesALinkNotItsTarget(): void
     {
         $this->siteFile('target/a.txt', 'a');
         $link = $this->site . '/link';
-        if (!@symlink($this->site . '/target', $link)) {
-            self::markTestSkipped('Symbolic links cannot be created here (Windows without the privilege).');
-        }
+        $this->link($this->site . '/target', $link);
 
         Folder::delete($link);
+        clearstatcache(true);
 
-        self::assertFalse(is_link($link));
+        self::assertFalse(Folder::isLink($link));
+        self::assertFileDoesNotExist($link);
         self::assertFileExists($this->site . '/target/a.txt');
+    }
+
+    public function testDeleteRemovesTheLinksInAFolderNotTheirTargets(): void
+    {
+        $this->siteFile('target/a.txt', 'a');
+        $this->siteFile('tree/b.txt', 'b');
+        $this->link($this->site . '/target', $this->site . '/tree/link');
+
+        Folder::delete($this->site . '/tree');
+        clearstatcache(true);
+
+        self::assertDirectoryDoesNotExist($this->site . '/tree');
+        self::assertFileExists($this->site . '/target/a.txt', 'The files of a linked folder are not deleted.');
     }
 
     public function testDeleteFailure(): void

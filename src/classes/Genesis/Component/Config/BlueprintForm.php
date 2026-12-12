@@ -171,6 +171,11 @@ class BlueprintForm extends BaseBlueprintForm
     }
 
     /**
+     * A data-*@ property: the value returned by the PHP function or static method the blueprint names.
+     *
+     * Blueprints are code: they are read only from theme and engine files (genesis-blueprints://).
+     * Never load a blueprint from an upload, an outline import or other user-supplied data.
+     *
      * @param array $field
      * @param string $property
      * @param array $call

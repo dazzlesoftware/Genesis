@@ -15,7 +15,7 @@ namespace Genesis\WordPress\MultiLanguage;
  * Class WordPress
  * @package Genesis\WordPress\MultiLanguage
  */
-class WordPress implements MultiLantuageInterface
+class WordPress implements MultiLanguageInterface, MultiLantuageInterface
 {
     /**
      * @return bool

@@ -60,7 +60,8 @@ Particle templates are resolved by `templates/content/particle.html.twig` in thi
   - inline CSS values: `|css_value`;
   - CSS `url()`: `|css_url`;
   - JavaScript values: `|js_value` or `|json_encode`.
-- `markdown` produces raw HTML, and Parsedown does not escape markup. Use it only on trusted content.
+- `markdown` produces raw HTML and keeps HTML and Twig in its input. Use it as it is only on trusted content;
+  pass `{safe: true}` for anything else (`markdown(true, {safe: true})`).
 - Shared templates (engine, theme `common/`) must not use the `joomla` or `wordpress` globals. Use
   `genesis.platform` capabilities instead (`genesis-cms-integration`).
 - Override, don't fork:

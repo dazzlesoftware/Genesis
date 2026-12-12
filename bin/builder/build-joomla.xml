@@ -166,14 +166,7 @@
                 <exclude name="gulpfile.js"/>
                 <exclude name="package.json"/>
             </fileset>
-            <fileset dir="${path.assets}/joomla">
-                <exclude name="**/*.js.map"/>
-                <exclude name="**/*.css.map"/>
-                <exclude name="**/*.sh"/>
-                <exclude name="node_modules/"/>
-                <exclude name="gulpfile.js"/>
-                <exclude name="package.json"/>
-            </fileset>
+            <!-- Joomla has no platform assets of its own (assets/wordpress and assets/grav do). -->
         </copy>
 
         <!-- Generate Manifest files -->

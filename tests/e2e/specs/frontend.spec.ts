@@ -1,4 +1,5 @@
 import { test, expect } from '../support/fixtures';
+import { baselineName } from '../support/baselines';
 import type { Page } from '@playwright/test';
 
 /**
@@ -115,13 +116,13 @@ for (const pageName of ['home', 'content'] as const) {
       await axe(page);
     });
 
-    test('visual regression', async ({ page, platform }) => {
+    test('visual regression', async ({ page, platform }, testInfo) => {
       const target = platform.frontendPages[pageName === 'home' ? 0 : 1];
       await open(page, target.path);
       // Autoplaying carousels (Swiper) move independently of CSS animations, and a server-rendered clock
       // (platform.clockSelectors) changes on every request: their areas are masked.
       const mask = [page.locator('.swiper'), ...(platform.clockSelectors ?? []).map((selector) => page.locator(selector))];
-      await expect(page).toHaveScreenshot(`${target.name}.png`, { fullPage: true, mask });
+      await expect(page).toHaveScreenshot(baselineName(testInfo, `${target.name}.png`), { fullPage: true, mask });
     });
   });
 }

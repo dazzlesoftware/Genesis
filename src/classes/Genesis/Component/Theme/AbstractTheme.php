@@ -250,11 +250,11 @@ abstract class AbstractTheme
     {
         $genesis = static::genesis();
 
-        /** @var Platform $patform */
-        $patform = $genesis['platform'];
+        /** @var Platform $platform */
+        $platform = $genesis['platform'];
 
         // Initialize theme cache stream.
-        return $patform->getCachePath() . '/' . $this->name . ($path ? '/' . $path : '');
+        return $platform->getCachePath() . '/' . $this->name . ($path ? '/' . $path : '');
     }
 
     /**

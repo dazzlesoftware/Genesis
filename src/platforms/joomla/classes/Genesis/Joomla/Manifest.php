@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace Genesis\Joomla;
 
+use Genesis\Component\Filesystem\Folder;
+
 /**
  * Joomla manifest file modifier.
  */
@@ -94,7 +96,7 @@ class Manifest
     public function save(): void
     {
         // Do not save manifest if template has been symbolically linked.
-        if (is_link(\dirname($this->path))) {
+        if (Folder::isLink(\dirname($this->path))) {
             return;
         }
 
