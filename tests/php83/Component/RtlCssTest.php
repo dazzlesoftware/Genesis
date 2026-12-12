@@ -229,4 +229,17 @@ CSS;
             @\rmdir($temp);
         }
     }
+
+    /**
+     * Theme and particle styles target the reading direction with .dir-rtl/.dir-ltr on <body>; every
+     * platform's page adds that class (regression: phpBB added none, so those rules never applied).
+     */
+    public function testEveryPlatformMarksTheBodyWithTheReadingDirection(): void
+    {
+        $root = \dirname(__DIR__, 3);
+        foreach (['joomla', 'wordpress', 'grav', 'phpbb'] as $platform) {
+            $source = (string) \file_get_contents("{$root}/src/platforms/{$platform}/classes/Genesis/Framework/Page.php");
+            self::assertMatchesRegularExpression('/function bodyAttributes\b.*?dir-/s', $source, $platform);
+        }
+    }
 }

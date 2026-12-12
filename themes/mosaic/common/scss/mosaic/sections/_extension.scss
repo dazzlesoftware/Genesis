@@ -68,10 +68,6 @@
             color: #999;
         }  
 
-        .add-on {
-            display: none;
-        }          
-
         #form-login-username, #form-login-password, #form-login-submit {
             display: inline-block;
             @include media-breakpoint-down(md) {

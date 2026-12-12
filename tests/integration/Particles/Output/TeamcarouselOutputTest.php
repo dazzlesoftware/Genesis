@@ -93,7 +93,7 @@ final class TeamcarouselOutputTest extends ContentParticleOutputTestCase
         ]);
 
         $shell = $out->one(self::SHELL);
-        foreach (['g-teamcarousel-layout3', 'text-left', 'has-carousel-border'] as $class) {
+        foreach (['g-teamcarousel-layout3', 'text-start', 'has-carousel-border'] as $class) {
             self::assertHasClass($class, $shell);
         }
         self::assertHasClass('my-team', $out->one('//div[@id="teamcarousel-1-particle"]/div'));

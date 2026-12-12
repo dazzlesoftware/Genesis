@@ -59,7 +59,7 @@ final class TwigExtensionTest extends IntegrationTestCase
         self::assertEqualsCanonicalizing([
             'html', 'url', 'trans_key', 'substr', 'trans', 'repeat', 'values', 'base64', 'imagesize', 'truncate_text',
             'attribute_array', 'fieldName', 'json_decode', 'truncate_html', 'markdown', 'nicetime', 'string', 'int',
-            'bool', 'float', 'array', 'css_value', 'css_url', 'js_value',
+            'bool', 'float', 'array', 'css_value', 'css_url', 'js_value', 'text_align',
         ], $filters);
         self::assertEqualsCanonicalizing([
             'nested', 'parse_assets', 'colorContrast', 'get_cookie', 'preg_match', 'imagesize', 'is_selected', 'url',
@@ -117,6 +117,18 @@ final class TwigExtensionTest extends IntegrationTestCase
         self::assertSame(0.0, $extension->floatFilter('abc'));
         self::assertFalse($extension->boolFilter([]));
         self::assertSame(['k' => 'v'], $extension->arrayFilter((object) ['k' => 'v']));
+    }
+
+    public function testTextAlignFilter(): void
+    {
+        $extension = $this->extension();
+
+        // Regression: particles printed text-left and text-right, which Bootstrap 5 no longer has, so the Left and
+        // Right alignment options did nothing. Stored values stay left/right; the class is text-start/text-end.
+        foreach (['left' => 'start', 'right' => 'end', ' Right ' => 'end', 'center' => 'center', 'justify' => 'justify',
+            'inherit' => 'inherit', 'start' => 'start', 'end' => 'end', '' => ''] as $stored => $class) {
+            self::assertSame($class, $extension->textAlignFilter($stored), var_export($stored, true));
+        }
     }
 
     public function testCssValueFilter(): void

@@ -4937,9 +4937,9 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js"
       ],
-      "bytes": 4006,
+      "bytes": 4017,
       "lines": 87,
-      "sha256": "1164426643af5fa8b7b3fb4cfc1fcc80fbacc5b72c11542e9c0f962f107f25d8",
+      "sha256": "182f10e4d344faf5c2340e08c424060855fce5ca07913917b301e767b014f8c6",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5187,9 +5187,9 @@
         "platforms/common/js/main.js",
         "platforms/phpbb/genesis/admin/common/js/main.js"
       ],
-      "bytes": 2642,
-      "lines": 61,
-      "sha256": "a0a474bbeead79293b76803a340ecff64b4a5db2ab7d6986cba546fa42ab1097",
+      "bytes": 2687,
+      "lines": 62,
+      "sha256": "8a883c8192acd38d9e1fae1f0a90d19bfe9b62480168df60052770813bc31922",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -5573,9 +5573,9 @@
         "tests/js/admin/lm/builder.test.js",
         "tests/js/admin/lm/layoutmanager.test.js"
       ],
-      "bytes": 8601,
-      "lines": 247,
-      "sha256": "50f714c439aa941d9f0ff4aff68c58c173dfd66345fb21b2546d8e4e5c2df57d",
+      "bytes": 8900,
+      "lines": 252,
+      "sha256": "126dbd3217e163b004f069a903bb1f10a30104ed0a96986366128b56fbcc09a4",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -9746,9 +9746,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 754270,
-      "lines": 18150,
-      "sha256": "a3b07ddcff0f5515efe73b53e1aa6c62e2b83a9ff4e055219fb5b0b12c22aed2",
+      "bytes": 754630,
+      "lines": 18158,
+      "sha256": "024b49322f326f400d7a0711bce48f53b945dbef603be099b3bc422c1fe25065",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -10128,9 +10128,9 @@
         "tests/php83/AdministrationEsModulesBuildTest.php",
         "tests/php83/FrontendCoreModulesTest.php"
       ],
-      "bytes": 754270,
-      "lines": 18150,
-      "sha256": "a3b07ddcff0f5515efe73b53e1aa6c62e2b83a9ff4e055219fb5b0b12c22aed2",
+      "bytes": 754630,
+      "lines": 18158,
+      "sha256": "024b49322f326f400d7a0711bce48f53b945dbef603be099b3bc422c1fe25065",
       "signals": {
         "commonjs": false,
         "esModule": false,
@@ -11000,9 +11000,9 @@
       "consumers": [
         "tests/js/admin/lm/normalize-grid-columns.test.js"
       ],
-      "bytes": 14064,
-      "lines": 271,
-      "sha256": "b76c300aa8546a019d6b984683f57f4519f7897d1cb317bcb61ef055b5e4d49a",
+      "bytes": 14213,
+      "lines": 273,
+      "sha256": "933f7d461ae39d5f26df705b58a5646bf18482934cf862f1ccc1864393732775",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -11461,9 +11461,9 @@
       "entryPoint": false,
       "activeReferenceCount": 0,
       "consumers": [],
-      "bytes": 7335,
-      "lines": 150,
-      "sha256": "a3db0b66840c3d46d5f623d8ce13dc5a0204a945f3f309cec361e2213f78baa7",
+      "bytes": 8255,
+      "lines": 165,
+      "sha256": "791607d3f193ebfc2c310133b74cb8bf959cc8351774ea4f9e085b62eed69e07",
       "signals": {
         "commonjs": false,
         "esModule": true,
@@ -11475,6 +11475,7 @@
         "customEvents": [],
         "dataAttributes": [
           "genesis-container",
+          "lm-blocksubtype",
           "lm-blocktype",
           "lm-container",
           "lm-dropzone",

@@ -24,7 +24,7 @@ final class ImageLayoutsOutputTest extends ParticleOutputTestCase
         self::assertSame(['6', '420px', 'cover', '2rem', '#222222', '#ffffff'], [$vars['--gil-image-cols'], $vars['--gil-image-height'], $vars['--gil-image-fit'], $vars['--gil-padding'], $vars['--gil-color'], $vars['--gil-bg']]);
         self::assertSame(0, $out->count('//img | //a | //div[' . self::hasClass('g-image-layouts-caption') . ']'));
         $content = $out->one('//div[' . self::hasClass('g-image-layouts-content') . ']');
-        self::assertHasClass('text-left', $content);
+        self::assertHasClass('text-start', $content);
         self::assertSame('Image Layout', $out->text('//div[' . self::hasClass('g-image-layouts-content') . ']/h2'));
         self::assertSame('Add your content here.', $out->text('//div[' . self::hasClass('g-image-layouts-content') . ']/div'));
         self::assertSame(['/assets/common/js/genesis-media-lightbox.js'], $out->scripts('footer'));
@@ -51,7 +51,7 @@ final class ImageLayoutsOutputTest extends ParticleOutputTestCase
         self::assertHasClass('g-caption-top', $captions[0]);
         self::assertSame('Photo caption', RenderedParticle::normalize($captions[0]->textContent));
         self::assertSame(1, $out->count('//div[@class="g-image-layouts-inner"]/*[1][' . self::hasClass('g-caption-top') . ']'), 'The top caption comes first.');
-        self::assertHasClass('text-right', $out->one('//div[' . self::hasClass('g-image-layouts-content') . ']'));
+        self::assertHasClass('text-end', $out->one('//div[' . self::hasClass('g-image-layouts-content') . ']'));
         self::assertSame('space', $out->text('//h3/b'), 'The title accepts HTML by design.');
         self::assertSame('Text', $out->text('//p[@class="c"]'), 'Content accepts HTML by design.');
         $button = $out->one('//a[' . self::hasClass('btn') . ']');

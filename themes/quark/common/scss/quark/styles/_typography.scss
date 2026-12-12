@@ -246,9 +246,6 @@ ul li {
 
 blockquote {
 	border-left: 5px solid darken($main-text-color, 8%);
-	&.pull-right {
-		border-right: 5px solid darken($main-text-color, 8%);
-	}
 	small {
 		color: $main-text-color;
 	}

@@ -160,7 +160,9 @@ describe('lm/builder', () => {
         expect(builder.get('a')).toBe(block);
         expect(builder.get({ id: 'a' })).toBe(block);
         builder.remove(block);
-        expect(builder.get('a')).toBe('a');
+        // An unknown id gives null, not the id string (regression: "mapped.emit is not a function").
+        expect(builder.get('a')).toBeNull();
+        expect(builder.get(null)).toBeNull();
         builder.add('plain');
         expect(builder.map.plain).toBe('plain');
     });

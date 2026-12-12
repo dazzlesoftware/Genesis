@@ -32,7 +32,7 @@
           </div>
         {% endif %}
       </div>
-      <div class="g-image-layouts-content text-{{ particle.alignment|default('left')|e }}">
+      <div class="g-image-layouts-content text-{{ particle.alignment|default('left')|text_align|e }}">
         {% if particle.title %}
           <{{ heading }}>
             {{ particle.title|raw }}

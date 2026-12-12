@@ -46,7 +46,7 @@ final class ContentcarouselOutputTest extends ContentParticleOutputTestCase
         $slides = $out->all('//div[contains(@class, "g-genesis-carousel-slide")]');
         self::assertCount(3, $slides, 'Disabled slides are skipped.');
         foreach ($slides as $slide) {
-            self::assertHasClass('text-left', $slide);
+            self::assertHasClass('text-start', $slide);
         }
         self::assertSame("background-image:url('/images/one.jpg')", $slides[0]->getAttribute('style'));
         self::assertFalse($slides[1]->hasAttribute('style'));

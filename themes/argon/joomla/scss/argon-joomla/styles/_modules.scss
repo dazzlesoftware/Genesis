@@ -103,34 +103,6 @@
     #login-form {
         .control-group {
             margin-bottom: 10px;
-
-            .input-prepend {
-                .add-on {
-                    color: $white;
-                    background: none;
-                    padding: 5px;
-
-                    & [class^="icon-"], & [class*=" icon-"] {
-                        width: auto;
-                        background: $accent-color-1;
-                        padding: 0.45rem 1rem;
-                        border-radius: 3px;
-                    }
-                }
-
-                input {
-                    border-left: none;
-
-                    &:hover {
-                        border-color: $base-border-color;
-                    }
-
-                    &:focus {
-                        box-shadow: none;
-                        border-color: $base-border-color;
-                    }
-                }
-            }
         }
     }
 

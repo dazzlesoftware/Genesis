@@ -45,7 +45,7 @@ export const choosePlace = (ops, item, places, onChoose) => {
     modal.open({
         content: '<form class="lm-add-place-dialog" data-lm-add-place-form>' +
             '<h3>' + escapeHTML(t('ADD_PLACE_TITLE', item.title)) + '</h3>' +
-            '<fieldset><legend class="sr-only">' + escapeHTML(t('ADD_PLACE_TITLE', item.title)) + '</legend>' + options + '</fieldset>' +
+            '<fieldset><legend class="lm-visually-hidden">' + escapeHTML(t('ADD_PLACE_TITLE', item.title)) + '</legend>' + options + '</fieldset>' +
             '<div class="lm-layout-settings-actions">' +
                 '<button type="button" class="button" data-lm-add-place-cancel>' + escapeHTML(t('CANCEL')) + '</button>' +
                 '<button type="submit" class="button button-primary" data-lm-add-place-confirm>' + escapeHTML(t('ADD')) + '</button>' +

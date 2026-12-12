@@ -3,16 +3,6 @@ legend {
     margin: 1rem 0;
 }
 
-.input-prepend .chzn-container-single .chzn-single,
-.input-append .chzn-container-single .chzn-single {
-    border-color: $border-color-light;
-}
-
-.input-prepend .chzn-container-single .chzn-drop,
-.input-append .chzn-container-single .chzn-drop {
-    border-color: $border-color-light;
-}
-
 .form-actions {
     background: none;
     border: 0;
@@ -40,33 +30,12 @@ input[type="color"],
     box-shadow: none;
     box-sizing: border-box !important;
     transition: border 0.2s linear, box-shadow 0.2s linear;
-    .input-prepend &,
+
     .input-append & {
         padding: 0.35rem;
         max-width: 95%;
         .dir-rtl & {
             border-radius: 6px 0 0 6px;
-        }
-    }
-}
-
-.input-prepend>.add-on,
-.input-append>.add-on {
-    background: $white;
-    border: 2px solid $border-color-light;
-    padding: 0.275rem;
-    -webkit-padding-before: 7px;
-    -webkit-padding-after: 7px;
-    margin-right: -2px;
-    .dir-rtl & {
-        margin-right: auto;
-        margin-left: -2px;
-        .btn {
-            margin-right: auto;
-            margin-left: -2px;
-        }
-        &:first-child {
-            border-radius: 0 6px 6px 0;
         }
     }
 }
@@ -105,10 +74,10 @@ select {
 
 // Login Module
 #login-form {
-    .input-prepend,
+
     .input-append {
         width: 100%;
-        .add-on,
+
         .input-small {
             height: 50px;
         }
@@ -253,8 +222,4 @@ select {
         padding: 0;
         margin: 0;
     }
-}
-
-.btn-mini {
-    margin: 0.5rem 0;
 }

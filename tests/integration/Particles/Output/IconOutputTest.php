@@ -40,7 +40,7 @@ final class IconOutputTest extends ParticleOutputTestCase
         ]);
 
         $wrap = $out->one(self::byClass('g-icon-particle'));
-        self::assertSame(['g-icon-particle', 'text-right', 'ico'], self::classes($wrap));
+        self::assertSame(['g-icon-particle', 'text-end', 'ico'], self::classes($wrap));
         self::assertSame('30px', self::cssVar($wrap, '--gicon-size'));
         self::assertSame('45deg', self::cssVar($wrap, '--gicon-rotate'));
         self::assertSame('0 auto', self::cssVar($wrap, '--gicon-margin'));
@@ -122,10 +122,10 @@ final class IconOutputTest extends ParticleOutputTestCase
         ]);
 
         $title = $out->one('//h2');
-        self::assertSame(['g-title', 'text-left'], self::classes($title));
+        self::assertSame(['g-title', 'text-start'], self::classes($title));
         self::assertSame('us', $out->text('//h2/em'), 'Title accepts HTML by design.');
         self::assertSame(['g-icons-group', 'icons'], self::classes($out->one(self::byClass('g-icons-group'))));
-        self::assertSame(['g-icons-group-list', 'g-display-block', 'text-right'], self::classes($out->one(self::byClass('g-icons-group-list'))));
+        self::assertSame(['g-icons-group-list', 'g-display-block', 'text-end'], self::classes($out->one(self::byClass('g-icons-group-list'))));
 
         $items = $out->all(self::byClass('g-icons-group-item'));
         self::assertCount(3, $items, 'Disabled items are skipped.');

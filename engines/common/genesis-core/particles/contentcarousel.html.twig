@@ -7,7 +7,7 @@
     <div class="g-genesis-carousel-track">
       {% for slide in content_items %}
         {% if not slide.disable %}
-          <div class="g-genesis-carousel-slide text-{{ particle.alignment|default('center')|e }}"{% if slide.background %} style="background-image:url('{{ url(slide.background)|css_url|e('html_attr') }}')"{% endif %}>
+          <div class="g-genesis-carousel-slide text-{{ particle.alignment|default('center')|text_align|e }}"{% if slide.background %} style="background-image:url('{{ url(slide.background)|css_url|e('html_attr') }}')"{% endif %}>
             <div class="g-genesis-carousel-overlay">
             </div>
             <div class="g-genesis-carousel-content">

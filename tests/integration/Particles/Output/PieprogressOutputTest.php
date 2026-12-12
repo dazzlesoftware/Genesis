@@ -56,7 +56,7 @@ final class PieprogressOutputTest extends ParticleOutputTestCase
         ]);
 
         $root = $out->one(self::ROOT);
-        self::assertSame(['g-pie-progress', 'text-right', 'stats'], self::classes($root));
+        self::assertSame(['g-pie-progress', 'text-end', 'stats'], self::classes($root));
         self::assertSame('42', $root->getAttribute('data-value'));
         self::assertSame('500', $root->getAttribute('data-duration'));
         self::assertSame('--gpie-size:120px;--gpie-stroke:6;--gpie-track:#000000;--gpie-active:#ff0000;--gpie-value-color:#00ff00;--gpie-value-size:20px;--gpie-icon-size:14px;', $root->getAttribute('style'));

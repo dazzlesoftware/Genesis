@@ -10,11 +10,6 @@
 }
 
 // Images
-.img-polaroid {
-	background-color: $white;
-	border: 1px solid rgba(0, 0, 0, 0.2);
-	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
 
 // System Messages and Alerts
 .muted {
@@ -92,14 +87,8 @@ a.text-success:focus {
 }
 
 .alert-danger h4,
-.alert-error h4,
-.text-error {
+.alert-error h4 {
 	color: $error-color;
-}
-
-a.text-error:hover,
-a.text-error:focus {
-	color: darken($error-color, 5%);
 }
 
 .alert-info {
@@ -140,22 +129,6 @@ a.text-info:focus {
 		.dir-rtl & {
 			padding-right: 0;
 		}
-	}
-	.icons .pull-right {
-		top: -1rem;
-	}
-}
-
-// Pull Left & Pull Right
-.pull-left, .pull-right {
-	max-width: 100%;
-}
-.dir-rtl {
-	.pull-left {
-		float: right;
-	}
-	.pull-right {
-		float: left;
 	}
 }
 
@@ -271,21 +244,3 @@ a.thumbnail:focus {
 }
 
 // Publishing Tags
-.chzn-container .chzn-drop, .chzn-container .chzn-results li.no-results {
-	border: none;
-	color: $base-text-color;
-}
-.chzn-container-multi .chzn-choices {
-	color: $base-text-color;
-	border: 1px solid rgba(0, 0, 0, 0.2);
-	border-radius: 3px;
-	width: 250px;
-	background-image: none;
-	li.search-field input[type="text"] {
-		box-shadow: none;
-		height: 35px;
-		margin: 0;
-		padding: 0 5px;
-		color: $base-text-color !important;
-	}
-}

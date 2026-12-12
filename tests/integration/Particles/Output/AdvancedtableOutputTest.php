@@ -22,7 +22,7 @@ final class AdvancedtableOutputTest extends ParticleOutputTestCase
         $out = $this->renderParticle('advancedtable');
 
         $root = $out->one(self::ROOT);
-        self::assertSame(['g-advanced-table', 'text-left'], self::classes($root));
+        self::assertSame(['g-advanced-table', 'text-start'], self::classes($root));
         self::assertTrue($root->hasAttribute('data-advanced-table'));
         self::assertSame('enable', $root->getAttribute('data-sortable'));
         self::assertSame('enable', $root->getAttribute('data-pagination'));
@@ -144,7 +144,7 @@ final class AdvancedtableOutputTest extends ParticleOutputTestCase
         $out = $this->renderParticle('advancedtable', ['headings' => '', 'rows' => [], 'perpage' => 'abc', 'alignment' => '', 'striped' => 'unknown']);
 
         self::assertSame(['Name', 'Value'], array_map(static fn (\DOMElement $b): string => trim(str_replace('↕', '', $b->textContent)), $out->all(self::TABLE . '/thead/tr/th/button')), 'Empty headings use the default.');
-        self::assertHasClass('text-left', $out->one(self::ROOT));
+        self::assertHasClass('text-start', $out->one(self::ROOT));
         self::assertSame(['table', 'table-hover', 'table-bordered'], self::classes($out->one(self::TABLE)), 'Unknown values disable the option.');
         self::assertSame(0, $out->count(self::TABLE . '/tbody/tr'));
 

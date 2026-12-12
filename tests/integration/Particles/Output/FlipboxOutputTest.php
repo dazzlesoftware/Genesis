@@ -48,7 +48,7 @@ final class FlipboxOutputTest extends ParticleOutputTestCase
         ]);
 
         $root = $out->one(self::byClass('g-flipbox'));
-        self::assertSame(['g-flipbox', 'g-flipbox-vertical', 'text-left', 'flip'], self::classes($root));
+        self::assertSame(['g-flipbox', 'g-flipbox-vertical', 'text-start', 'flip'], self::classes($root));
         self::assertSame('click', $root->getAttribute('data-behavior'));
         self::assertSame('400px', self::cssVar($root, '--gflip-height'));
         self::assertSame('#000000', self::cssVar($root, '--gflip-back-bg'));

@@ -19,7 +19,7 @@ final class AnimatedHeadingOutputTest extends ParticleOutputTestCase
         $out = $this->renderParticle('animatedheading');
 
         $root = $out->one("//div[@id='animatedheading-1-particle']/div[@id='g-animatedheading-animatedheading-1']");
-        self::assertSame(['g-animatedheading', 'text-left'], self::classes($root));
+        self::assertSame(['g-animatedheading', 'text-start'], self::classes($root));
         foreach (['data-mode' => 'animation', 'data-animation' => 'clip', 'data-duration' => '600', 'data-delay' => '2500', 'data-heading-font' => '', 'data-animated-font' => ''] as $attribute => $value) {
             self::assertSame($value, $root->getAttribute($attribute), $attribute);
         }

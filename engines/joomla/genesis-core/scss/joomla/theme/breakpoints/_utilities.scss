@@ -24,13 +24,13 @@
 }
 
 @include media-breakpoint-down(md) {
-    .pull-right {
+    .float-end {
         &.item-image {
             margin-left: 0;
         }
     }
 
-    .pull-left {
+    .float-start {
         &.item-image {
             margin-right: 0;
         }

@@ -37,7 +37,7 @@
                 <div class="g-articlesscroller-viewport">
                     <div class="g-articlesscroller-track">
                         {% for article in normalized %}
-                            <article class="g-articlesscroller-item card border-0 text-{{ particle.alignment|default('left')|e }}">
+                            <article class="g-articlesscroller-item card border-0 text-{{ particle.alignment|default('left')|text_align|e }}">
                                 {% if particle.layout|default('ticker') == 'ticker' %}
                                     <a class="g-articlesscroller-ticker-link" href="{{ article.link|e }}">{{ article.title|raw }}</a>
                                     {% if particle.showdate|default('enable') == 'enable' and article.date %}<time datetime="{{ article.date|date('c') }}">{{ article.date|date('d M') }}{% if particle.showtime|default('disable') == 'enable' %} · {{ article.date|date('g:i A') }}{% endif %}</time>{% endif %}

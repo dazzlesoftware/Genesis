@@ -19,6 +19,13 @@ Particle colour defaults and presets: `genesis-particle-styles`. Building the st
   customises it only in its own partials:
   - `engines/common/genesis-core/scss/genesis-core/_bootstrap.scss`;
   - `scss/configuration/genesis-core/_layout.scss`, which sets a zero gutter and `$prefix: bs-`.
+- **Bootstrap 5 class names only.** Bootstrap 2-4 names (`text-left`/`text-right`, `pull-left`/`pull-right`,
+  `sr-only`, `input-group-addon`, `chzn-*`, `input-prepend`, `btn-mini`) have no styles on a Bootstrap 5 page;
+  use `text-start`/`text-end`, `float-start`/`float-end` and `visually-hidden` (`lm-visually-hidden` in the
+  admin). `tests/php83/LegacyBootstrapClassesTest.php` fails on the common ones. Joomla 5/6 still print
+  `control-group`, `controls`, `control-label`, `form-horizontal`, `well`, `thumbnail`, `nav-header` and
+  `muted`, so theme rules for those stay. `visible-*`/`hidden-*` (phone, tablet, desktop) are Genesis's own
+  visibility classes and are kept. phpBB templates keep prosilver's classes (`panel`, `pull-right`).
 - **Three stylesheet layers.** `templates/page_head.html.twig` links them in this order, which must be kept:
   1. `genesis-engine://css-compiled/genesis-core.css`: static, prebuilt by the gulp/Dart Sass asset build and
      committed;

@@ -89,33 +89,6 @@ p.readmore {
             padding-right: 0;
         }
     }
-
-    .icons .pull-right {
-        top: -1rem;
-    }
 }
 
 // Archived Articles
-.chzn-container-single .chzn-single, .chzn-container-active.chzn-with-drop .chzn-single {
-    background: $base-background;
-    border: 1px solid $border-color-light;
-    box-shadow: none;
-    height: 40px;
-    line-height: 36px;
-    border-radius: 6px;
-
-    div b {
-        position: relative;
-        top: 6px;
-    }
-}
-
-.chzn-container-active.chzn-with-drop .chzn-single {
-    border-radius: 6px;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-.chzn-container-active.chzn-with-drop .chzn-single div b {
-    background-position: -15px 2px;
-}

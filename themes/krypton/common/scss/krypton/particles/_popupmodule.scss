@@ -9,7 +9,7 @@ a[class*="lightcase-icon-"], a[class*="lightcase-icon-"]:focus {
 // Joomla Login Module
 .rokbox-content {
 	#login-form {
-		.input-prepend .input-small, 
+
 		.input-append .input-small {
 			width: 240px;
 		}
@@ -21,7 +21,7 @@ a[class*="lightcase-icon-"], a[class*="lightcase-icon-"]:focus {
 
 @media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
 	#login-form {
-		.input-prepend, 
+
 		.input-append {
 			width: 95% !important;
 		}

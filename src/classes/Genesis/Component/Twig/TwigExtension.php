@@ -97,6 +97,7 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
 
             // Values printed into <script>, <style>, style="..." and on*="..." (see the methods).
             new TwigFilter('css_value', [$this, 'cssValueFilter']),
+            new TwigFilter('text_align', [$this, 'textAlignFilter']),
             new TwigFilter('css_url', [$this, 'cssUrlFilter']),
             new TwigFilter('js_value', [$this, 'jsValueFilter'], ['is_safe' => ['html', 'js']]),
         ]);
@@ -441,6 +442,21 @@ class TwigExtension extends AbstractExtension implements GlobalsInterface
     public function floatFilter(mixed $input): float
     {
         return (float) $input;
+    }
+
+    /**
+     * A stored alignment (left, center, right, justify) as the suffix of Bootstrap 5's text alignment
+     * utilities: text-start and text-end replaced text-left and text-right, which no longer exist. Start
+     * and end follow the page direction, so left becomes right on a right-to-left page.
+     *
+     * @param mixed $value
+     * @return string
+     */
+    public function textAlignFilter(mixed $value): string
+    {
+        $value = \strtolower(\trim((string) $value));
+
+        return ['left' => 'start', 'right' => 'end'][$value] ?? $value;
     }
 
     /**

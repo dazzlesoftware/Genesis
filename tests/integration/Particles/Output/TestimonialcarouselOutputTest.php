@@ -71,7 +71,7 @@ final class TestimonialcarouselOutputTest extends ContentParticleOutputTestCase
         ]);
 
         $root = $out->one(self::ROOT);
-        foreach (['g-testimonial-layout-split', 'text-left', 'my-tc'] as $class) {
+        foreach (['g-testimonial-layout-split', 'text-start', 'my-tc'] as $class) {
             self::assertHasClass($class, $root);
         }
         self::assertSame('disable', $root->getAttribute('data-autoplay'));

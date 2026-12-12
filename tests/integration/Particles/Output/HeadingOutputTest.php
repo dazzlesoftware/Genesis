@@ -19,7 +19,7 @@ final class HeadingOutputTest extends ParticleOutputTestCase
         $out = $this->renderParticle('heading');
 
         $wrap = $out->one(self::WRAP);
-        self::assertSame(['g-heading-wrap', 'text-left'], self::classes($wrap), 'Bootstrap text alignment utility.');
+        self::assertSame(['g-heading-wrap', 'text-start'], self::classes($wrap), 'Bootstrap text alignment utility.');
         self::assertTrue($wrap->hasAttribute('data-heading'));
         self::assertSame('', $wrap->getAttribute('data-font'));
         self::assertStringContainsString('--gheading-size:32px;', $wrap->getAttribute('style'));
@@ -138,7 +138,7 @@ final class HeadingOutputTest extends ParticleOutputTestCase
 
         self::assertSame('This is a heading', $out->text(self::WRAP . '/h3/span'), 'Empty text shows the default.');
         self::assertSame(0, $out->count('//i'), 'Unknown icon position: no icon.');
-        self::assertSame(['g-heading-wrap', 'text-left'], self::classes($out->one(self::WRAP)));
+        self::assertSame(['g-heading-wrap', 'text-start'], self::classes($out->one(self::WRAP)));
     }
 
     public function testOutlineOverridesTheDefaultOutline(): void

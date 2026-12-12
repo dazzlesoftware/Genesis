@@ -6,16 +6,6 @@ legend small {
 	color: #999999;
 }
 
-.input-prepend .chzn-container-single .chzn-single,
-.input-append .chzn-container-single .chzn-single {
-	border-color: $base-border-color;
-}
-
-.input-prepend .chzn-container-single .chzn-drop,
-.input-append .chzn-container-single .chzn-drop {
-	border-color: $base-border-color;
-}
-
 textarea,
 input[type="text"],
 input[type="password"],
@@ -52,10 +42,6 @@ input[type="color"],
 
 // Core Joomla Login Form
 #login-form {
-    .input-prepend > .add-on {
-        color: $base-text-color;
-            height: 2.1rem;
-    }
     input[type="text"], input[type="password"] {
         color: $base-text-color;
         height: 1.25rem;

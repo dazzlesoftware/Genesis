@@ -60,7 +60,7 @@ final class ArticlesscrollerOutputTest extends ContentParticleOutputTestCase
         $articles = $out->all('//article');
         self::assertCount(2, $articles, 'Disabled articles are skipped.');
         foreach ($articles as $article) {
-            foreach (['g-articlesscroller-item', 'card', 'border-0', 'text-left'] as $class) {
+            foreach (['g-articlesscroller-item', 'card', 'border-0', 'text-start'] as $class) {
                 self::assertHasClass($class, $article);
             }
         }

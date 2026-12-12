@@ -142,7 +142,7 @@ final class SocialOutputTest extends ParticleOutputTestCase
         $out = $this->renderParticle('socialshare');
 
         $root = $out->one("//div[@id='socialshare-1-particle']/div[" . self::hasClass('g-social-share') . ']');
-        self::assertSame(['g-social-share', 'text-left'], self::classes($root));
+        self::assertSame(['g-social-share', 'text-start'], self::classes($root));
         self::assertTrue($root->hasAttribute('data-social-share'));
         self::assertSame('facebook,x,linkedin,pinterest,reddit,email,whatsapp', $root->getAttribute('data-networks'));
         self::assertSame('disable', $root->getAttribute('data-show-names'));
@@ -163,7 +163,7 @@ final class SocialOutputTest extends ParticleOutputTestCase
         $out = $this->renderParticle('socialshare', ['title' => 'Share <em>this</em>', 'networks' => ['x', 'email'], 'shownames' => 'enable', 'style' => 'brand', 'customcolormode' => 'individual', 'alignment' => 'right', 'class' => 'share', 'iconsize' => 24, 'xbackground' => '#000000']);
 
         $root = $out->one(self::byClass('g-social-share'));
-        self::assertSame(['g-social-share', 'text-right', 'share'], self::classes($root));
+        self::assertSame(['g-social-share', 'text-end', 'share'], self::classes($root));
         self::assertSame('x,email', $root->getAttribute('data-networks'));
         self::assertSame('enable', $root->getAttribute('data-show-names'));
         self::assertSame('brand', $root->getAttribute('data-style'));

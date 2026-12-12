@@ -7894,13 +7894,13 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
   font-weight: var(--gah-weight, inherit);
   line-height: var(--gah-line-height, inherit);
 }
-[data-genesis-container] .g-animatedheading.text-left .g-animatedheading-title {
+[data-genesis-container] .g-animatedheading.text-start .g-animatedheading-title, [data-genesis-container] .g-animatedheading.align-left .g-animatedheading-title {
   justify-content: flex-start;
 }
 [data-genesis-container] .g-animatedheading.text-center .g-animatedheading-title, [data-genesis-container] .g-animatedheading.center .g-animatedheading-title {
   justify-content: center;
 }
-[data-genesis-container] .g-animatedheading.text-right .g-animatedheading-title {
+[data-genesis-container] .g-animatedheading.text-end .g-animatedheading-title, [data-genesis-container] .g-animatedheading.align-right .g-animatedheading-title {
   justify-content: flex-end;
 }
 [data-genesis-container] .g-animatedheading-before + .g-animatedheading-words,
@@ -8342,8 +8342,9 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
 [data-genesis-container] .g-feature.center .g-feature-buttons {
   justify-content: center;
 }
-[data-genesis-container] .g-feature.text-right .g-feature-media,
-[data-genesis-container] .g-feature.text-right .g-feature-buttons {
+[data-genesis-container] .g-feature.text-end .g-feature-media, [data-genesis-container] .g-feature.align-right .g-feature-media,
+[data-genesis-container] .g-feature.text-end .g-feature-buttons,
+[data-genesis-container] .g-feature.align-right .g-feature-buttons {
   justify-content: flex-end;
 }
 @media (max-width: 47.99rem) {
@@ -8435,7 +8436,7 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
 [data-genesis-container] .g-teamcarousel.text-center .g-teamcarousel-socials, [data-genesis-container] .g-teamcarousel.center .g-teamcarousel-socials {
   justify-content: center;
 }
-[data-genesis-container] .g-teamcarousel.text-right .g-teamcarousel-socials {
+[data-genesis-container] .g-teamcarousel.text-end .g-teamcarousel-socials, [data-genesis-container] .g-teamcarousel.align-right .g-teamcarousel-socials {
   justify-content: flex-end;
 }
 [data-genesis-container] .g-teamcarousel-socials a {
@@ -9098,7 +9099,7 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
 [data-genesis-container] .g-animated-number.text-center, [data-genesis-container] .g-animated-number.center {
   align-items: center;
 }
-[data-genesis-container] .g-animated-number.text-right {
+[data-genesis-container] .g-animated-number.text-end, [data-genesis-container] .g-animated-number.align-right {
   align-items: flex-end;
 }
 [data-genesis-container] .g-animated-number-value {
@@ -9387,7 +9388,7 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
 [data-genesis-container] .g-social-share.text-center .g-social-share-list, [data-genesis-container] .g-social-share.center .g-social-share-list {
   justify-content: center;
 }
-[data-genesis-container] .g-social-share.text-right .g-social-share-list {
+[data-genesis-container] .g-social-share.text-end .g-social-share-list, [data-genesis-container] .g-social-share.align-right .g-social-share-list {
   justify-content: flex-end;
 }
 [data-genesis-container] .g-social-share-list a {
@@ -9851,7 +9852,7 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
 [data-genesis-container] .g-icons-group-list.text-center, [data-genesis-container] .g-icons-group-list.center {
   justify-content: center;
 }
-[data-genesis-container] .g-icons-group-list.text-right {
+[data-genesis-container] .g-icons-group-list.text-end, [data-genesis-container] .g-icons-group-list.align-right {
   justify-content: flex-end;
 }
 [data-genesis-container] .g-icons-group-list.g-display-block {
@@ -10022,10 +10023,13 @@ fieldset:disabled [data-genesis-container] input[type=submit] {
 [data-genesis-container] .g-image-content-body.center input[type=submit] {
   align-self: center;
 }
-[data-genesis-container] .g-image-content-body.text-right .btn, [data-genesis-container] .g-image-content-body.text-right button,
-[data-genesis-container] .g-image-content-body.text-right input[type=button],
-[data-genesis-container] .g-image-content-body.text-right input[type=reset],
-[data-genesis-container] .g-image-content-body.text-right input[type=submit] {
+[data-genesis-container] .g-image-content-body.text-end .btn, [data-genesis-container] .g-image-content-body.align-right .btn, [data-genesis-container] .g-image-content-body.text-end button, [data-genesis-container] .g-image-content-body.align-right button,
+[data-genesis-container] .g-image-content-body.text-end input[type=button],
+[data-genesis-container] .g-image-content-body.align-right input[type=button],
+[data-genesis-container] .g-image-content-body.text-end input[type=reset],
+[data-genesis-container] .g-image-content-body.align-right input[type=reset],
+[data-genesis-container] .g-image-content-body.text-end input[type=submit],
+[data-genesis-container] .g-image-content-body.align-right input[type=submit] {
   align-self: flex-end;
 }
 [data-genesis-container] .g-image-layouts {
@@ -17072,20 +17076,20 @@ body.g-prime {
   z-index: 2;
   min-width: auto;
 }
-[data-genesis-container] .input-group input, [data-genesis-container] .input-group-addon, [data-genesis-container] .input-group-btn {
+[data-genesis-container] .input-group input, [data-genesis-container] .input-group-text, [data-genesis-container] .input-group-btn {
   display: inline-block;
 }
-[data-genesis-container] .input-group-addon:first-child {
+[data-genesis-container] .input-group-text:first-child {
   border-right: 0 none;
 }
-[data-genesis-container] .input-group-addon:last-child {
+[data-genesis-container] .input-group-text:last-child {
   border-left: 0 none;
 }
-[data-genesis-container] .input-group-addon, [data-genesis-container] .input-group-btn {
+[data-genesis-container] .input-group-text, [data-genesis-container] .input-group-btn {
   white-space: nowrap;
   vertical-align: middle;
 }
-[data-genesis-container] .input-group-addon {
+[data-genesis-container] .input-group-text {
   padding: 8px 0;
   width: 42px;
   font-size: 0.9rem;
@@ -17124,7 +17128,7 @@ body.g-prime {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
 }
-[data-genesis-container] .input-group.append .input-group-addon, [data-genesis-container] .input-group.append .button {
+[data-genesis-container] .input-group.append .input-group-text, [data-genesis-container] .input-group.append .button {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
@@ -17135,7 +17139,7 @@ body.g-prime {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
-[data-genesis-container] .input-group.prepend .input-group-addon, [data-genesis-container] .input-group.prepend .button {
+[data-genesis-container] .input-group.prepend .input-group-text, [data-genesis-container] .input-group.prepend .button {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
 }

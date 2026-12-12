@@ -54,7 +54,7 @@ final class PricingOutputTest extends ParticleOutputTestCase
         ]);
 
         $root = $out->one(self::ROOT);
-        self::assertSame(['g-pricing', 'text-left', 'is-featured', 'plan-pro'], self::classes($root));
+        self::assertSame(['g-pricing', 'text-start', 'is-featured', 'plan-pro'], self::classes($root));
         self::assertStringContainsString('--gpricing-radius:0px;', $root->getAttribute('style'));
         self::assertSame('Best value', $out->text(self::ROOT . "/span[@class='g-pricing-badge']"));
         self::assertSame('Pro', $out->text(self::ROOT . '/h3'));

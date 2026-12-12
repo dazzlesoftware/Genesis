@@ -259,9 +259,6 @@ ul li {
 
 blockquote {
 	border-left: 5px solid #d5d5d5;
-	&.pull-right {
-		border-right: 5px solid #d5d5d5;
-	}
 	small {
 		color: #b8b8b8;
 	}
@@ -389,26 +386,6 @@ blockquote {
 	padding: 0 0 0 15px;
   margin: 0 0 20px;
 }	
-
-blockquote.pull-right {
-		float: right;
-    padding-right: 15px;
-    padding-left: 0;
-    border-left: 0;
-}
-blockquote.pull-right p, blockquote.pull-right small {
-	text-align: right;
-}
-
-blockquote.pull-right small:before {
-	content: " ";
-}
-blockquote.pull-right small:after {
-	content: "\00A0 \2014";
-}
-blockquote.pull-right cite:before {
-	content: " ";
-}
 
 blockquote p {
     margin-bottom: 0;

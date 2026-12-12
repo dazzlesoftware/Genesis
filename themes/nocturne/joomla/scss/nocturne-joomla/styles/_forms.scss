@@ -6,16 +6,6 @@ legend small {
     color: #999999;
 }
 
-.input-prepend .chzn-container-single .chzn-single,
-.input-append .chzn-container-single .chzn-single {
-    border-color: $border-color-light;
-}
-
-.input-prepend .chzn-container-single .chzn-drop,
-.input-append .chzn-container-single .chzn-drop {
-    border-color: $border-color-light;
-}
-
 textarea,
 input[type="text"],
 input[type="password"],
@@ -37,28 +27,11 @@ input[type="color"],
     box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075);
     box-sizing: border-box !important;
     transition: border 0.2s linear, box-shadow 0.2s linear;
-    .input-prepend &, .input-append & {
+    .input-append & {
         padding: 0.325rem;
         max-width: 95%;
         .dir-rtl & {
             border-radius: 4px 0 0 4px;
-        }
-    }
-}
-
-.input-prepend > .add-on, .input-append > .add-on {
-    padding: 6px;
-    -webkit-padding-before: 7px;
-    -webkit-padding-after: 7px;
-    .dir-rtl & {
-        margin-right: auto;
-        margin-left: -1px;
-        .btn {
-            margin-right: auto;
-            margin-left: -1px;
-        }
-        &:first-child {
-            border-radius: 0 4px 4px 0;
         }
     }
 }
@@ -110,9 +83,9 @@ textarea {
         }
     }
     
-    .input-prepend, .input-append {
+    .input-append {
         width: 100%;
-        .add-on, .input-small, .btn {
+        .input-small, .btn {
             height: 35px;
         }
         .input-small {

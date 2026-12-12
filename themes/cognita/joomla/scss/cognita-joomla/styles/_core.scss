@@ -353,28 +353,6 @@ p.readmore {
 }
 
 // Archived Articles
-.chzn-container-single .chzn-single, .chzn-container-active.chzn-with-drop .chzn-single {
-    background: $white;
-    border: 1px solid $border-color-light;
-    box-shadow: none;
-    height: 40px !important;
-    line-height: 36px !important;
-    border-radius: 6px;
-    div b {
-        position: relative;
-        top: 6px;
-    }
-}
-
-.chzn-container-active.chzn-with-drop .chzn-single {
-    border-radius: 6px;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-}
-
-.chzn-container-active.chzn-with-drop .chzn-single div b {
-    background-position: -15px 2px;
-}
 
 .filter-search {
     .btn {
@@ -548,8 +526,7 @@ p.readmore {
 
 // Edit Page
 .edit.item-page {
-    .inputbox,
-    .chzn-choices {
+    .inputbox {
         border-radius: 6px;;
     }
     .input-append {
@@ -582,21 +559,7 @@ p.readmore {
     border-radius: $border-radius;
 }
 
-.label-info,
-.badge-info {
-    color: $base-text-color;
-    background: darken($white, 12%);
-}
-
 // Accordion
-.accordion-group {
-    color: $base-text-color;
-    background: $white;
-    border: 0;
-    border-radius: $border-radius + 2;
-    box-shadow: 0 1px 5px 0 rgba(0, 0, 0, 0.2);
-    margin-bottom: $content-margin;
-}
 
 // Pager PageNav
 .pager.pagenav {
@@ -686,35 +649,6 @@ p.readmore {
 
         .control-group {
             margin-bottom: 10px; 
-
-            .input-prepend {
-                .add-on {
-                    color: $white;
-                    background: none;
-                    border-radius: 6px 0 0 6px;
-                    padding: 5px;
-
-                    & [class^="icon-"], & [class*=" icon-"] {
-                        width: auto;
-                        background: $accent-color-1;
-                        padding: 0.45rem 1rem;
-                        border-radius: 3px;
-                    }
-                }
-                input {
-                    border-radius: 0 6px 6px 0;
-                    border-left: none;
-
-                    &:hover {
-                        border-color: $border-color-light;
-                    }
-
-                    &:focus {
-                        box-shadow: none;
-                        border-color: $border-color-light;
-                    }
-                }
-            }
 
             .btn {
                 @extend %g-button;

@@ -53,7 +53,7 @@ final class PersonOutputTest extends ParticleOutputTestCase
         ]);
 
         $root = $out->one(self::ROOT);
-        self::assertSame(['g-person', 'g-person-overlay', 'text-left', 'team-member'], self::classes($root));
+        self::assertSame(['g-person', 'g-person-overlay', 'text-start', 'team-member'], self::classes($root));
         self::assertStringContainsString('--gperson-height:200px;', $root->getAttribute('style'));
         self::assertStringContainsString('--gperson-radius:8px;', $root->getAttribute('style'));
 

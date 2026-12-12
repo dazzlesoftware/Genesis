@@ -77,6 +77,10 @@ class Page extends Base\Page
      */
     public function bodyAttributes(array $attributes = []): string
     {
-        return $this->getAttributes((array) $this->config->get('page.body.attribs', []), $attributes);
+        // The reading direction (dir-ltr / dir-rtl): theme and particle styles target it, as on the other platforms.
+        $baseAttributes = (array) $this->config->get('page.body.attribs', []);
+        $baseAttributes['class'] = \array_merge((array) ($baseAttributes['class'] ?? []), ["dir-{$this->direction}"]);
+
+        return $this->getAttributes($baseAttributes, $attributes);
     }
 }

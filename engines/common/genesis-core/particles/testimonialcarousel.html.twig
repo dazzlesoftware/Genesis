@@ -6,7 +6,7 @@
     {% set content_items = genesis.content.items(particle.content, particle.items, {name: 'title_text', designation: 'category.title', avatar: 'image.src', message: 'text', link: 'url', rating: 5, enabled: true}) %}
     {% do genesis.load('bootstrap.5') %}
     <section
-        class="g-testimonial-carousel g-testimonial-layout-{{ particle.layout|default('card')|e }} text-{{ particle.alignment|default('center')|e }} {{ particle.class|e }}"
+        class="g-testimonial-carousel g-testimonial-layout-{{ particle.layout|default('card')|e }} text-{{ particle.alignment|default('center')|text_align|e }} {{ particle.class|e }}"
         data-testimonial-carousel
         data-autoplay="{{ particle.autoplay|default('enable')|e }}"
         data-interval="{{ particle.interval|default(5000)|e }}"

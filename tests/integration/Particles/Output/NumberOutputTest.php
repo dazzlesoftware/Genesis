@@ -23,7 +23,7 @@ final class NumberOutputTest extends ParticleOutputTestCase
             self::assertSame($value, self::cssVar($root, $var), $var);
         }
         self::assertSame(0, $out->count(self::byClass('g-title')), 'No title by default.');
-        self::assertSame(['g-blocknumber-inner', 'g-blocknumber-left', 'text-left'], self::classes($out->one(self::byClass('g-blocknumber-inner'))));
+        self::assertSame(['g-blocknumber-inner', 'g-blocknumber-left', 'text-start'], self::classes($out->one(self::byClass('g-blocknumber-inner'))));
         self::assertSame('01', $out->text(self::byClass('g-blocknumber-number')));
         self::assertSame('Block heading', $out->text(self::byClass('g-blocknumber-body') . '/h3[' . self::hasClass('g-blocknumber-heading') . ']'));
         self::assertSame('Add your block content here.', $out->text(self::byClass('g-blocknumber-text')));
@@ -48,7 +48,7 @@ final class NumberOutputTest extends ParticleOutputTestCase
 
         self::assertSame(['g-title'], self::classes($out->one(self::byClass('g-blocknumber') . '/h2')));
         self::assertSame('Steps', $out->text('//h2'));
-        self::assertSame(['g-blocknumber-inner', 'g-blocknumber-center', 'text-right'], self::classes($out->one(self::byClass('g-blocknumber-inner'))));
+        self::assertSame(['g-blocknumber-inner', 'g-blocknumber-center', 'text-end'], self::classes($out->one(self::byClass('g-blocknumber-inner'))));
         self::assertSame('42', $out->text(self::byClass('g-blocknumber-number')));
         self::assertSame('x', $out->text(self::byClass('g-blocknumber-heading') . '/small'), 'Heading accepts HTML by design.');
         self::assertSame('Body', $out->text(self::byClass('g-blocknumber-text') . '/p'));
@@ -59,7 +59,7 @@ final class NumberOutputTest extends ParticleOutputTestCase
         $empty = $this->renderParticle('blocknumber', ['number' => '', 'heading' => '', 'text' => '', 'layout' => '', 'numbersize' => '']);
         self::assertSame('01', $empty->text(self::byClass('g-blocknumber-number')));
         self::assertSame(0, $empty->count(self::byClass('g-blocknumber-heading')));
-        self::assertSame(['g-blocknumber-inner', 'g-blocknumber-left', 'text-left'], self::classes($empty->one(self::byClass('g-blocknumber-inner'))));
+        self::assertSame(['g-blocknumber-inner', 'g-blocknumber-left', 'text-start'], self::classes($empty->one(self::byClass('g-blocknumber-inner'))));
 
         $settings = ['title' => 'T', 'titleelement' => self::XSS_ATTR_ONLY, 'number' => self::XSS_SCRIPT, 'class' => self::XSS_ATTR, 'layout' => self::XSS_ATTR_ONLY, 'alignment' => self::XSS_ATTR,
             'numberfont' => self::XSS_ATTR, 'headingfont' => self::XSS_ATTR_ONLY, 'textfont' => self::XSS_ATTR, 'headingmargin' => self::XSS_ATTR];
@@ -108,7 +108,7 @@ final class NumberOutputTest extends ParticleOutputTestCase
         ]);
 
         $root = $out->one(self::byClass('g-animated-number'));
-        self::assertSame(['g-animated-number', 'g-animated-number-inline', 'text-left', 'counter'], self::classes($root));
+        self::assertSame(['g-animated-number', 'g-animated-number-inline', 'text-start', 'counter'], self::classes($root));
         self::assertSame('2500', $root->getAttribute('data-number'));
         self::assertSame('75', $root->getAttribute('data-fraction'));
         self::assertSame('500', $root->getAttribute('data-duration'));

@@ -119,10 +119,6 @@ blockquote {
   margin: 0 0 1.5rem;
 }
 
-blockquote.pull-right {
-  padding-left: 1.5rem;
-}
-
 address {
   margin-bottom: 1.5rem;
 }
@@ -408,14 +404,6 @@ body.modal {
   padding-top: 0;
 }
 
-.thumbnail.pull-left {
-  margin: 0 0 10px 10px;
-}
-
-.thumbnail.pull-right {
-  margin: 0 10px 10px 0;
-}
-
 body.modal .manager .height-50 .icon-folder-2 {
   font-size: 30px;
   height: 35px;
@@ -508,14 +496,6 @@ th .tooltip-inner {
 [class^=icon-], [class*=" icon-"] {
   margin-left: 0.25em;
   line-height: 14px;
-}
-
-.pull-right.item-image {
-  margin: 0 1.5rem 1.5rem 0;
-}
-
-.pull-left.item-image {
-  margin: 0 0 1.5rem 1.5rem;
 }
 
 #imageForm button:hover, #uploadForm button:hover {

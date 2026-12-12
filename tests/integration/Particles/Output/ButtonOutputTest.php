@@ -19,7 +19,7 @@ final class ButtonOutputTest extends ParticleOutputTestCase
         $out = $this->renderParticle('button');
 
         $wrap = $out->one("//div[@id='button-1-particle']/div[" . self::hasClass('g-button-wrap') . ']');
-        self::assertHasClass('text-left', $wrap);
+        self::assertHasClass('text-start', $wrap);
         self::assertSame('', $wrap->getAttribute('data-button-font'));
         foreach (['--gbtn-size' => '16px', '--gbtn-weight' => '400', '--gbtn-padding' => '8px 22px', '--gbtn-gap' => '8px', '--gbtn-color' => '#ffffff', '--gbtn-bg' => '#3366ff', '--gbtn-border' => '#3366ff', '--gbtn-hover-color' => '#ffffff', '--gbtn-hover-bg' => '#0037dd', '--gbtn-hover-border' => '#0037dd'] as $var => $value) {
             self::assertSame($value, self::cssVar($wrap, $var), $var);

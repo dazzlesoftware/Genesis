@@ -9,13 +9,13 @@
     font-weight: var(--gah-weight, inherit);
     line-height: var(--gah-line-height, inherit);
 }
-.g-animatedheading.text-left .g-animatedheading-title {
+.g-animatedheading.text-start .g-animatedheading-title {
     justify-content: flex-start;
 }
 .g-animatedheading.text-center .g-animatedheading-title {
     justify-content: center;
 }
-.g-animatedheading.text-right .g-animatedheading-title {
+.g-animatedheading.text-end .g-animatedheading-title {
     justify-content: flex-end;
 }
 .g-animatedheading-before + .g-animatedheading-words,

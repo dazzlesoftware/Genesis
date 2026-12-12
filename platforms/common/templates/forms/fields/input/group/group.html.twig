@@ -2,7 +2,7 @@
 
 {%- macro pend(item) %}
     {% if item.type == "text" %}
-        <span class="input-group-addon">{{ item.text|e }}</span>
+        <span class="input-group-text">{{ item.text|e }}</span>
     {% elseif item.type == "list" %}
         {% if item.options %}
             {% include 'forms/fields/select/selectize.html.twig' with {'field.options': item.options} %}

@@ -95,7 +95,7 @@ final class ClientsOutputTest extends ParticleOutputTestCase
         ]);
 
         $root = $out->one(self::ROOT);
-        self::assertSame(['g-clients', 'brand-wall', 'text-left'], self::classes($root));
+        self::assertSame(['g-clients', 'brand-wall', 'text-start'], self::classes($root));
         $shell = $out->one(self::SHELL);
         self::assertSame(['g-clients-shell', 'g-clients-carousel', 'has-item-border', 'remove-filter-hover', 'scale-hover'], self::classes($shell));
         self::assertSame(['carousel', '6', 'enable', 'disable', '2000', 'family=Roboto'], [$shell->getAttribute('data-mode'), $shell->getAttribute('data-desktop-items'), $shell->getAttribute('data-autoplay'), $shell->getAttribute('data-loop'), $shell->getAttribute('data-interval'), $shell->getAttribute('data-title-font')]);

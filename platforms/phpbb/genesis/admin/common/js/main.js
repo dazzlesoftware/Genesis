@@ -4731,8 +4731,9 @@
       if (!parent || !id) {
         return;
       }
-      if (this.options.builder) {
-        this.options.builder.get(id).emit("changed", state, this);
+      let mapped = this.options.builder ? this.options.builder.get(id) : null;
+      if (mapped) {
+        mapped.emit("changed", state, this);
       }
     }
   };
@@ -5442,9 +5443,16 @@
       });
       return this;
     }
+    /**
+     * The block instance registered under an id (or for a block object). An unknown id gives null,
+     * never the id string itself: callers test the result before calling it (if (mapped) ...).
+     */
     get(block) {
-      let id = typeof block === "string" ? block : block.id;
-      return Object.prototype.hasOwnProperty.call(this.map, id) ? this.map[id] : block;
+      let id = typeof block === "string" ? block : block ? block.id : void 0;
+      if (Object.prototype.hasOwnProperty.call(this.map, id)) {
+        return this.map[id];
+      }
+      return block && typeof block === "object" ? block : null;
     }
     load(data) {
       this.recursiveLoad(data);
@@ -8916,7 +8924,7 @@
     }
     let options2 = places.map((place, index) => '<label class="lm-add-place"><input type="radio" name="lm-add-place" value="' + index + '"' + (index === 0 ? " checked" : "") + "><span>" + escapeHTML7(describeAddPlace(ops, place)) + "</span></label>").join("");
     modal8.open({
-      content: '<form class="lm-add-place-dialog" data-lm-add-place-form><h3>' + escapeHTML7(t6("ADD_PLACE_TITLE", item.title)) + '</h3><fieldset><legend class="sr-only">' + escapeHTML7(t6("ADD_PLACE_TITLE", item.title)) + "</legend>" + options2 + '</fieldset><div class="lm-layout-settings-actions"><button type="button" class="button" data-lm-add-place-cancel>' + escapeHTML7(t6("CANCEL")) + '</button><button type="submit" class="button button-primary" data-lm-add-place-confirm>' + escapeHTML7(t6("ADD")) + "</button></div></form>",
+      content: '<form class="lm-add-place-dialog" data-lm-add-place-form><h3>' + escapeHTML7(t6("ADD_PLACE_TITLE", item.title)) + '</h3><fieldset><legend class="lm-visually-hidden">' + escapeHTML7(t6("ADD_PLACE_TITLE", item.title)) + "</legend>" + options2 + '</fieldset><div class="lm-layout-settings-actions"><button type="button" class="button" data-lm-add-place-cancel>' + escapeHTML7(t6("CANCEL")) + '</button><button type="submit" class="button button-primary" data-lm-add-place-confirm>' + escapeHTML7(t6("ADD")) + "</button></div></form>",
       className: "genesis-dialog-theme-default lm-add-place-modal",
       afterOpen: (content) => {
         let form = content[0].querySelector("[data-lm-add-place-form]");

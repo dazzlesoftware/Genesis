@@ -93,9 +93,14 @@ class Builder extends EventEmitter {
         return this;
     }
 
+    /**
+     * The block instance registered under an id (or for a block object). An unknown id gives null,
+     * never the id string itself: callers test the result before calling it (if (mapped) ...).
+     */
     get(block) {
-        let id = typeof block === 'string' ? block : block.id;
-        return Object.prototype.hasOwnProperty.call(this.map, id) ? this.map[id] : block;
+        let id = typeof block === 'string' ? block : (block ? block.id : undefined);
+        if (Object.prototype.hasOwnProperty.call(this.map, id)) { return this.map[id]; }
+        return block && typeof block === 'object' ? block : null;
     }
 
     load(data) {

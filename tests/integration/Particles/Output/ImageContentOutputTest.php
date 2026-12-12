@@ -22,7 +22,7 @@ final class ImageContentOutputTest extends ParticleOutputTestCase
         self::assertSame(['--gic-bg' => 'rgba(0,0,0,0)', '--gic-padding' => '2rem', '--gic-height' => '360px', '--gic-fit' => 'cover', '--gic-radius' => '0px', '--gic-title-color' => 'inherit', '--gic-text-color' => 'inherit'], self::cssVars($root->getAttribute('style')));
         self::assertSame(['row', 'g-0', 'align-items-stretch'], self::classes($out->one('//div[' . self::hasClass('g-image-content') . ']/div')));
         $body = $out->one('//div[' . self::hasClass('g-image-content-body') . ']');
-        self::assertSame(['col-12', 'col-lg-12', 'order-lg-2', 'g-image-content-body', 'text-left'], self::classes($body), 'Without an image the content takes the full row.');
+        self::assertSame(['col-12', 'col-lg-12', 'order-lg-2', 'g-image-content-body', 'text-start'], self::classes($body), 'Without an image the content takes the full row.');
         self::assertSame(0, $out->count('//img | //a'));
         self::assertSame('Image Content', $out->text('//div[' . self::hasClass('g-image-content-body') . ']/h2'));
         self::assertSame('Add your content here.', $out->text('//div[' . self::hasClass('g-image-content-body') . ']/div'));

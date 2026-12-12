@@ -49,7 +49,8 @@ class Grid extends Base {
 
         this.changeState = state;
         if (!parent || !id) { return; }
-        if (this.options.builder) { this.options.builder.get(id).emit('changed', state, this); }
+        let mapped = this.options.builder ? this.options.builder.get(id) : null;
+        if (mapped) { mapped.emit('changed', state, this); }
     }
 }
 

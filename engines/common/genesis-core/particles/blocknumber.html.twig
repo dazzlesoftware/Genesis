@@ -9,7 +9,7 @@
         {{ particle.title|raw }}
       </{{ heading_tag }}>
     {% endif %}
-    <div class="g-blocknumber-inner g-blocknumber-{{ particle.layout|default('left')|e }} text-{{ particle.alignment|default('left')|e }}">
+    <div class="g-blocknumber-inner g-blocknumber-{{ particle.layout|default('left')|e }} text-{{ particle.alignment|default('left')|text_align|e }}">
       <span class="g-blocknumber-number">
         {{ particle.number|default('01')|e }}
       </span>

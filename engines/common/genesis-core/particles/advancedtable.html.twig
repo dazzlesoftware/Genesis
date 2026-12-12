@@ -4,7 +4,7 @@
     {% do genesis.load('bootstrap.5') %}
     {% set headings = particle.headings|default('Name|Value')|split('|') %}
     <section
-        class="g-advanced-table text-{{ particle.alignment|default('left')|e }} {{ particle.class|e }}"
+        class="g-advanced-table text-{{ particle.alignment|default('left')|text_align|e }} {{ particle.class|e }}"
         data-advanced-table
         data-sortable="{{ particle.sortable|default('enable')|e }}"
         data-pagination="{{ particle.pagination|default('enable')|e }}"

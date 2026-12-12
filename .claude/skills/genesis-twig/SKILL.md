@@ -42,7 +42,8 @@ Particle templates are resolved by `templates/content/particle.html.twig` in thi
   - Platform globals exist only in platform templates: `joomla` on Joomla, `wordpress` on WordPress, and the
     Grav page context.
 - **Escaping filters:** `css_value`, `css_url`, `js_value`, plus Twig's `e('html_attr')` and `attribute_array`.
-- **Other filters:** `trans`, `markdown` (outputs HTML), `truncate_text`, `truncate_html`, `nicetime`,
+- **Other filters:** `trans`, `markdown` (outputs HTML), `text_align` (a stored left/right alignment as
+  Bootstrap 5's `start`/`end`: `text-{{ particle.alignment|text_align|e }}`), `truncate_text`, `truncate_html`, `nicetime`,
   `imagesize`, `json_decode`, `base64`, and the casts `string`, `int`, `bool`, `float`, `array`.
 - **Functions:** `particle_styles()`, `colorContrast()`, `url()`, `parse_assets()`, `nested()`,
   `is_selected()`, `preg_match()`, `get_cookie()`.

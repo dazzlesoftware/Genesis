@@ -76,10 +76,6 @@
     }
 }
 
-.btn-mini {
-    margin: 0.5rem 0;
-}
-
 .btn-primary {
     font-family: get-font-family($font-family-title);
     font-weight: $font-weight-semibold;
@@ -161,8 +157,7 @@ table.table-bordered {
 // Edit Page
 .edit.item-page {
 
-    .inputbox,
-    .chzn-choices {
+    .inputbox {
         border-radius: 6px;
         ;
     }
@@ -197,15 +192,6 @@ table.table-bordered {
     vertical-align: middle;
     font-size: $core-font-size - 0.2;
     font-weight: $font-weight-regular;
-}
-
-.label-info,
-.badge-info {
-    background: $accent-color-2;
-
-    &[href] {
-        background: $accent-color-2;
-    }
 }
 
 // Pager PageNav

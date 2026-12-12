@@ -17,12 +17,12 @@
   {% set profile_link = particle.profilelink ?: (profile_name ? 'https://www.instagram.com/' ~ profile_name ~ '/' : '') %}
   <section class="g-instagram-gallery g-instagram-{{ particle.layout|default('grid')|e }} g-instagram-ratio-{{ particle.ratio|default('square')|e }} {{ particle.class|e }}" style="--gigallery-cols:{{ particle.columns|default(4)|css_value|e('html_attr') }};--gigallery-tablet:{{ particle.tabletcolumns|default(3)|css_value|e('html_attr') }};--gigallery-mobile:{{ particle.mobilecolumns|default(2)|css_value|e('html_attr') }};--gigallery-gap:{{ particle.gap|default(10)|css_value|e('html_attr') }}px;--gigallery-overlay:{{ particle.overlay|default('rgba(0,0,0,.55)')|css_value|e('html_attr') }};">
     {% if particle.title %}
-      <{{ heading }} class="g-title text-{{ particle.titlealignment|default('center')|e }}">
+      <{{ heading }} class="g-title text-{{ particle.titlealignment|default('center')|text_align|e }}">
         {{ particle.title|raw }}
       </{{ heading }}>
     {% endif %}
     {% if profile_name %}
-      <div class="g-instagram-profile text-{{ particle.titlealignment|default('center')|e }}">
+      <div class="g-instagram-profile text-{{ particle.titlealignment|default('center')|text_align|e }}">
         {% if profile_link %}
           <a href="{{ profile_link|e }}" target="_blank" rel="noopener noreferrer">
           {% endif %}

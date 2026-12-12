@@ -40,7 +40,7 @@
                     {% endif %}
 
                     {% if options %}
-                        <div class="pull-right">
+                        <div>
                             {% include '@genesis-admin/forms/fields/select/selectize.html.twig' with {'layout': 'input', 'name': 'assignments.assignment', 'field': {'type': 'select.selectize', 'options': options}, 'value': assignment} only %}
                         </div>
                     {% endif %}

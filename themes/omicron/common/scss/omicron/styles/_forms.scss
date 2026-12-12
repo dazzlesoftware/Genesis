@@ -58,7 +58,7 @@ input[type="file"], input[type="image"], input[type="submit"], input[type="reset
     width: auto;
 }
 
-.form-search .input-append, .form-inline .input-append, .form-search .input-prepend, .form-inline .input-prepend {
+.form-search .input-append, .form-inline .input-append {
     margin-bottom: 0;
 }
 
@@ -66,36 +66,13 @@ input[type="file"], input[type="image"], input[type="submit"], input[type="reset
     width: 100%;
 }
 
-.input-append, .input-prepend {
+.input-append {
     margin-bottom: 5px;
     white-space: nowrap;
     font-size: 0;
-
-   	.add-on {
-   		color: #686868;
-    	background: #f2f2f2;
-    	border: 1px solid #d5d5d5;
-    	display: inline-block;
-    	width: auto;
-    	min-width: 16px;
-    	font-size: 14px;
-   	}
 }
 
 .input-append {
-	.add-on {
-		vertical-align: top;
-    	border-radius: 0;	
-		margin-left: -1px;
-    	height: 45px;
-    	padding: 0 15px;
-    	line-height: 45px;
-    	box-sizing: border-box;
-
-		&:last-child {
-			border-radius: 0 3px 3px 0;
-		}
-	}
 
 	.btn {
 		vertical-align: top;
@@ -112,49 +89,15 @@ input[type="file"], input[type="image"], input[type="submit"], input[type="reset
 	}
 }
 
-.input-prepend {
-	.add-on {
-		vertical-align: top;
-    	border-radius: 0;	
-		margin-right: -1px;
-    	height: 45px;
-    	padding: 0 15px;
-    	line-height: 45px;
-    	box-sizing: border-box;		
-
-		&:first-child {
-			border-radius: 3px 0 0 3px;
-		}		
-	}
-
-	.btn {
-		vertical-align: top;
-    	border-radius: 0;		
-		margin-right: -1px;
-    	height: 45px;
-    	padding: 0 15px;
-    	line-height: 45px;
-    	box-sizing: border-box;		
-
-		&:first-child {
-			border-radius: 3px 0 0 3px;
-		}
-	}
-}
-
 .form-search .input-append .btn {
     border-radius: 0 14px 14px 0;
-}
-
-.form-search .input-prepend .btn {
-    border-radius: 14px 0 0 14px;
 }
 
 input.span2, textarea.span2, .uneditable-input.span2 {
     width: 156px !important;
 }
 
-.genesis-example .input-append .add-on, .genesis-example .input-prepend .add-on, .genesis-example .input-append .btn, .genesis-example .input-prepend .btn {
+.genesis-example .input-append .btn {
     height: 45px;
     padding: 0 15px;
     line-height: 45px;

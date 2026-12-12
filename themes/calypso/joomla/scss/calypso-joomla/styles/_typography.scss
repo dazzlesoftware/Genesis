@@ -50,10 +50,6 @@ blockquote small {
 	color: lighten($base-text-color, 20%);
 }
 
-blockquote.pull-right {
-	border-right: 5px solid $border-color-light;
-}
-
 code, pre {
 	background-color: $off-white;
 	border: 1px solid $border-color-light;

@@ -131,6 +131,21 @@ describe('lm/layoutmanager', () => {
         expect(save.querySelector('.changes-indicator')).toBeNull();
     });
 
+    it('updatePendingChanges() skips elements the builder does not know (regression: "mapped.emit is not a function")', () => {
+        // An element in the layout without a builder entry: get() used to hand back its id string,
+        // which passed the "if (mapped)" check and threw on emit().
+        node('b2').insertAdjacentHTML('beforeend', '<div data-lm-id="stray" data-lm-blocktype="particle" data-lm-blocksubtype="logo"></div>');
+        expect(() => lm.updatePendingChanges()).not.toThrow();
+        expect(flags.get('pending')).toBe(true);
+    });
+
+    it('a block marks its child as changed only when the builder knows the child (regression)', () => {
+        const block = builder.get('b2');
+        node('p2').remove();
+        node('b2').insertAdjacentHTML('afterbegin', '<div data-lm-id="stray" data-lm-blocktype="particle"></div>');
+        expect(() => block.hasChanged(true)).not.toThrow();
+    });
+
     it('updatePendingChanges() treats a missing saved state as a change', () => {
         lm.savestate = new SaveState();
         lm.updatePendingChanges();

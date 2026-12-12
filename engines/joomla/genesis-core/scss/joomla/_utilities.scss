@@ -4,12 +4,6 @@ body.modal {
 }
 
 // Thumbnails
-.thumbnail.pull-left {
-	margin: 0 10px 10px 0;
-}
-.thumbnail.pull-right {
-	margin: 0 0 10px 10px;
-}
 body.modal {
     .manager {
         .height-50 .icon-folder-2 {
@@ -84,13 +78,6 @@ th .tooltip-inner {
 }
 
 // Images
-.img-rounded {
-	border-radius: $core-border-radius;
-}
-
-.img-polaroid {
-	padding: 4px;
-}
 
 // System Messages and Alerts
 .alert {
@@ -101,13 +88,6 @@ th .tooltip-inner {
 }
 
 // Icomoon Resets
-.add-on {
-	[class^="icon-"], [class*=" icon-"] {
-		height: auto;
-		line-height: $core-line-height;
-		margin-right: auto;
-	}
-}
 
 [class^="icon-"], [class*=" icon-"] {
 	margin-right: .25em;
@@ -115,17 +95,6 @@ th .tooltip-inner {
 }
 
 // Article Images
-.pull-right {
-    &.item-image {
-        margin: 0 0 $leading-margin $leading-margin;
-    }
-}
-
-.pull-left {
-    &.item-image {
-        margin: 0 $leading-margin $leading-margin 0;
-    }
-}
 
 #imageForm, #uploadForm {
     button {

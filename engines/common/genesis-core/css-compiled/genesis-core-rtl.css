@@ -8777,7 +8777,7 @@ textarea {
   line-height: var(--gah-line-height, inherit);
 }
 
-.g-animatedheading.text-left .g-animatedheading-title {
+.g-animatedheading.text-start .g-animatedheading-title, .g-animatedheading.align-left .g-animatedheading-title {
   justify-content: flex-start;
 }
 
@@ -8785,7 +8785,7 @@ textarea {
   justify-content: center;
 }
 
-.g-animatedheading.text-right .g-animatedheading-title {
+.g-animatedheading.text-end .g-animatedheading-title, .g-animatedheading.align-right .g-animatedheading-title {
   justify-content: flex-end;
 }
 
@@ -9314,8 +9314,9 @@ textarea {
   justify-content: center;
 }
 
-.g-feature.text-right .g-feature-media,
-.g-feature.text-right .g-feature-buttons {
+.g-feature.text-end .g-feature-media, .g-feature.align-right .g-feature-media,
+.g-feature.text-end .g-feature-buttons,
+.g-feature.align-right .g-feature-buttons {
   justify-content: flex-end;
 }
 
@@ -9424,7 +9425,7 @@ textarea {
   justify-content: center;
 }
 
-.g-teamcarousel.text-right .g-teamcarousel-socials {
+.g-teamcarousel.text-end .g-teamcarousel-socials, .g-teamcarousel.align-right .g-teamcarousel-socials {
   justify-content: flex-end;
 }
 
@@ -10199,7 +10200,7 @@ textarea {
   align-items: center;
 }
 
-.g-animated-number.text-right {
+.g-animated-number.text-end, .g-animated-number.align-right {
   align-items: flex-end;
 }
 
@@ -10539,7 +10540,7 @@ textarea {
   justify-content: center;
 }
 
-.g-social-share.text-right .g-social-share-list {
+.g-social-share.text-end .g-social-share-list, .g-social-share.align-right .g-social-share-list {
   justify-content: flex-end;
 }
 
@@ -11092,7 +11093,7 @@ textarea {
   justify-content: center;
 }
 
-.g-icons-group-list.text-right {
+.g-icons-group-list.text-end, .g-icons-group-list.align-right {
   justify-content: flex-end;
 }
 
@@ -11296,10 +11297,13 @@ textarea {
   align-self: center;
 }
 
-.g-image-content-body.text-right .btn, .g-image-content-body.text-right button,
-.g-image-content-body.text-right input[type=button],
-.g-image-content-body.text-right input[type=reset],
-.g-image-content-body.text-right input[type=submit] {
+.g-image-content-body.text-end .btn, .g-image-content-body.align-right .btn, .g-image-content-body.text-end button, .g-image-content-body.align-right button,
+.g-image-content-body.text-end input[type=button],
+.g-image-content-body.align-right input[type=button],
+.g-image-content-body.text-end input[type=reset],
+.g-image-content-body.align-right input[type=reset],
+.g-image-content-body.text-end input[type=submit],
+.g-image-content-body.align-right input[type=submit] {
   align-self: flex-end;
 }
 

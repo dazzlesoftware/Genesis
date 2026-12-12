@@ -19,7 +19,7 @@ final class FeatureOutputTest extends ParticleOutputTestCase
         $out = $this->renderParticle('feature');
 
         $root = $out->one("//div[@id='feature-1-particle']/div[@id='g-feature-feature-1']");
-        self::assertSame(['g-feature', 'g-feature-top', 'text-left'], self::classes($root));
+        self::assertSame(['g-feature', 'g-feature-top', 'text-start'], self::classes($root));
         self::assertTrue($root->hasAttribute('data-feature'));
         self::assertSame('0', $root->getAttribute('data-button1-present'));
         self::assertSame('0', $root->getAttribute('data-button2-present'));
@@ -174,7 +174,7 @@ final class FeatureOutputTest extends ParticleOutputTestCase
         self::assertSame(0, $out->count('//a'), 'Unknown link area: nothing linked.');
         self::assertSame(1, $out->count(self::byClass('g-feature-media')), 'Unknown media type: empty media box.');
         self::assertSame(0, $out->count(self::byClass('g-feature-media') . '/*'));
-        self::assertSame(['g-feature', 'g-feature-top', 'text-left'], self::classes($out->one("//div[@id='g-feature-feature-1']")));
+        self::assertSame(['g-feature', 'g-feature-top', 'text-start'], self::classes($out->one("//div[@id='g-feature-feature-1']")));
     }
 
     public function testOutlineInheritance(): void

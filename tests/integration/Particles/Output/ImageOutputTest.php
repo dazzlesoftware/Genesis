@@ -42,7 +42,7 @@ final class ImageOutputTest extends ParticleOutputTestCase
         ]);
 
         $wrap = $out->one(self::byClass('g-image-particle'));
-        self::assertSame(['g-image-particle', 'text-left', 'pic'], self::classes($wrap));
+        self::assertSame(['g-image-particle', 'text-start', 'pic'], self::classes($wrap));
         self::assertSame('300px', self::cssVar($wrap, '--gimage-width'));
         self::assertSame('200px', self::cssVar($wrap, '--gimage-height'));
 

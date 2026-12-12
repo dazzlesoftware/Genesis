@@ -17,7 +17,7 @@
           <img src="{{ url(particle.image)|e }}" alt="{{ particle.imagealt|default(particle.title)|e }}" loading="lazy">
         </div>
       {% endif %}
-      <div class="col-12 col-lg-{{ particle.image ? contentcols : 12 }} {{ contentorder }} g-image-content-body text-{{ particle.alignment|default('left')|e }}">
+      <div class="col-12 col-lg-{{ particle.image ? contentcols : 12 }} {{ contentorder }} g-image-content-body text-{{ particle.alignment|default('left')|text_align|e }}">
         {% if particle.title %}
           <{{ heading }}>
             {{ particle.title|raw }}
