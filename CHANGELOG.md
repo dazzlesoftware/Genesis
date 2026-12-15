@@ -44,6 +44,8 @@
       - Added `{{ text|markdown({safe: true}) }}` for text that is not trusted: HTML is escaped, `javascript:` and other unsafe links are removed and Twig-like text is not run.
       - Fixed phpBB pages missing the `dir-ltr`/`dir-rtl` body class the other platforms print, so theme and particle rules written for one reading direction (calendar, audio player, contact, ...) never applied on phpBB.
       - Added `php bin/dev-links` (repository links and a local Joomla, WordPress or Grav site run from the repository) and `bin/validate-phpbb-scss.php`; the SCSS validators also compile the Genesis Core entry points, and `scss-validate-all` includes phpBB.
+      - Fixed a link given with a trailing slash (`folder/`) not being seen as a link on Linux and macOS.
+      - Fixed the End-to-end Tests workflow stopping with "Permission denied": the scripts in `bin/` with a `#!` line are executable again (they had been committed without the executable bit).
       - Fixed development links on Windows: directory junctions (made by `bin/composer-install` and `bin/dev-links` without administrator rights) were not seen as links, so the development setup of the engines and assets was not used, and deleting a folder that held one deleted the files of the linked folder.
       - Changed: `AssigmentsEvent` and `MultiLantuageInterface` are renamed `AssignmentsEvent` and `MultiLanguageInterface`; the old names still work and are deprecated.
       - Changed: the Particle Styles generator is PHP (`bin/builder/generate-particle-styles.php`, PowerShell no longer needed), and `generate-theme-particle-styles.php` finds the autoloader of any platform. The Content Carousel Pro Styles section was regenerated: its full-width description was out of date.

@@ -29,13 +29,14 @@ abstract class Folder
      */
     public static function isLink(string $path): bool
     {
+        // Without the trailing slash: "link/" names the folder the link points to (is_link() is false).
+        $trimmed = \rtrim($path, '/\\');
         if (PHP_OS_FAMILY !== 'Windows') {
-            return is_link($path);
+            return $trimmed !== '' && is_link($trimmed);
         }
 
         // is_dir() first: is_link() and lstat() fill the stat cache with the link's own entry, after which
         // is_dir() of the same path answers false for a junction.
-        $trimmed = \rtrim($path, '/\\');
         $isDir = is_dir($path);
         $isLink = is_link($trimmed);
         // A junction has no file type in lstat(); a folder has S_IFDIR.
